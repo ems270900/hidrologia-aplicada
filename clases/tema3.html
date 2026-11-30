@@ -27,71 +27,6 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -776,35 +711,6 @@ C_k = \frac{m_4}{m_2^{2}}, \quad m_k = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})
 </ul>
 </div></div>
 </section>
-<section id="el-mismo-cálculo-en-r" class="slide level2">
-<h2>El mismo cálculo en R</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Lluvia anual (mm)</span></span>
-<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>anual <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../datos/lluvia_mensual_dos_estaciones.csv"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(anio) <span class="sc">%&gt;%</span></span>
-<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">p =</span> <span class="fu">sum</span>(base_mm))</span>
-<span id="cb1-7"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> anual<span class="sc">$</span>p</span>
-<span id="cb1-8"><a href="" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
-<span id="cb1-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Centro y dispersión</span></span>
-<span id="cb1-11"><a href="" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">mean</span>(x)</span>
-<span id="cb1-12"><a href="" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sd</span>(x)                                 <span class="co"># divide entre n - 1</span></span>
-<span id="cb1-13"><a href="" aria-hidden="true" tabindex="-1"></a>cuartiles <span class="ot">&lt;-</span> <span class="fu">quantile</span>(x, <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>))</span>
-<span id="cb1-14"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Coeficientes de forma con las ecuaciones del texto</span></span>
-<span id="cb1-16"><a href="" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> s <span class="sc">/</span> media</span>
-<span id="cb1-17"><a href="" aria-hidden="true" tabindex="-1"></a>cs <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">sum</span>((x <span class="sc">-</span> media)<span class="sc">^</span><span class="dv">3</span>) <span class="sc">/</span> ((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (n <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">*</span> s<span class="sc">^</span><span class="dv">3</span>)</span>
-<span id="cb1-18"><a href="" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">mean</span>((x <span class="sc">-</span> media)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb1-19"><a href="" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> <span class="fu">mean</span>((x <span class="sc">-</span> media)<span class="sc">^</span><span class="dv">4</span>)</span>
-<span id="cb1-20"><a href="" aria-hidden="true" tabindex="-1"></a>ck <span class="ot">&lt;-</span> m4 <span class="sc">/</span> m2<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb1-21"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">media =</span> media, <span class="at">mediana =</span> cuartiles[[<span class="dv">2</span>]], <span class="at">s =</span> s,</span>
-<span id="cb1-23"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="at">ric =</span> cuartiles[[<span class="dv">3</span>]] <span class="sc">-</span> cuartiles[[<span class="dv">1</span>]], <span class="at">cv =</span> cv, <span class="at">cs =</span> cs, <span class="at">ck =</span> ck), <span class="dv">3</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><span class="nota"><code>moments::skewness()</code> no aplica la corrección por tamaño de muestra de la ecuación de <span class="math inline">\(C_s\)</span>.</span></p>
-</section>
 <section id="medidas-resistentes" class="slide level2">
 <h2>Medidas resistentes</h2>
 <p>Una medida es resistente si cambia poco cuando se altera una pequeña parte de los datos, aunque el cambio sea grande.</p>
@@ -851,7 +757,7 @@ C_k = \frac{m_4}{m_2^{2}}, \quad m_k = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-9-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-8-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1084,7 +990,7 @@ x_T = F^{-1}\!\left(1 - \frac{1}{T}\right)
 <li>Tabla: <span class="math inline">\(F = \Phi(1.44) = 0.925\)</span>.</li>
 <li><span class="math inline">\(p = 1 - 0.925 = 0.075\)</span> y <span class="math inline">\(T = \dfrac{1}{0.075} = 13\)</span> años.</li>
 </ol>
-<p><span class="nota">En R: <code>qnorm(1 - 1/c(10, 50), mean = 3298.3, sd = 487.5)</code> y <code>1/(1 - pnorm(4000, 3298.3, 487.5))</code>. En 25 años hubo tres sobre 4000 mm, más de lo que espera la normal.</span></p>
+<p><span class="nota">En 25 años hubo tres sobre 4000 mm, más de lo que espera la normal.</span></p>
 </section>
 <section id="periodos-de-retorno-de-diseño" class="slide level2">
 <h2>Periodos de retorno de diseño</h2>
@@ -1200,7 +1106,7 @@ T = \frac{1}{1 - (1 - R)^{1/n}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-11-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-10-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1223,11 +1129,6 @@ T = \frac{1}{1 - (1 - R)^{1/n}}
 <li><span class="math inline">\(P(K \ge 2) = 1 - 0.364 - 0.372 = 0.264\)</span>.</li>
 <li><span class="math inline">\((1 - 0.10)^{1/25} = 0.99579\)</span> y <span class="math inline">\(T = \frac{1}{1 - 0.99579} = 238\)</span> años.</li>
 </ol>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dbinom</span>(<span class="dv">0</span>, <span class="at">size =</span> <span class="dv">50</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">50</span>)   <span class="co"># riesgo: al menos una excedencia</span></span>
-<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">size =</span> <span class="dv">50</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">50</span>)     <span class="co"># probabilidad de 0, 1, 2 y 3 excedencias</span></span>
-<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">50</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">50</span>)   <span class="co"># dos o más excedencias</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 <p><span class="nota">El periodo de retorno no garantiza que la obra no falle durante ese tiempo.</span></p>
 </section>
 <section id="riesgo-y-vida-útil" class="slide level2">
@@ -1305,7 +1206,7 @@ T = \frac{1}{1 - (1 - R)^{1/n}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-14-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-12-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1347,7 +1248,7 @@ T = \frac{1}{1 - e^{-1/T_E}}
 <h2>Ejemplo: dos series del mismo registro</h2>
 <p>Caudal medio mensual de una estación de montaña, 1967–1987; umbral de 18 m³/s y meses seguidos sobre el umbral como un solo evento.</p>
 
-<img data-src="tema3_files/figure-revealjs/unnamed-chunk-16-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>Las dos series tienen 21 valores, pero no los mismos: seis años secos no entran en la de excedencias, que suma segundas y terceras crecidas de años lluviosos. <a href="data:text/csv;base64,ImFuaW8iLCJlbmUiLCJmZWIiLCJtYXIiLCJhYnIiLCJtYXkiLCJqdW4iLCJqdWwiLCJhZ28iLCJzZXAiLCJvY3QiLCJub3YiLCJkaWMiCjE5NjcsNC40LDMuMSwyLjQsMi43LDUuNyw2LjcsNy41LDEyLjUsMTgsMTYuMyw5LjgsNy43CjE5NjgsNS44LDYuNSw2LjcsNC42LDE1LjUsMTIuOSwxMS42LDcuOCwxNi44LDE0LDguNSwxMgoxOTY5LDUuNywzLjQsMi43LDIuNyw1LjcsNy44LDcuNSwxMS4zLDEwLjQsMTQuNywxNC43LDEwLjMKMTk3MCw0LjgsNC44LDMuMSwzLjUsOC4yLDEwLjUsOS45LDE1LjYsMjIuMywyMC45LDEyLjUsNy40CjE5NzEsMTEuMSwxOS42LDcuMiw0LjUsMTEuNCwxMy4yLDIxLjMsMTIuNCwxNS43LDIwLDE1LDEwLjgKMTk3Miw2LjEsNy45LDUsNC4yLDEwLjMsMTYuNCw4LjcsOS4xLDE2LjksMTcuNywxOS45LDExLjUKMTk3Myw1LjksMy43LDQuNywzLjIsNS41LDE0LjIsMTcuNSwxNC4zLDE4LjMsMTksMTcuNywyMC4yCjE5NzQsOC43LDcuMiw2LjgsNi42LDE2LjUsMTUuOCwxMy4zLDE2LjUsMjIuNCwyNS42LDE5LjEsMjguOAoxOTc1LDE2LjIsOS40LDUuOSw1LjIsMTAuMywxOS4yLDEwLjgsOC45LDE2LjYsMTQuOSwxNC42LDEwLjIKMTk3Niw5LjQsNi4yLDMuOCw0LjgsOC42LDguNCw4LjYsNy4xLDEwLjksMTEuNiwxNy43LDkuNgoxOTc3LDkuOSw1LjcsNC44LDQuMiwxMSw3LjUsOSwxMC44LDEzLjgsMTQuOCwyMS41LDExLjYKMTk3OCw2LDQuMiwzLjMsNS4yLDEyLjQsMTkuOCwxMS4zLDExLjksMTcuNCwyMSwxOS45LDI0LjUKMTk3OSw3LjgsNC41LDQuMSw0LDE1LjgsMTAuOSw5LjgsNy45LDE1LjksMTcuNiwzMS4xLDEzLjgKMTk4MCwyMCw2LjcsNC4xLDUuNyw2LjYsOS41LDcuNSw4LjksMTIuMiwxNS42LDIwLjEsOC45CjE5ODEsMTIuNSw4LjQsNC45LDQuNyw3LjUsMTIuOSwxMy41LDEwLjQsMTEuOSwxMi4zLDEzLjksMTEuNAoxOTgyLDUuOSw0LDMuMyw0LjMsMTYuNiwxMC4zLDEyLjYsMTMuMywxNywyMC45LDI1LjcsMTQuNAoxOTgzLDcuOCw1LjEsMy40LDUuNSwxNS41LDE0LjQsMTkuOCwxOC41LDE1LjcsMjYuMiw0Ny40LDI1LjQKMTk4NCw5LjIsMTcuOCw1LjQsMy40LDcuMSwxMS44LDEwLjMsMTEuNiwxMC40LDEyLjksMTMuNCw2LjEKMTk4NSw4LjksNC4zLDQuOSw0LjMsNy4xLDEzLjgsMTUuOSwyMS44LDIxLDE5LjcsMzMuNywyNy4zCjE5ODYsMTYuNywxMC4zLDcuMyw2LjcsMTAsMTMuMSwxMiwxNC45LDEwLjgsMjgsMTkuNCwyMS4zCjE5ODcsMTIuOCw2LjgsNiw3LjIsMTAuNiw5LjUsMTIuMiwxMi4yLDE0LjMsMTMuNCwyMy4zLDguMwoxOTg4LDUuMyw0LjMsNC43LDQuMyw1LjksNi40LE5BLE5BLDguOSwxMy43LDEwLDcuNQoxOTg5LDUuOSw0LjcsNC4xLDQuMyw3LjYsMTEuMyw4LjYsOC41LDE4LjQsTkEsMTEuNSwxMy41CjE5OTAsTkEsTkEsMy42LDIuNiw1LjksNy40LDEwLjQsNC41LDcuNywxMi41LDE1LjIsNy4zCjE5OTEsNC4xLDUuOSwyLjgsMy4xLDMuNSwzLjcsNi41LDcuNCw3LjcsMTYuNixOQSwxMC42CjE5OTIsNi44LDYuMixOQSxOQSwxMCxOQSw3LjUsNy43LDcuOSwxMi40LDE1LjgsNS4xCjE5OTMsTkEsMTAuNSwxMC41LDEwLjksTkEsMTcuOSwxNC4xLDEwLjcsMTYuNSwxOS41LDExLjUsNS41CjE5OTQsTkEsMi4xLDIsMS44LDQuNCw2LjgsNS4zLDYuNyw4LjIsTkEsTkEsOC45CjE5OTUsNy4xLDUuNSw0LjUsNC4zLDcuNCwxNC40LDkuNiwxMi41LE5BLDE3LjQsMjEuMSxOQQoxOTk2LE5BLDQuNiwzLjQsOS43LDExLDExLjUsMTAuNiwxNC4zLDE0LjIsMTUuNCwxMy4xLDkuMwoxOTk3LE5BLE5BLE5BLDcuOSwyMC43LE5BLDE4LjcsMTguOSwyMC4xLDE0LjEsMTAsTkEKMTk5OCxOQSw0LDQuMSwzLjEsNC4xLDEzLjEsOC45LE5BLE5BLE5BLE5BLE5BCg==" download="caudal_mensual_estacion_montana.csv" class="boton-datos">⬇ Descargar <code>caudal_mensual_estacion_montana.csv</code></a></p>
+<img data-src="tema3_files/figure-revealjs/unnamed-chunk-14-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><p>Las dos series tienen 21 valores, pero no los mismos: seis años secos no entran en la de excedencias, que suma segundas y terceras crecidas de años lluviosos. <a href="data:text/csv;base64,ImFuaW8iLCJlbmUiLCJmZWIiLCJtYXIiLCJhYnIiLCJtYXkiLCJqdW4iLCJqdWwiLCJhZ28iLCJzZXAiLCJvY3QiLCJub3YiLCJkaWMiCjE5NjcsNC40LDMuMSwyLjQsMi43LDUuNyw2LjcsNy41LDEyLjUsMTgsMTYuMyw5LjgsNy43CjE5NjgsNS44LDYuNSw2LjcsNC42LDE1LjUsMTIuOSwxMS42LDcuOCwxNi44LDE0LDguNSwxMgoxOTY5LDUuNywzLjQsMi43LDIuNyw1LjcsNy44LDcuNSwxMS4zLDEwLjQsMTQuNywxNC43LDEwLjMKMTk3MCw0LjgsNC44LDMuMSwzLjUsOC4yLDEwLjUsOS45LDE1LjYsMjIuMywyMC45LDEyLjUsNy40CjE5NzEsMTEuMSwxOS42LDcuMiw0LjUsMTEuNCwxMy4yLDIxLjMsMTIuNCwxNS43LDIwLDE1LDEwLjgKMTk3Miw2LjEsNy45LDUsNC4yLDEwLjMsMTYuNCw4LjcsOS4xLDE2LjksMTcuNywxOS45LDExLjUKMTk3Myw1LjksMy43LDQuNywzLjIsNS41LDE0LjIsMTcuNSwxNC4zLDE4LjMsMTksMTcuNywyMC4yCjE5NzQsOC43LDcuMiw2LjgsNi42LDE2LjUsMTUuOCwxMy4zLDE2LjUsMjIuNCwyNS42LDE5LjEsMjguOAoxOTc1LDE2LjIsOS40LDUuOSw1LjIsMTAuMywxOS4yLDEwLjgsOC45LDE2LjYsMTQuOSwxNC42LDEwLjIKMTk3Niw5LjQsNi4yLDMuOCw0LjgsOC42LDguNCw4LjYsNy4xLDEwLjksMTEuNiwxNy43LDkuNgoxOTc3LDkuOSw1LjcsNC44LDQuMiwxMSw3LjUsOSwxMC44LDEzLjgsMTQuOCwyMS41LDExLjYKMTk3OCw2LDQuMiwzLjMsNS4yLDEyLjQsMTkuOCwxMS4zLDExLjksMTcuNCwyMSwxOS45LDI0LjUKMTk3OSw3LjgsNC41LDQuMSw0LDE1LjgsMTAuOSw5LjgsNy45LDE1LjksMTcuNiwzMS4xLDEzLjgKMTk4MCwyMCw2LjcsNC4xLDUuNyw2LjYsOS41LDcuNSw4LjksMTIuMiwxNS42LDIwLjEsOC45CjE5ODEsMTIuNSw4LjQsNC45LDQuNyw3LjUsMTIuOSwxMy41LDEwLjQsMTEuOSwxMi4zLDEzLjksMTEuNAoxOTgyLDUuOSw0LDMuMyw0LjMsMTYuNiwxMC4zLDEyLjYsMTMuMywxNywyMC45LDI1LjcsMTQuNAoxOTgzLDcuOCw1LjEsMy40LDUuNSwxNS41LDE0LjQsMTkuOCwxOC41LDE1LjcsMjYuMiw0Ny40LDI1LjQKMTk4NCw5LjIsMTcuOCw1LjQsMy40LDcuMSwxMS44LDEwLjMsMTEuNiwxMC40LDEyLjksMTMuNCw2LjEKMTk4NSw4LjksNC4zLDQuOSw0LjMsNy4xLDEzLjgsMTUuOSwyMS44LDIxLDE5LjcsMzMuNywyNy4zCjE5ODYsMTYuNywxMC4zLDcuMyw2LjcsMTAsMTMuMSwxMiwxNC45LDEwLjgsMjgsMTkuNCwyMS4zCjE5ODcsMTIuOCw2LjgsNiw3LjIsMTAuNiw5LjUsMTIuMiwxMi4yLDE0LjMsMTMuNCwyMy4zLDguMwoxOTg4LDUuMyw0LjMsNC43LDQuMyw1LjksNi40LE5BLE5BLDguOSwxMy43LDEwLDcuNQoxOTg5LDUuOSw0LjcsNC4xLDQuMyw3LjYsMTEuMyw4LjYsOC41LDE4LjQsTkEsMTEuNSwxMy41CjE5OTAsTkEsTkEsMy42LDIuNiw1LjksNy40LDEwLjQsNC41LDcuNywxMi41LDE1LjIsNy4zCjE5OTEsNC4xLDUuOSwyLjgsMy4xLDMuNSwzLjcsNi41LDcuNCw3LjcsMTYuNixOQSwxMC42CjE5OTIsNi44LDYuMixOQSxOQSwxMCxOQSw3LjUsNy43LDcuOSwxMi40LDE1LjgsNS4xCjE5OTMsTkEsMTAuNSwxMC41LDEwLjksTkEsMTcuOSwxNC4xLDEwLjcsMTYuNSwxOS41LDExLjUsNS41CjE5OTQsTkEsMi4xLDIsMS44LDQuNCw2LjgsNS4zLDYuNyw4LjIsTkEsTkEsOC45CjE5OTUsNy4xLDUuNSw0LjUsNC4zLDcuNCwxNC40LDkuNiwxMi41LE5BLDE3LjQsMjEuMSxOQQoxOTk2LE5BLDQuNiwzLjQsOS43LDExLDExLjUsMTAuNiwxNC4zLDE0LjIsMTUuNCwxMy4xLDkuMwoxOTk3LE5BLE5BLE5BLDcuOSwyMC43LE5BLDE4LjcsMTguOSwyMC4xLDE0LjEsMTAsTkEKMTk5OCxOQSw0LDQuMSwzLjEsNC4xLDEzLjEsOC45LE5BLE5BLE5BLE5BLE5BCg==" download="caudal_mensual_estacion_montana.csv" class="boton-datos">⬇ Descargar <code>caudal_mensual_estacion_montana.csv</code></a></p>
 </section></section>
 <section>
 <section id="ajuste" class="title-slide slide level1 separador center" data-background-color="#10199e">
@@ -1374,7 +1275,7 @@ T = \frac{1}{1 - e^{-1/T_E}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-15-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1590,7 +1491,7 @@ Z = \dfrac{S - \operatorname{sgn}(S)}{\sqrt{V(S)}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-19-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1715,7 +1616,7 @@ y_H = \bar{y} + K_n\, s_y \qquad\qquad y_L = \bar{y} - K_n\, s_y
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-20-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-18-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1961,7 +1862,7 @@ u = \bar{x} - 0.5772\,\alpha
 <p>Ejemplo con los 20 caudales. Solución:</p>
 <ol type="1">
 <li>Con los valores de momentos (<span class="math inline">\(u = 105.72\)</span>, <span class="math inline">\(\alpha = 59.72\)</span>): <span class="math inline">\(\ln L = -112.600\)</span>.</li>
-<li>Se prueban otros pares <span class="math inline">\((u, \alpha)\)</span> hasta que <span class="math inline">\(\ln L\)</span> no aumente más; se hace con un programa (<code>fevd()</code> en R).</li>
+<li>Se prueban otros pares <span class="math inline">\((u, \alpha)\)</span> hasta que <span class="math inline">\(\ln L\)</span> no aumente más; se hace con un programa.</li>
 <li>Máximo: <span class="math inline">\(u = 106.6\)</span> y <span class="math inline">\(\alpha = 56.15\)</span> m³/s, con <span class="math inline">\(\ln L = -112.528\)</span>.</li>
 </ol>
 </div></div>
@@ -2082,22 +1983,6 @@ b_1 = \dfrac{1}{n} \sum_{j=1}^{n} \dfrac{j-1}{n-1}\, x_{(j)}
 <ol start="3" type="1">
 <li>La diferencia es de unos 6 %: pequeña frente a la incertidumbre de estimar con 20 años, pero el informe debe decir qué método se usó.</li>
 </ol>
-</section>
-<section id="el-mismo-cálculo-con-paquetes" class="slide level2">
-<h2>El mismo cálculo con paquetes</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lmom)</span>
-<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(extRemes)</span>
-<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">samlmu</span>(q)                 <span class="co"># lambda1, lambda2, tau3 y tau4</span></span>
-<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">pelgum</span>(<span class="fu">samlmu</span>(q))         <span class="co"># Gumbel por L-momentos: xi (= u) y alpha</span></span>
-<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Gumbel por máxima verosimilitud</span></span>
-<span id="cb3-8"><a href="" aria-hidden="true" tabindex="-1"></a>ajuste_mv <span class="ot">&lt;-</span> <span class="fu">fevd</span>(q, <span class="at">type =</span> <span class="st">"Gumbel"</span>, <span class="at">method =</span> <span class="st">"MLE"</span>)</span>
-<span id="cb3-9"><a href="" aria-hidden="true" tabindex="-1"></a>ajuste_mv<span class="sc">$</span>results<span class="sc">$</span>par     <span class="co"># location (= u) y scale (= alpha)</span></span>
-<span id="cb3-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">return.level</span>(ajuste_mv, <span class="at">return.period =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><span class="nota"><code>samlmu()</code> y <code>pelgum()</code> son de <code>lmom</code>; <code>fevd()</code> es de <code>extRemes</code>, que se usa en el resto del libro.</span></p>
 </section>
 <section id="posiciones-de-graficación" class="slide level2">
 <h2>Posiciones de graficación</h2>
@@ -2350,7 +2235,7 @@ T_m = \frac{1}{p_m}
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Phi^{-1}\)</span></td>
-<td style="text-align: left;">Inversa de la FDA normal estándar (tabla o <code>qnorm()</code>)</td>
+<td style="text-align: left;">Inversa de la FDA normal estándar (tabla)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(z\)</span></td>
@@ -2382,7 +2267,7 @@ T_m = \frac{1}{p_m}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-25-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-22-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -2392,7 +2277,7 @@ T_m = \frac{1}{p_m}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-26-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-23-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -2566,7 +2451,7 @@ x_T = \bar{x} + K_T\, s
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Normal</td>
-<td style="text-align: left;"><span class="math inline">\(K_T = z_T\)</span>, la variable normal estándar con <span class="math inline">\(\Phi(z_T) = 1 - \frac{1}{T}\)</span> (tabla o <code>qnorm()</code>)</td>
+<td style="text-align: left;"><span class="math inline">\(K_T = z_T\)</span>, la variable normal estándar con <span class="math inline">\(\Phi(z_T) = 1 - \frac{1}{T}\)</span> (tabla)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Log-normal</td>
@@ -2644,7 +2529,7 @@ z = \dfrac{x-\mu}{\sigma}
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Phi(z)\)</span></td>
-<td style="text-align: left;">FDA normal estándar, <span class="math inline">\(P(Z \le z)\)</span>; sin fórmula cerrada: tabla o <code>pnorm()</code></td>
+<td style="text-align: left;">FDA normal estándar, <span class="math inline">\(P(Z \le z)\)</span>; sin fórmula cerrada: se lee en la tabla</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(C_s\)</span>, <span class="math inline">\(C_k\)</span></td>
@@ -3109,7 +2994,6 @@ z = \dfrac{x-\mu}{\sigma}
 <ul>
 <li>Para <span class="math inline">\(z\)</span> negativo: <span class="math inline">\(\Phi(-z) = 1 - \Phi(z)\)</span>. Ejemplo: <span class="math inline">\(\Phi(-1.28) = 1 - 0.8997 = 0.1003\)</span>.</li>
 <li>Al revés, dado <span class="math inline">\(\Phi\)</span> hallar <span class="math inline">\(z\)</span>: se busca el valor dentro del cuadro y se interpola entre las dos columnas vecinas.</li>
-<li>En R: <code>pnorm(z)</code> da <span class="math inline">\(\Phi(z)\)</span> y <code>qnorm(p)</code> da <span class="math inline">\(z\)</span>.</li>
 </ul>
 </section>
 <section id="teorema-del-límite-central-la-idea" class="slide level2">
@@ -3164,7 +3048,7 @@ z = \dfrac{x-\mu}{\sigma}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-28-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-25-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3251,7 +3135,6 @@ z = \dfrac{x-\mu}{\sigma}
 </tbody>
 </table>
 </div>
-<p>En R: <code>pnorm(15, 12, 3)</code>, <code>1 - pnorm(18, 12, 3)</code> y <code>qnorm(0.90, 12, 3)</code>.</p>
 </div></div>
 <p><span class="nota">Si 18 m³/s inunda una toma de agua, se espera que ocurra en unos 2 meses de cada 100.</span></p>
 </section>
@@ -3429,7 +3312,7 @@ f(x)=\dfrac{x^{\beta-1}\, e^{-x/\alpha}}{\alpha^{\beta}\,\Gamma(\beta)}, \quad x
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-30-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-27-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
 </figure>
 </div>
 </div>
@@ -3536,7 +3419,6 @@ x_p \approx \alpha\,\beta \left(1 - \dfrac{1}{9\beta} + z_p \sqrt{\dfrac{1}{9\be
 <li>Mes a mes, este ajuste es el primer paso del SPI.</li>
 </ul>
 </div></div>
-<p>En R, las funciones de la gamma son <code>pgamma()</code> (probabilidad) y <code>qgamma()</code> (cuantil): <code>qgamma(0.10, shape = 2.116, scale = 41.17)</code> da 24.4 mm, casi igual a la aproximación.</p>
 </section>
 <section id="pearson-tipo-iii" class="slide level2 reducida">
 <h2>Pearson tipo III</h2>
@@ -3582,7 +3464,7 @@ f(x)=\dfrac{(x-\delta)^{\beta-1}\, e^{-(x-\delta)/\alpha}}{\alpha^{\beta}\,\Gamm
 <ul>
 <li>Con <span class="math inline">\(C_s &lt; 0\)</span>, <span class="math inline">\(\alpha\)</span> es negativo y la distribución tiene límite superior. Con asimetría pequeña se acerca a la normal.</li>
 <li>Su factor de frecuencia depende de <span class="math inline">\(T\)</span> y de <span class="math inline">\(C_s\)</span>: cuadro de la diapositiva siguiente.</li>
-<li>Como es una gamma corrida en <span class="math inline">\(\delta\)</span>, se calcula con las funciones de la gamma: <span class="math inline">\(P(X \le x)\)</span> es la gamma evaluada en <span class="math inline">\(x - \delta\)</span>; en R, <code>pgamma(x - delta, shape = beta, scale = alfa)</code>.</li>
+<li>Como es una gamma corrida en <span class="math inline">\(\delta\)</span>, se calcula con las funciones de la gamma: <span class="math inline">\(P(X \le x)\)</span> es la gamma evaluada en <span class="math inline">\(x - \delta\)</span>.</li>
 </ul>
 </section>
 <section id="tabla-de-factores-de-frecuencia-de-la-pearson-tipo-iii" class="slide level2 reducida">
@@ -3969,7 +3851,7 @@ K_T = -\frac{\sqrt{6}}{\pi}\left\{0.5772 + \ln\left[\ln\left(\frac{T}{T-1}\right
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-33-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-30-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -3998,7 +3880,7 @@ x_T = \mu + \frac{\sigma}{\xi}\left\{\left[-\ln\left(1-\frac{1}{T}\right)\right]
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-34-1.svg" class="quarto-figure quarto-figure-center" width="720"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-31-1.svg" class="quarto-figure quarto-figure-center" width="720"></p>
 </figure>
 </div>
 </div>
@@ -4038,7 +3920,7 @@ x_T = \mu + \frac{\sigma}{\xi}\left\{\left[-\ln\left(1-\frac{1}{T}\right)\right]
 <section id="la-forma-decide-el-caudal-de-diseño" class="slide level2">
 <h2>La forma decide el caudal de diseño</h2>
 
-<img data-src="tema3_files/figure-revealjs/unnamed-chunk-35-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><ul>
+<img data-src="tema3_files/figure-revealjs/unnamed-chunk-32-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><ul>
 <li>Hasta unos 10 años las tres curvas coinciden; para 1000 años la Fréchet da más del doble que la Weibull invertida.</li>
 <li>Con 30 años de registro, la parte derecha es extrapolación pura: el <span class="math inline">\(\xi\)</span> estimado decide el caudal de diseño.</li>
 </ul>
@@ -4090,25 +3972,12 @@ k \approx 7.8590\,c + 2.9554\,c^2
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-38-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-35-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
-</section>
-<section id="el-mismo-cálculo-con-extremes" class="slide level2">
-<h2>El mismo cálculo con extRemes</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Ajustes con extRemes</span></span>
-<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a>gev_lm <span class="ot">&lt;-</span> <span class="fu">fevd</span>(p_max, <span class="at">type =</span> <span class="st">"GEV"</span>, <span class="at">method =</span> <span class="st">"Lmoments"</span>)</span>
-<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>gev_mv <span class="ot">&lt;-</span> <span class="fu">fevd</span>(p_max, <span class="at">type =</span> <span class="st">"GEV"</span>, <span class="at">method =</span> <span class="st">"MLE"</span>)</span>
-<span id="cb4-4"><a href="" aria-hidden="true" tabindex="-1"></a>gev_lm<span class="sc">$</span>results</span>
-<span id="cb4-5"><a href="" aria-hidden="true" tabindex="-1"></a>gev_mv<span class="sc">$</span>results<span class="sc">$</span>par</span>
-<span id="cb4-6"><a href="" aria-hidden="true" tabindex="-1"></a>ic_mv <span class="ot">&lt;-</span> <span class="fu">ci</span>(gev_mv, <span class="at">return.period =</span> t_ret, <span class="at">type =</span> <span class="st">"return.level"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
-<span id="cb4-7"><a href="" aria-hidden="true" tabindex="-1"></a>ic_mv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><span class="nota"><code>fevd()</code> usa la convención de Coles (<span class="math inline">\(\xi\)</span>); <code>lmom</code> usa <span class="math inline">\(k = -\xi\)</span>.</span></p>
 </section>
 <section id="mínimos-anuales" class="slide level2">
 <h2>Mínimos anuales</h2>
@@ -4131,7 +4000,7 @@ x_T = \lambda\left[-\ln\left(1 - \frac{1}{T}\right)\right]^{1/k}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-41-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-37-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -4221,7 +4090,7 @@ x_{T} = u + \frac{\sigma_u}{\xi}\left[\left(\lambda\, T_E\right)^{\xi} - 1\right
 <section id="cómo-escoger-el-umbral" class="slide level2">
 <h2>Cómo escoger el umbral</h2>
 
-<img data-src="tema3_files/figure-revealjs/unnamed-chunk-43-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><ol type="1">
+<img data-src="tema3_files/figure-revealjs/unnamed-chunk-39-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="960"><ol type="1">
 <li>Vida media residual: desde el umbral adecuado, la media de los excesos crece en línea recta.</li>
 <li>Estabilidad: la forma estimada se mantiene casi constante.</li>
 <li>Entre 2 y 5 eventos por año en promedio.</li>
@@ -4244,7 +4113,7 @@ x_{T} = u + \frac{\sigma_u}{\xi}\left[\left(\lambda\, T_E\right)^{\xi} - 1\right
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-45-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-41-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -4260,7 +4129,7 @@ x_{T} = u + \frac{\sigma_u}{\xi}\left[\left(\lambda\, T_E\right)^{\xi} - 1\right
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-46-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-42-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -4663,7 +4532,6 @@ H_0:\ \text{los datos provienen de la distribución } F_0
 <ol start="5" type="1">
 <li>Decisión: <span class="math inline">\(\chi^2 = 1.2 &lt; 3.84\)</span>, así que no se rechaza la Gumbel.</li>
 </ol>
-<p>En R: <code>qchisq(0.95, df = 1)</code> da 3.84 y <code>1 - pchisq(1.2, df = 1)</code> da <span class="math inline">\(p = 0.27\)</span>.</p>
 <p><span class="nota">Con <span class="math inline">\(\nu = 1\)</span> la prueba solo detecta diferencias muy grandes. Con pocos datos sirve para descartar modelos muy malos, no para escoger entre buenos.</span></p>
 </section>
 <section id="prueba-de-kolmogórov-y-smirnov" class="slide level2 reducida">
@@ -4677,7 +4545,7 @@ D_n = \max_{1 \le i \le n} \left\{ \frac{i}{n} - F_0\!\left(x_{(i)}\right),\ F_0
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-48-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
+<p><img data-src="tema3_files/figure-revealjs/unnamed-chunk-44-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
 </figure>
 </div>
 </div>
@@ -5231,7 +5099,7 @@ BIC = -2\ln \hat{L} + k \ln n
 </ol>
 <p>Ejemplo: 45 caudales máximos anuales hipotéticos, cuenca de 410 km². <a href="data:text/csv;base64,ImVzdGFjaW9uIiwiYW5pbyIsInFfbWF4X20zcyIKIkUwMSIsMTk5Miw3MS42CiJFMDEiLDE5OTMsMzguNgoiRTAxIiwxOTk0LDcxLjMKIkUwMSIsMTk5NSwzMS44CiJFMDEiLDE5OTYsMTMzLjMKIkUwMSIsMTk5NywzNy40CiJFMDEiLDE5OTgsMTQ5LjMKIkUwMSIsMTk5OSw4Ni44CiJFMDEiLDIwMDAsMzkuNAoiRTAxIiwyMDAxLDE1MgoiRTAxIiwyMDAyLDU3LjQKIkUwMSIsMjAwMyw2NgoiRTAxIiwyMDA0LDE5NS45CiJFMDEiLDIwMDUsOTMuMwoiRTAxIiwyMDA2LDEyNi44CiJFMDEiLDIwMDcsMTMyLjMKIkUwMSIsMjAwOCw2NS41CiJFMDEiLDIwMDksNjkuNQoiRTAxIiwyMDEwLDYxLjUKIkUwMSIsMjAxMSwxNTguNgoiRTAxIiwyMDEyLDEyOQoiRTAxIiwyMDEzLDEyOS45CiJFMDEiLDIwMTQsMTE0LjkKIkUwMSIsMjAxNSw3My4xCiJFMDEiLDIwMTYsNzkuOAoiRTAxIiwyMDE3LDU2LjUKIkUwMSIsMjAxOCw3MC43CiJFMDEiLDIwMTksMTExLjQKIkUwMSIsMjAyMCw1NS4yCiJFMDEiLDIwMjEsNjMuNQoiRTAxIiwyMDIyLDg5LjgKIkUwMSIsMjAyMyw4Mi4zCiJFMDIiLDE5ODMsMzE2LjkKIkUwMiIsMTk4NCwxMjkuOQoiRTAyIiwxOTg1LDE1My4zCiJFMDIiLDE5ODYsMTY0LjMKIkUwMiIsMTk4NywxMTguNgoiRTAyIiwxOTg4LDE3MS43CiJFMDIiLDE5ODksMTQ5LjYKIkUwMiIsMTk5MCwxMTEuMwoiRTAyIiwxOTkxLDE1My42CiJFMDIiLDE5OTIsMTgyLjkKIkUwMiIsMTk5MywxMDYuMwoiRTAyIiwxOTk0LDE3OS44CiJFMDIiLDE5OTUsMjg2LjQKIkUwMiIsMTk5Niw2NS43CiJFMDIiLDE5OTcsMjE0LjIKIkUwMiIsMTk5OCwzNTEuMQoiRTAyIiwxOTk5LDE3NC45CiJFMDIiLDIwMDAsNzYuMQoiRTAyIiwyMDAxLDE3My4zCiJFMDIiLDIwMDIsOTkuNAoiRTAyIiwyMDAzLDIwNQoiRTAyIiwyMDA0LDE1OQoiRTAyIiwyMDA1LDE2Mi43CiJFMDIiLDIwMDYsMTUyLjcKIkUwMiIsMjAwNywyMDkuNgoiRTAyIiwyMDA4LDEzOC41CiJFMDIiLDIwMDksMTI5LjkKIkUwMiIsMjAxMCwxNzEuMQoiRTAyIiwyMDExLDIxNi45CiJFMDIiLDIwMTIsOTYuMQoiRTAyIiwyMDEzLDI1NC4zCiJFMDIiLDIwMTQsNjguMQoiRTAyIiwyMDE1LDIyOC40CiJFMDIiLDIwMTYsMjkyLjQKIkUwMiIsMjAxNywxNTIuOAoiRTAyIiwyMDE4LDE2Mi42CiJFMDIiLDIwMTksMzU4LjgKIkUwMiIsMjAyMCwyODcuNQoiRTAyIiwyMDIxLDE3NS41CiJFMDIiLDIwMjIsMTcxLjYKIkUwMiIsMjAyMyw4My43CiJFMDMiLDE5OTYsNjg0LjQKIkUwMyIsMTk5NywyMjMuOQoiRTAzIiwxOTk4LDE4NS44CiJFMDMiLDE5OTksMjYyLjUKIkUwMyIsMjAwMCw0MDcuNgoiRTAzIiwyMDAxLDI3MS42CiJFMDMiLDIwMDIsMzM3LjcKIkUwMyIsMjAwMywzNjkuOQoiRTAzIiwyMDA0LDYwNy43CiJFMDMiLDIwMDUsMzYwLjgKIkUwMyIsMjAwNiwyOTYuOAoiRTAzIiwyMDA3LDQ4Ny44CiJFMDMiLDIwMDgsMzA4LjkKIkUwMyIsMjAwOSwxNjQuOQoiRTAzIiwyMDEwLDUxNS42CiJFMDMiLDIwMTEsMTQwLjQKIkUwMyIsMjAxMiw1MzkuNQoiRTAzIiwyMDEzLDM4Mi4yCiJFMDMiLDIwMTQsMjIxLjUKIkUwMyIsMjAxNSw0NjQuMwoiRTAzIiwyMDE2LDIyOC4zCiJFMDMiLDIwMTcsNDQwCiJFMDMiLDIwMTgsMjI1LjEKIkUwMyIsMjAxOSwzNTYKIkUwMyIsMjAyMCwzMDguMwoiRTAzIiwyMDIxLDMwMQoiRTAzIiwyMDIyLDI1MQoiRTAzIiwyMDIzLDM3Mi41CiJFMDQiLDIwMDIsNjguMwoiRTA0IiwyMDAzLDg2LjgKIkUwNCIsMjAwNCw3OS45CiJFMDQiLDIwMDUsNTAuNgoiRTA0IiwyMDA2LDkxLjMKIkUwNCIsMjAwNyw1OS4zCiJFMDQiLDIwMDgsMTA2LjcKIkUwNCIsMjAwOSwxMzcuNAoiRTA0IiwyMDEwLDU1CiJFMDQiLDIwMTEsNzMuOAoiRTA0IiwyMDEyLDk3LjgKIkUwNCIsMjAxMywxMDYuMwoiRTA0IiwyMDE0LDY4LjIKIkUwNCIsMjAxNSw4NgoiRTA0IiwyMDE2LDE0OQoiRTA0IiwyMDE3LDI0MwoiRTA0IiwyMDE4LDk3LjIKIkUwNCIsMjAxOSwxMjUuOQoiRTA0IiwyMDIwLDQ3LjEKIkUwNCIsMjAyMSwxMTYuMQoiRTA0IiwyMDIyLDcyLjkKIkUwNCIsMjAyMywxNDguOQoiRTA1IiwxOTc5LDcyOC41CiJFMDUiLDE5ODAsNDc5LjYKIkUwNSIsMTk4MSw0ODcuMgoiRTA1IiwxOTgyLDk1Mi4yCiJFMDUiLDE5ODMsNzIzLjEKIkUwNSIsMTk4NCw1MjMuMgoiRTA1IiwxOTg1LDY4OC4zCiJFMDUiLDE5ODYsMjIzLjcKIkUwNSIsMTk4Nyw0NDAuNAoiRTA1IiwxOTg4LDI3OC44CiJFMDUiLDE5ODksNDE5LjUKIkUwNSIsMTk5MCwxODEKIkUwNSIsMTk5MSw1OTEuMwoiRTA1IiwxOTkyLDI2MC4xCiJFMDUiLDE5OTMsNDg2LjkKIkUwNSIsMTk5NCwzMTguOAoiRTA1IiwxOTk1LDYzMS41CiJFMDUiLDE5OTYsNTQzLjgKIkUwNSIsMTk5NywzNzEuOQoiRTA1IiwxOTk4LDY4MC42CiJFMDUiLDE5OTksNDQ0LjYKIkUwNSIsMjAwMCwzMzguOAoiRTA1IiwyMDAxLDQwNwoiRTA1IiwyMDAyLDE0NjkuMgoiRTA1IiwyMDAzLDQxNy4zCiJFMDUiLDIwMDQsNDc3LjQKIkUwNSIsMjAwNSwzMjcKIkUwNSIsMjAwNiw1NDcuNAoiRTA1IiwyMDA3LDYyMy4xCiJFMDUiLDIwMDgsMzc1LjcKIkUwNSIsMjAwOSw1MzQKIkUwNSIsMjAxMCw0NjYuMgoiRTA1IiwyMDExLDM4MC40CiJFMDUiLDIwMTIsODg2LjQKIkUwNSIsMjAxMywyNjUuOQoiRTA1IiwyMDE0LDk0MC43CiJFMDUiLDIwMTUsNTgzLjMKIkUwNSIsMjAxNiw0NTUuOQoiRTA1IiwyMDE3LDQ1MAoiRTA1IiwyMDE4LDQ0MS45CiJFMDUiLDIwMTksNjYyLjQKIkUwNSIsMjAyMCwyMzUuNgoiRTA1IiwyMDIxLDc0My45CiJFMDUiLDIwMjIsOTAzLjEKIkUwNSIsMjAyMywzNjQuMQoiRTA2IiwyMDA1LDc2LjcKIkUwNiIsMjAwNiw0NS4zCiJFMDYiLDIwMDcsNTEKIkUwNiIsMjAwOCwyNQoiRTA2IiwyMDA5LDM5CiJFMDYiLDIwMTAsMTcuNwoiRTA2IiwyMDExLDE1LjcKIkUwNiIsMjAxMiwxMi44CiJFMDYiLDIwMTMsMTcuOAoiRTA2IiwyMDE0LDczLjIKIkUwNiIsMjAxNSwyOC40CiJFMDYiLDIwMTYsMjAuNAoiRTA2IiwyMDE3LDExLjIKIkUwNiIsMjAxOCwyMi40CiJFMDYiLDIwMTksMTYuMwoiRTA2IiwyMDIwLDY2LjUKIkUwNiIsMjAyMSw5NS43CiJFMDYiLDIwMjIsNTQuNQoiRTA2IiwyMDIzLDQ2LjcKIkUwNyIsMTk4OCw2NTMuOQoiRTA3IiwxOTg5LDE4NC40CiJFMDciLDE5OTAsMTg1LjIKIkUwNyIsMTk5MSwyNTEKIkUwNyIsMTk5MiwyMzAuNgoiRTA3IiwxOTkzLDE2MC42CiJFMDciLDE5OTQsMTEyCiJFMDciLDE5OTUsOTMuNwoiRTA3IiwxOTk2LDE3OS42CiJFMDciLDE5OTcsMjIyLjgKIkUwNyIsMTk5OCw2MS41CiJFMDciLDE5OTksMTI1LjQKIkUwNyIsMjAwMCwyOTMuNQoiRTA3IiwyMDAxLDU0Ny45CiJFMDciLDIwMDIsMTUyLjIKIkUwNyIsMjAwMywxMjkuMgoiRTA3IiwyMDA0LDM4MC40CiJFMDciLDIwMDUsMTg2LjUKIkUwNyIsMjAwNiwyMTYuNAoiRTA3IiwyMDA3LDg5LjkKIkUwNyIsMjAwOCwxNTMuOAoiRTA3IiwyMDA5LDEyNi4yCiJFMDciLDIwMTAsMTExLjcKIkUwNyIsMjAxMSwxMzUuMwoiRTA3IiwyMDEyLDE2My42CiJFMDciLDIwMTMsMTYyLjgKIkUwNyIsMjAxNCwxNjcuNQoiRTA3IiwyMDE1LDE2NS4xCiJFMDciLDIwMTYsMTEwLjEKIkUwNyIsMjAxNywxNzIuNwoiRTA3IiwyMDE4LDIwOC4zCiJFMDciLDIwMTksMjIyLjgKIkUwNyIsMjAyMCwxNzYuNgoiRTA3IiwyMDIxLDE5MgoiRTA3IiwyMDIyLDIwMi4yCiJFMDciLDIwMjMsMzA2LjEKIkUwOCIsMTk5NCwxMTIyLjQKIkUwOCIsMTk5NSwyNDguNQoiRTA4IiwxOTk2LDU3NQoiRTA4IiwxOTk3LDc3Ni43CiJFMDgiLDE5OTgsMjYxLjUKIkUwOCIsMTk5OSw4MDIuNgoiRTA4IiwyMDAwLDY1Ny40CiJFMDgiLDIwMDEsNzQ5LjYKIkUwOCIsMjAwMiw1ODMuOAoiRTA4IiwyMDAzLDg4MS4xCiJFMDgiLDIwMDQsNjMyLjgKIkUwOCIsMjAwNSwyMjIKIkUwOCIsMjAwNiw3NjguNQoiRTA4IiwyMDA3LDM0OS4zCiJFMDgiLDIwMDgsNDA4LjgKIkUwOCIsMjAwOSwzMDcuMwoiRTA4IiwyMDEwLDExODYuMgoiRTA4IiwyMDExLDUyOS40CiJFMDgiLDIwMTIsODY4LjQKIkUwOCIsMjAxMyw4MTEuOQoiRTA4IiwyMDE0LDUwMy4xCiJFMDgiLDIwMTUsNzI5LjkKIkUwOCIsMjAxNiwxMTM2LjUKIkUwOCIsMjAxNyw3MDcuOQoiRTA4IiwyMDE4LDEwODIuMwoiRTA4IiwyMDE5LDQ3OS42CiJFMDgiLDIwMjAsODk1LjcKIkUwOCIsMjAyMSw0NzEuMQoiRTA4IiwyMDIyLDMwMC43CiJFMDgiLDIwMjMsNDI0LjcKIkUwOSIsMTk5OSwzMC43CiJFMDkiLDIwMDAsMTAwLjMKIkUwOSIsMjAwMSw2NC45CiJFMDkiLDIwMDIsMTA3LjIKIkUwOSIsMjAwMyw5MS4xCiJFMDkiLDIwMDQsMTQyCiJFMDkiLDIwMDUsMTEwLjQKIkUwOSIsMjAwNiw2Mi41CiJFMDkiLDIwMDcsNDQuOAoiRTA5IiwyMDA4LDE1Ny44CiJFMDkiLDIwMDksNTkuNwoiRTA5IiwyMDEwLDkwLjYKIkUwOSIsMjAxMSw3MwoiRTA5IiwyMDEyLDEzNy45CiJFMDkiLDIwMTMsMTExCiJFMDkiLDIwMTQsMTAxLjkKIkUwOSIsMjAxNSw4MC43CiJFMDkiLDIwMTYsOTQuOAoiRTA5IiwyMDE3LDU4LjIKIkUwOSIsMjAxOCw0MC44CiJFMDkiLDIwMTksMTEwLjIKIkUwOSIsMjAyMCw2My44CiJFMDkiLDIwMjEsMjM1LjMKIkUwOSIsMjAyMiw5Ny45CiJFMDkiLDIwMjMsNjkuMwoiRTEwIiwxOTg2LDU0My42CiJFMTAiLDE5ODcsMTcwLjgKIkUxMCIsMTk4OCw1MDQuNQoiRTEwIiwxOTg5LDI2Ni40CiJFMTAiLDE5OTAsMzA0LjEKIkUxMCIsMTk5MSwxMTkuOAoiRTEwIiwxOTkyLDI5OS44CiJFMTAiLDE5OTMsMTY3LjQKIkUxMCIsMTk5NCwxNjQuMgoiRTEwIiwxOTk1LDEyMy40CiJFMTAiLDE5OTYsNDI2LjgKIkUxMCIsMTk5NywxNTYuNQoiRTEwIiwxOTk4LDMxMS4zCiJFMTAiLDE5OTksMTUxLjMKIkUxMCIsMjAwMCwxNjQuOAoiRTEwIiwyMDAxLDMwNy40CiJFMTAiLDIwMDIsMjQ4LjIKIkUxMCIsMjAwMywyODQuOQoiRTEwIiwyMDA0LDI1OAoiRTEwIiwyMDA1LDI2Ni4xCiJFMTAiLDIwMDYsMTgyLjQKIkUxMCIsMjAwNywyNzUuNAoiRTEwIiwyMDA4LDMzNS45CiJFMTAiLDIwMDksNTMwLjgKIkUxMCIsMjAxMCwyMTcuOQoiRTEwIiwyMDExLDIwMi40CiJFMTAiLDIwMTIsNDMxLjUKIkUxMCIsMjAxMywzNDguMwoiRTEwIiwyMDE0LDE4MC4zCiJFMTAiLDIwMTUsMTM0LjkKIkUxMCIsMjAxNiwxMzAuMQoiRTEwIiwyMDE3LDMyMC4xCiJFMTAiLDIwMTgsMzM3LjcKIkUxMCIsMjAxOSwyNTcuMgoiRTEwIiwyMDIwLDIwNC4xCiJFMTAiLDIwMjEsMTE3LjcKIkUxMCIsMjAyMiwxMjIuOQoiRTEwIiwyMDIzLDI1Ni42Cg==" download="caudal_maximo_region_hipotetica.csv" class="boton-datos">⬇ Descargar <code>caudal_maximo_region_hipotetica.csv</code></a></p>
 
-<img data-src="tema3_files/figure-revealjs/unnamed-chunk-51-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"></section>
+<img data-src="tema3_files/figure-revealjs/unnamed-chunk-47-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"></section>
 <section id="el-caudal-de-diseño-con-su-incertidumbre" class="slide level2 reducida">
 <h2>El caudal de diseño con su incertidumbre</h2>
 <div class="columns">
@@ -5294,20 +5162,6 @@ x_T = \mu + \frac{\sigma}{k}\left[1 - \left(-\ln F\right)^{k}\right], \quad F = 
 </ol>
 <p>Con la LP3 el valor central es 1325 m³/s.</p>
 </div></div>
-</section>
-<section id="remuestreo-en-r" class="slide level2">
-<h2>Remuestreo en R</h2>
-<p>El intervalo del paso 4 se obtiene con el paquete <code>lmomco</code>. Cada línea hace un paso del remuestreo:</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">29</span>)                               <span class="co"># para repetir el mismo sorteo</span></span>
-<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>q100_boot <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {             <span class="co"># 2000 repeticiones</span></span>
-<span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a>  muestra <span class="ot">&lt;-</span> <span class="fu">sample</span>(q, <span class="at">replace =</span> <span class="cn">TRUE</span>)     <span class="co"># 45 años sorteados con reemplazo</span></span>
-<span id="cb5-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">quagev</span>(<span class="fl">0.99</span>, <span class="fu">pelgev</span>(<span class="fu">samlmu</span>(muestra)))    <span class="co"># L-momentos, GEV y x100</span></span>
-<span id="cb5-5"><a href="" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb5-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(q100_boot, <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.95</span>))         <span class="co"># intervalo de 90 %</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><code>q</code> es el vector con los 45 caudales máximos anuales.</p>
-<p><span class="nota">El intervalo, de 965 a 1765 m³/s, va de 29 % por debajo a 30 % por encima del valor central: es más grande que la diferencia entre la GEV y la LP3 (1357 frente a 1325 m³/s).</span></p>
 </section>
 <section id="casos-especiales-poblaciones-mixtas" class="slide level2 reducida">
 <h2>Casos especiales: poblaciones mixtas</h2>

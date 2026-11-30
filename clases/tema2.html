@@ -27,71 +27,6 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -113,7 +48,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="tema2_files/libs/revealjs/dist/theme/quarto-d4118fa43cd0917421345dd1bc78beec.css">
+  <link rel="stylesheet" href="tema2_files/libs/revealjs/dist/theme/quarto-a6663498eed6ed8e634019623fb0ecde.css">
   <link href="tema2_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="tema2_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="tema2_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -430,7 +365,6 @@ F_c = \dfrac{s_{\text{mayor}}^2}{s_{\text{menor}}^2}
 <p><span class="math inline">\(s_{\text{mayor}}^2\)</span>, <span class="math inline">\(s_{\text{menor}}^2\)</span>: la mayor y la menor de las varianzas de los dos tramos. Se compara <span class="math inline">\(F_c\)</span> con <span class="math inline">\(F_{0.95}\)</span>; en el numerador van los grados de libertad del tramo de varianza mayor.</p>
 <ul>
 <li>Basta con que una prueba rechace para corregir. Si ninguna rechaza, la serie se deja como está.</li>
-<li>En R: <code>t.test(x1, x2, var.equal = TRUE)</code> y <code>var.test()</code>.</li>
 </ul>
 </div></div>
 </section>
@@ -825,44 +759,6 @@ b_j = r_j\,\frac{s_{j+1}}{s_j}
 </ol>
 <p><a href="data:text/csv;base64,ImFuaW8iLCJlbmUiLCJmZWIiLCJtYXIiLCJhYnIiLCJtYXkiLCJqdW4iLCJqdWwiLCJhZ28iLCJzZXAiLCJvY3QiLCJub3YiLCJkaWMiCjE5NjcsNC40LDMuMSwyLjQsMi43LDUuNyw2LjcsNy41LDEyLjUsMTgsMTYuMyw5LjgsNy43CjE5NjgsNS44LDYuNSw2LjcsNC42LDE1LjUsMTIuOSwxMS42LDcuOCwxNi44LDE0LDguNSwxMgoxOTY5LDUuNywzLjQsMi43LDIuNyw1LjcsNy44LDcuNSwxMS4zLDEwLjQsMTQuNywxNC43LDEwLjMKMTk3MCw0LjgsNC44LDMuMSwzLjUsOC4yLDEwLjUsOS45LDE1LjYsMjIuMywyMC45LDEyLjUsNy40CjE5NzEsMTEuMSwxOS42LDcuMiw0LjUsMTEuNCwxMy4yLDIxLjMsMTIuNCwxNS43LDIwLDE1LDEwLjgKMTk3Miw2LjEsNy45LDUsNC4yLDEwLjMsMTYuNCw4LjcsOS4xLDE2LjksMTcuNywxOS45LDExLjUKMTk3Myw1LjksMy43LDQuNywzLjIsNS41LDE0LjIsMTcuNSwxNC4zLDE4LjMsMTksMTcuNywyMC4yCjE5NzQsOC43LDcuMiw2LjgsNi42LDE2LjUsMTUuOCwxMy4zLDE2LjUsMjIuNCwyNS42LDE5LjEsMjguOAoxOTc1LDE2LjIsOS40LDUuOSw1LjIsMTAuMywxOS4yLDEwLjgsOC45LDE2LjYsMTQuOSwxNC42LDEwLjIKMTk3Niw5LjQsNi4yLDMuOCw0LjgsOC42LDguNCw4LjYsNy4xLDEwLjksMTEuNiwxNy43LDkuNgoxOTc3LDkuOSw1LjcsNC44LDQuMiwxMSw3LjUsOSwxMC44LDEzLjgsMTQuOCwyMS41LDExLjYKMTk3OCw2LDQuMiwzLjMsNS4yLDEyLjQsMTkuOCwxMS4zLDExLjksMTcuNCwyMSwxOS45LDI0LjUKMTk3OSw3LjgsNC41LDQuMSw0LDE1LjgsMTAuOSw5LjgsNy45LDE1LjksMTcuNiwzMS4xLDEzLjgKMTk4MCwyMCw2LjcsNC4xLDUuNyw2LjYsOS41LDcuNSw4LjksMTIuMiwxNS42LDIwLjEsOC45CjE5ODEsMTIuNSw4LjQsNC45LDQuNyw3LjUsMTIuOSwxMy41LDEwLjQsMTEuOSwxMi4zLDEzLjksMTEuNAoxOTgyLDUuOSw0LDMuMyw0LjMsMTYuNiwxMC4zLDEyLjYsMTMuMywxNywyMC45LDI1LjcsMTQuNAoxOTgzLDcuOCw1LjEsMy40LDUuNSwxNS41LDE0LjQsMTkuOCwxOC41LDE1LjcsMjYuMiw0Ny40LDI1LjQKMTk4NCw5LjIsMTcuOCw1LjQsMy40LDcuMSwxMS44LDEwLjMsMTEuNiwxMC40LDEyLjksMTMuNCw2LjEKMTk4NSw4LjksNC4zLDQuOSw0LjMsNy4xLDEzLjgsMTUuOSwyMS44LDIxLDE5LjcsMzMuNywyNy4zCjE5ODYsMTYuNywxMC4zLDcuMyw2LjcsMTAsMTMuMSwxMiwxNC45LDEwLjgsMjgsMTkuNCwyMS4zCjE5ODcsMTIuOCw2LjgsNiw3LjIsMTAuNiw5LjUsMTIuMiwxMi4yLDE0LjMsMTMuNCwyMy4zLDguMwoxOTg4LDUuMyw0LjMsNC43LDQuMyw1LjksNi40LE5BLE5BLDguOSwxMy43LDEwLDcuNQoxOTg5LDUuOSw0LjcsNC4xLDQuMyw3LjYsMTEuMyw4LjYsOC41LDE4LjQsTkEsMTEuNSwxMy41CjE5OTAsTkEsTkEsMy42LDIuNiw1LjksNy40LDEwLjQsNC41LDcuNywxMi41LDE1LjIsNy4zCjE5OTEsNC4xLDUuOSwyLjgsMy4xLDMuNSwzLjcsNi41LDcuNCw3LjcsMTYuNixOQSwxMC42CjE5OTIsNi44LDYuMixOQSxOQSwxMCxOQSw3LjUsNy43LDcuOSwxMi40LDE1LjgsNS4xCjE5OTMsTkEsMTAuNSwxMC41LDEwLjksTkEsMTcuOSwxNC4xLDEwLjcsMTYuNSwxOS41LDExLjUsNS41CjE5OTQsTkEsMi4xLDIsMS44LDQuNCw2LjgsNS4zLDYuNyw4LjIsTkEsTkEsOC45CjE5OTUsNy4xLDUuNSw0LjUsNC4zLDcuNCwxNC40LDkuNiwxMi41LE5BLDE3LjQsMjEuMSxOQQoxOTk2LE5BLDQuNiwzLjQsOS43LDExLDExLjUsMTAuNiwxNC4zLDE0LjIsMTUuNCwxMy4xLDkuMwoxOTk3LE5BLE5BLE5BLDcuOSwyMC43LE5BLDE4LjcsMTguOSwyMC4xLDE0LjEsMTAsTkEKMTk5OCxOQSw0LDQuMSwzLjEsNC4xLDEzLjEsOC45LE5BLE5BLE5BLE5BLE5BCg==" download="caudal_mensual_estacion_montana.csv" class="boton-datos">⬇ Descargar <code>caudal_mensual_estacion_montana.csv</code></a></p>
 </div></div>
-</section>
-<section id="código-un-paso-del-modelo" class="slide level2">
-<h2>Código: un paso del modelo</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Caudal medio mensual (m³/s), en orden cronológico</span></span>
-<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>caudal <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../datos/caudal_mensual_estacion_montana.csv"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>anio, <span class="at">names_to =</span> <span class="st">"mes_txt"</span>, <span class="at">values_to =</span> <span class="st">"q"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mes =</span> <span class="fu">match</span>(mes_txt, <span class="fu">c</span>(<span class="st">"ene"</span>, <span class="st">"feb"</span>, <span class="st">"mar"</span>, <span class="st">"abr"</span>, <span class="st">"may"</span>, <span class="st">"jun"</span>,</span>
-<span id="cb1-7"><a href="" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"jul"</span>, <span class="st">"ago"</span>, <span class="st">"sep"</span>, <span class="st">"oct"</span>, <span class="st">"nov"</span>, <span class="st">"dic"</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb1-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(anio, mes)</span>
-<span id="cb1-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Parámetros de cada mes j: media, desviación y correlación con j + 1</span></span>
-<span id="cb1-11"><a href="" aria-hidden="true" tabindex="-1"></a>parametros <span class="ot">&lt;-</span> caudal <span class="sc">%&gt;%</span></span>
-<span id="cb1-12"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">q_siguiente =</span> <span class="fu">lead</span>(q)) <span class="sc">%&gt;%</span>   <span class="co"># diciembre se empareja con el enero siguiente</span></span>
-<span id="cb1-13"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(mes) <span class="sc">%&gt;%</span></span>
-<span id="cb1-14"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span>(q, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-15"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="at">desv =</span> <span class="fu">sd</span>(q, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-16"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="at">r =</span> <span class="fu">cor</span>(q, q_siguiente, <span class="at">use =</span> <span class="st">"complete.obs"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-17"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">media_sig =</span> <span class="fu">lead</span>(media, <span class="at">default =</span> <span class="fu">first</span>(media)),</span>
-<span id="cb1-18"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">desv_sig =</span> <span class="fu">lead</span>(desv, <span class="at">default =</span> <span class="fu">first</span>(desv)),</span>
-<span id="cb1-19"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">b =</span> r <span class="sc">*</span> desv_sig <span class="sc">/</span> desv)</span>
-<span id="cb1-20"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Un paso del modelo: del mes j (caudal q_j) al mes siguiente</span></span>
-<span id="cb1-22"><a href="" aria-hidden="true" tabindex="-1"></a>paso <span class="ot">&lt;-</span> <span class="cf">function</span>(q_j, j, <span class="at">z =</span> <span class="dv">0</span>) {</span>
-<span id="cb1-23"><a href="" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> parametros[j, ]</span>
-<span id="cb1-24"><a href="" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>media_sig <span class="sc">+</span> p<span class="sc">$</span>b <span class="sc">*</span> (q_j <span class="sc">-</span> p<span class="sc">$</span>media) <span class="sc">+</span> z <span class="sc">*</span> p<span class="sc">$</span>desv_sig <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> p<span class="sc">$</span>r<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb1-25"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-26"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Relleno en cadena con Z = 0</span></span>
-<span id="cb1-28"><a href="" aria-hidden="true" tabindex="-1"></a>caudal<span class="sc">$</span>relleno <span class="ot">&lt;-</span> <span class="fu">is.na</span>(caudal<span class="sc">$</span>q)</span>
-<span id="cb1-29"><a href="" aria-hidden="true" tabindex="-1"></a>caudal<span class="sc">$</span>q_completo <span class="ot">&lt;-</span> caudal<span class="sc">$</span>q</span>
-<span id="cb1-30"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">which</span>(caudal<span class="sc">$</span>relleno)) {</span>
-<span id="cb1-31"><a href="" aria-hidden="true" tabindex="-1"></a>  j <span class="ot">&lt;-</span> <span class="cf">if</span> (caudal<span class="sc">$</span>mes[i] <span class="sc">==</span> <span class="dv">1</span>) <span class="dv">12</span> <span class="cf">else</span> caudal<span class="sc">$</span>mes[i] <span class="sc">-</span> <span class="dv">1</span>   <span class="co"># mes anterior</span></span>
-<span id="cb1-32"><a href="" aria-hidden="true" tabindex="-1"></a>  caudal<span class="sc">$</span>q_completo[i] <span class="ot">&lt;-</span> <span class="fu">paso</span>(caudal<span class="sc">$</span>q_completo[i <span class="sc">-</span> <span class="dv">1</span>], j)</span>
-<span id="cb1-33"><a href="" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </section></section>
 <section>
 <section id="precipitacion" class="title-slide slide level1 separador center" data-background-color="#10199e">
@@ -889,7 +785,7 @@ b_j = r_j\,\frac{s_{j+1}}{s_j}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-14-1.svg" class="quarto-figure quarto-figure-center" width="768"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-13-1.svg" class="quarto-figure quarto-figure-center" width="768"></p>
 </figure>
 </div>
 </div>
@@ -1060,7 +956,7 @@ b = \frac{\sum (H_i - \bar{H})(P_i - \bar{P})}{\sum (H_i - \bar{H})^2}, \qquad a
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-16-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -1136,7 +1032,7 @@ b = \frac{\sum (H_i - \bar{H})(P_i - \bar{P})}{\sum (H_i - \bar{H})^2}, \qquad a
 <section id="variación-dentro-de-una-tormenta-en-costa-rica" class="slide level2">
 <h2>Variación dentro de una tormenta en Costa Rica</h2>
 
-<img data-src="tema2_files/figure-revealjs/unnamed-chunk-18-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:92.0%"><p><span class="nota">Curvas de masa adimensionales; línea de color: mediana de cada grupo; diagonal: lluvia uniforme. Fuentes: <span class="citation" data-cites="Murillo1994">Murillo Muñoz (<a href="#/referencias" role="doc-biblioref" onclick="">1994</a>)</span>, <span class="citation" data-cites="Garcia2015Terraba">García Camacho (<a href="#/referencias" role="doc-biblioref" onclick="">2015</a>)</span> y <span class="citation" data-cites="Maroto2011">Maroto (<a href="#/referencias" role="doc-biblioref" onclick="">2011</a>)</span>.</span></p>
+<img data-src="tema2_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:92.0%"><p><span class="nota">Curvas de masa adimensionales; línea de color: mediana de cada grupo; diagonal: lluvia uniforme. Fuentes: <span class="citation" data-cites="Murillo1994">Murillo Muñoz (<a href="#/referencias" role="doc-biblioref" onclick="">1994</a>)</span>, <span class="citation" data-cites="Garcia2015Terraba">García Camacho (<a href="#/referencias" role="doc-biblioref" onclick="">2015</a>)</span> y <span class="citation" data-cites="Maroto2011">Maroto (<a href="#/referencias" role="doc-biblioref" onclick="">2011</a>)</span>.</span></p>
 </section>
 <section id="análisis-de-una-tormenta" class="slide level2">
 <h2>Análisis de una tormenta</h2>
@@ -1159,7 +1055,7 @@ i = \frac{\Delta h}{\Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-20-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-19-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
 </figure>
 </div>
 </div>
@@ -1169,7 +1065,7 @@ i = \frac{\Delta h}{\Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-21-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-20-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
 </figure>
 </div>
 </div>
@@ -1197,7 +1093,7 @@ i = \frac{\Delta h}{\Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-23-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-22-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1223,7 +1119,7 @@ i = \frac{\Delta h}{\Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-24-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-23-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1451,7 +1347,7 @@ FRA = \frac{P_A}{P_0} = 1 - e^{-1.1\,t^{0.25}} + e^{-1.1\,t^{0.25} - 0.003863\,A
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-25-1.svg" class="quarto-figure quarto-figure-center" width="652"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-24-1.svg" class="quarto-figure quarto-figure-center" width="652"></p>
 </figure>
 </div>
 </div>
@@ -1872,7 +1768,7 @@ E = \underbrace{\color{#E07B39}{\frac{\Delta}{\Delta + \gamma}\,E_r}}_{\text{té
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-26-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-25-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1908,7 +1804,7 @@ R_n = \underbrace{\color{#8E5BA8}{(1 - \alpha)\,R_s}}_{\text{onda corta absorbid
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-27-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-26-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
 </figure>
 </div>
 </div>
@@ -2324,7 +2220,7 @@ k_s =
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-30-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-29-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2716,7 +2612,7 @@ ET_o = \frac{0.408\,\Delta\,(R_n - G) + \gamma\,\dfrac{900}{T + 273}\,u_2\,(e_s 
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-31-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-30-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2848,7 +2744,7 @@ p_i = \frac{i}{n + 1}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-33-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-32-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2911,7 +2807,7 @@ P = 100\,\frac{2m - 1}{2n}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-35-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-34-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -3016,7 +2912,7 @@ P = 100\,\frac{2m - 1}{2n}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-37-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-36-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3148,7 +3044,7 @@ K_t = \max\left(0,\; K_{t-1} + D_t - I_t\right), \qquad K_0 = 0, \qquad \text{Vo
 <ol type="1">
 <li>Enero: <span class="math inline">\(K = \max(0,\; 0 + 2.2 - 1.2) = 1.0\)</span>; febrero 2.4; marzo 4.0; abril 5.7; mayo 6.4 hm³.</li>
 <li>Desde junio el déficit baja: 4.6, 3.6, 2.0 y cero en setiembre.</li>
-<li>En el año 2, más seco, sube hasta 7.6 hm³ en mayo. Volumen útil: 7.6 hm³ (en R, <code>reservoir::Rippl()</code>).</li>
+<li>En el año 2, más seco, sube hasta 7.6 hm³ en mayo. Volumen útil: 7.6 hm³.</li>
 </ol>
 </section>
 <section id="curva-masa-y-volumen-útil" class="slide level2">
@@ -3274,7 +3170,7 @@ Q_{\text{riego}} = \frac{(ET_c - P_e)\, A}{1000\, E\, \Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-41-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-40-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3296,7 +3192,7 @@ Q_{\text{riego}} = \frac{(ET_c - P_e)\, A}{1000\, E\, \Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-43-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-42-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3651,7 +3547,7 @@ DH_i = ETP_i - ETR_i
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-45-1.svg" class="quarto-figure quarto-figure-center" width="720"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-44-1.svg" class="quarto-figure quarto-figure-center" width="720"></p>
 </figure>
 </div>
 </div>
@@ -3755,7 +3651,7 @@ DH_i = ETP_i - ETR_i
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-48-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-47-1.svg" class="quarto-figure quarto-figure-center" width="624"></p>
 </figure>
 </div>
 </div>
@@ -3844,7 +3740,7 @@ F =
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-49-1.svg" class="quarto-figure quarto-figure-center" width="556"></p>
+<p><img data-src="tema2_files/figure-revealjs/unnamed-chunk-48-1.svg" class="quarto-figure quarto-figure-center" width="556"></p>
 </figure>
 </div>
 </div>

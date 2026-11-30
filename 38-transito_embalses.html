@@ -1375,10 +1375,25 @@ Cuidado
 <p>Si el intervalo es grande y la función <span class="math inline">\(2S/\Delta t + Q\)</span> está tabulada con pocos niveles, la interpolación lineal introduce errores. Si el embalse es pequeño respecto del volumen de la crecida, la relación entre <span class="math inline">\(S\)</span> y <span class="math inline">\(Q\)</span> es casi vertical y el método se vuelve sensible a <span class="math inline">\(\Delta t\)</span>. En los dos casos conviene reducir el intervalo y comparar con la solución por Runge-Kutta, que no necesita tabular la función.</p>
 </div>
 </div>
+<p>La <a href="#fig-te-nivel-transito" class="quarto-xref">Figura&nbsp;<span>38.4</span></a> sigue el nivel del embalse durante el tránsito del ejemplo. Mientras la entrada supera a la salida (área verde), la diferencia se queda en el embalse: el volumen almacenado crece y el nivel sube, y con él la carga sobre el vertedor y el caudal de salida. Cuando las dos curvas se cruzan, <span class="math inline">\(dS/dt = I - Q = 0\)</span>: el almacenamiento deja de crecer, el nivel llega a su máximo y la salida a su pico, todo en el mismo instante. Desde ahí la salida supera a la entrada (área anaranjada), el embalse devuelve lo guardado y el nivel baja despacio hacia la cresta. El área verde y la anaranjada tienen el mismo volumen: es el agua que el embalse guardó y luego devolvió.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-te-nivel-transito" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres partes. Arriba, los hidrogramas de entrada y salida; el área entre ellos es verde mientras la entrada es mayor y anaranjada después del cruce. En medio, el nivel del embalse sube de 110 m a 112.84 m en la hora 6, donde la salida tiene su pico, y luego baja. Abajo, tres esquemas del embalse en las horas 4, 6 y 11, con el agua a 111.85, 112.84 y 111.34 m sobre un vertedor con cresta en 110 m." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-te-nivel-transito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="38-transito_embalses_files/figure-html/fig-te-nivel-transito-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;38.4: Nivel del embalse durante el tránsito de la creciente del ejemplo."><img src="38-transito_embalses_files/figure-html/fig-te-nivel-transito-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Tres partes. Arriba, los hidrogramas de entrada y salida; el área entre ellos es verde mientras la entrada es mayor y anaranjada después del cruce. En medio, el nivel del embalse sube de 110 m a 112.84 m en la hora 6, donde la salida tiene su pico, y luego baja. Abajo, tres esquemas del embalse en las horas 4, 6 y 11, con el agua a 111.85, 112.84 y 111.34 m sobre un vertedor con cresta en 110 m."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-nivel-transito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;38.4: Nivel del embalse durante el tránsito de la creciente del ejemplo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-te-avenida" class="level2" data-number="38.5">
 <h2 data-number="38.5" class="anchored" data-anchor-id="sec-te-avenida"><span class="header-section-number">38.5</span> Avenida de diseño del vertedor</h2>
-<p>La avenida de diseño del vertedor es el hidrograma de entrada con el que se dimensionan el vertedor y la cortina. Al transitarla por el embalse se obtienen dos números: el caudal máximo de salida, que es el caudal de diseño del vertedor y del disipador de energía, y el nivel máximo del agua, que es el NAME (<a href="#tbl-te-siglas" class="quarto-xref">Cuadro&nbsp;<span>38.1</span></a>). Sobre el NAME se agrega el borde libre y así queda la cota de la corona de la cortina. El procedimiento completo tiene siete pasos (<a href="#fig-te-avenida-pasos" class="quarto-xref">Figura&nbsp;<span>38.4</span></a>):</p>
+<p>La avenida de diseño del vertedor es el hidrograma de entrada con el que se dimensionan el vertedor y la cortina. Al transitarla por el embalse se obtienen dos números: el caudal máximo de salida, que es el caudal de diseño del vertedor y del disipador de energía, y el nivel máximo del agua, que es el NAME (<a href="#tbl-te-siglas" class="quarto-xref">Cuadro&nbsp;<span>38.1</span></a>). Sobre el NAME se agrega el borde libre y así queda la cota de la corona de la cortina. El procedimiento completo tiene siete pasos (<a href="#fig-te-avenida-pasos" class="quarto-xref">Figura&nbsp;<span>38.5</span></a>):</p>
 <ol type="1">
 <li>Clasificar la presa según las consecuencias de una falla.</li>
 <li>Escoger el criterio de la avenida de diseño: creciente máxima probable o un periodo de retorno.</li>
@@ -1393,10 +1408,10 @@ Cuidado
 <div id="fig-te-avenida-pasos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama de flujo vertical con siete cajas: clasificar la presa, escoger el criterio, calcular el hidrograma de entrada, transitar por el embalse, leer caudal de diseño y NAME, agregar el borde libre y comparar tamaños del vertedor, con una flecha de regreso desde la última caja hasta el tránsito" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-avenida-pasos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-avenida-pasos-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;38.4: Pasos para definir la avenida de diseño y la cota de la corona."><img src="38-transito_embalses_files/figure-html/fig-te-avenida-pasos-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Diagrama de flujo vertical con siete cajas: clasificar la presa, escoger el criterio, calcular el hidrograma de entrada, transitar por el embalse, leer caudal de diseño y NAME, agregar el borde libre y comparar tamaños del vertedor, con una flecha de regreso desde la última caja hasta el tránsito"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-avenida-pasos-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;38.5: Pasos para definir la avenida de diseño y la cota de la corona."><img src="38-transito_embalses_files/figure-html/fig-te-avenida-pasos-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Diagrama de flujo vertical con siete cajas: clasificar la presa, escoger el criterio, calcular el hidrograma de entrada, transitar por el embalse, leer caudal de diseño y NAME, agregar el borde libre y comparar tamaños del vertedor, con una flecha de regreso desde la última caja hasta el tránsito"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-avenida-pasos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.4: Pasos para definir la avenida de diseño y la cota de la corona.
+Figura&nbsp;38.5: Pasos para definir la avenida de diseño y la cota de la corona.
 </figcaption>
 </figure>
 </div>
@@ -1470,32 +1485,32 @@ Q = \frac{(P - I_a)^2}{P - I_a + S} = \frac{(258.89 - 76.3)^2}{258.89 - 76.3 + 3
 \]</span></p>
 <p>Paso 4. Factor de escala. El hidrograma de diseño debe tener la forma del hidrograma crítico observado y el volumen de la escorrentía de diseño. Como el volumen es proporcional a la lámina de escorrentía, cada ordenada observada se multiplica por <span class="math display">\[
 F = \frac{59.08}{28.72} = 2.06
-\]</span> Con este factor, el pico del hidrograma de diseño resultó de 1338.6 m³/s (<a href="#fig-te-escalado" class="quarto-xref">Figura&nbsp;<span>38.5</span></a>).</p>
+\]</span> Con este factor, el pico del hidrograma de diseño resultó de 1338.6 m³/s (<a href="#fig-te-escalado" class="quarto-xref">Figura&nbsp;<span>38.6</span></a>).</p>
 <p>Paso 5. Tránsito. El hidrograma se transitó por el embalse con HEC-HMS, con la curva de volúmenes y un cimacio con tres compuertas radiales. El pico de salida fue de 892.9 m³/s, con el agua en la cota 119 m. Ese es el caudal de diseño del vertedor y del disipador de energía.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-te-escalado" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dos hidrogramas con la misma forma: el observado, más bajo, y el de diseño, cuyas ordenadas son 2.06 veces las del observado, con flechas verticales que indican la multiplicación en tres instantes" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-escalado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-escalado-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;38.5: Escalamiento del hidrograma crítico observado (forma hipotética)."><img src="38-transito_embalses_files/figure-html/fig-te-escalado-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Dos hidrogramas con la misma forma: el observado, más bajo, y el de diseño, cuyas ordenadas son 2.06 veces las del observado, con flechas verticales que indican la multiplicación en tres instantes"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-escalado-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;38.6: Escalamiento del hidrograma crítico observado (forma hipotética)."><img src="38-transito_embalses_files/figure-html/fig-te-escalado-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Dos hidrogramas con la misma forma: el observado, más bajo, y el de diseño, cuyas ordenadas son 2.06 veces las del observado, con flechas verticales que indican la multiplicación en tres instantes"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-escalado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.5: Escalamiento del hidrograma crítico observado (forma hipotética).
+Figura&nbsp;38.6: Escalamiento del hidrograma crítico observado (forma hipotética).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Interpretación.</strong> La ventaja del procedimiento es que la forma del hidrograma sale de la propia cuenca y no de un hidrograma sintético. Su debilidad es que depende de un número de curva calibrado con pocas tormentas. En Marimba, los números de curva de las tormentas registradas variaron entre 40 y 94 <span class="citation" data-cites="castro2025marimba">(Castro Alfaro 2025)</span>. Con la misma lluvia de diseño, esa diferencia lleva la escorrentía de 59 a 240 mm, cuatro veces más (<a href="#fig-te-cn-sensibilidad" class="quarto-xref">Figura&nbsp;<span>38.6</span></a>). Escoger el evento crítico es, por eso, la decisión que más pesa en el resultado.</p>
+<p><strong>Interpretación.</strong> La ventaja del procedimiento es que la forma del hidrograma sale de la propia cuenca y no de un hidrograma sintético. Su debilidad es que depende de un número de curva calibrado con pocas tormentas. En Marimba, los números de curva de las tormentas registradas variaron entre 40 y 94 <span class="citation" data-cites="castro2025marimba">(Castro Alfaro 2025)</span>. Con la misma lluvia de diseño, esa diferencia lleva la escorrentía de 59 a 240 mm, cuatro veces más (<a href="#fig-te-cn-sensibilidad" class="quarto-xref">Figura&nbsp;<span>38.7</span></a>). Escoger el evento crítico es, por eso, la decisión que más pesa en el resultado.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-te-cn-sensibilidad" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva creciente de la escorrentía directa contra el número de curva, de 59 mm con CN 40 a 240 mm con CN 94, con el punto del evento crítico de Marimba marcado en CN 39.96 y una franja sombreada sobre el rango de 40 a 94 de las tormentas registradas" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-cn-sensibilidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-cn-sensibilidad-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;38.6: Escorrentía de diseño según el número de curva, con P = 258.89 mm."><img src="38-transito_embalses_files/figure-html/fig-te-cn-sensibilidad-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva creciente de la escorrentía directa contra el número de curva, de 59 mm con CN 40 a 240 mm con CN 94, con el punto del evento crítico de Marimba marcado en CN 39.96 y una franja sombreada sobre el rango de 40 a 94 de las tormentas registradas"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-cn-sensibilidad-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;38.7: Escorrentía de diseño según el número de curva, con P = 258.89 mm."><img src="38-transito_embalses_files/figure-html/fig-te-cn-sensibilidad-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva creciente de la escorrentía directa contra el número de curva, de 59 mm con CN 40 a 240 mm con CN 94, con el punto del evento crítico de Marimba marcado en CN 39.96 y una franja sombreada sobre el rango de 40 a 94 de las tormentas registradas"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-cn-sensibilidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.6: Escorrentía de diseño según el número de curva, con P = 258.89 mm.
+Figura&nbsp;38.7: Escorrentía de diseño según el número de curva, con P = 258.89 mm.
 </figcaption>
 </figure>
 </div>
@@ -1690,16 +1705,16 @@ Cuadro&nbsp;38.8: Caudal de diseño, NAME y corona para tres longitudes del vert
 <div id="fig-te-longitud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A la izquierda, el hidrograma de entrada con pico de 1083 metros cúbicos por segundo y tres hidrogramas de salida, más altos y más tempranos cuanto más largo es el vertedor. A la derecha, el caudal de diseño sube de 280 a 692 metros cúbicos por segundo cuando la longitud pasa de 20 a 100 m, mientras el NAME baja de 113.5 a 112.2 m y la corona de 114.8 a 113.4 m" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-longitud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-longitud-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;38.7: Efecto de la longitud del vertedor en la salida y en la cota de la corona."><img src="38-transito_embalses_files/figure-html/fig-te-longitud-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="A la izquierda, el hidrograma de entrada con pico de 1083 metros cúbicos por segundo y tres hidrogramas de salida, más altos y más tempranos cuanto más largo es el vertedor. A la derecha, el caudal de diseño sube de 280 a 692 metros cúbicos por segundo cuando la longitud pasa de 20 a 100 m, mientras el NAME baja de 113.5 a 112.2 m y la corona de 114.8 a 113.4 m"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-longitud-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;38.8: Efecto de la longitud del vertedor en la salida y en la cota de la corona."><img src="38-transito_embalses_files/figure-html/fig-te-longitud-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="A la izquierda, el hidrograma de entrada con pico de 1083 metros cúbicos por segundo y tres hidrogramas de salida, más altos y más tempranos cuanto más largo es el vertedor. A la derecha, el caudal de diseño sube de 280 a 692 metros cúbicos por segundo cuando la longitud pasa de 20 a 100 m, mientras el NAME baja de 113.5 a 112.2 m y la corona de 114.8 a 113.4 m"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-longitud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.7: Efecto de la longitud del vertedor en la salida y en la cota de la corona.
+Figura&nbsp;38.8: Efecto de la longitud del vertedor en la salida y en la cota de la corona.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Un vertedor más largo deja salir más agua con menos sobreelevación (<a href="#fig-te-longitud" class="quarto-xref">Figura&nbsp;<span>38.7</span></a>). Al pasar de 30 a 80 m de cresta, el caudal de diseño sube de 373 a 617 m³/s, y el NAME y la corona bajan cerca de 0.9 m (<a href="#tbl-te-longitudes" class="quarto-xref">Cuadro&nbsp;<span>38.8</span></a>). El vertedor largo cuesta más y su disipador debe manejar un caudal mayor; el corto exige una cortina más alta y un embalse que inunde más terreno en la crecida. Aguas abajo también cambia: con el vertedor corto, el embalse amortigua más el pico.</p>
+<p><strong>Interpretación.</strong> Un vertedor más largo deja salir más agua con menos sobreelevación (<a href="#fig-te-longitud" class="quarto-xref">Figura&nbsp;<span>38.8</span></a>). Al pasar de 30 a 80 m de cresta, el caudal de diseño sube de 373 a 617 m³/s, y el NAME y la corona bajan cerca de 0.9 m (<a href="#tbl-te-longitudes" class="quarto-xref">Cuadro&nbsp;<span>38.8</span></a>). El vertedor largo cuesta más y su disipador debe manejar un caudal mayor; el corto exige una cortina más alta y un embalse que inunde más terreno en la crecida. Aguas abajo también cambia: con el vertedor corto, el embalse amortigua más el pico.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="En la práctica">
@@ -1732,10 +1747,10 @@ S_t = S_{t-1} + I_t - D_t - E_t - V_t
 <div id="fig-te-rippl-concepto" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva escalonada del volumen acumulado durante tres años, con tramos casi planos en las épocas secas y empinados en las lluviosas; desde cada cresta parte una recta de demanda; la mayor separación vertical entre una recta y la curva, marcada con una flecha doble, es el volumen útil" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-rippl-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-rippl-concepto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figura&nbsp;38.8: Curva masa de Rippl y volumen útil."><img src="38-transito_embalses_files/figure-html/fig-te-rippl-concepto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva escalonada del volumen acumulado durante tres años, con tramos casi planos en las épocas secas y empinados en las lluviosas; desde cada cresta parte una recta de demanda; la mayor separación vertical entre una recta y la curva, marcada con una flecha doble, es el volumen útil"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-rippl-concepto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;38.9: Curva masa de Rippl y volumen útil."><img src="38-transito_embalses_files/figure-html/fig-te-rippl-concepto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva escalonada del volumen acumulado durante tres años, con tramos casi planos en las épocas secas y empinados en las lluviosas; desde cada cresta parte una recta de demanda; la mayor separación vertical entre una recta y la curva, marcada con una flecha doble, es el volumen útil"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-rippl-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.8: Curva masa de Rippl y volumen útil.
+Figura&nbsp;38.9: Curva masa de Rippl y volumen útil.
 </figcaption>
 </figure>
 </div>
@@ -1750,7 +1765,7 @@ Figura&nbsp;38.8: Curva masa de Rippl y volumen útil.
 <li>Se mide la mayor separación vertical entre la recta y la curva antes de que la curva vuelva a cortarla.</li>
 <li>El volumen útil es la mayor de esas separaciones. Si la curva no vuelve a cortar la recta, la demanda supera al caudal medio y ningún embalse puede cubrirla.</li>
 </ol>
-<p>La <a href="#fig-te-rippl-concepto" class="quarto-xref">Figura&nbsp;<span>38.8</span></a> muestra cómo se lee. Donde la curva masa sube más empinada que la recta de demanda, entra más agua de la que se entrega y el embalse se llena; donde sube más tendida, se vacía. La separación vertical entre la recta trazada desde una cresta y la curva es el volumen que se ha sacado del embalse desde que estaba lleno. Su máximo, en la peor época seca, es el volumen útil necesario.</p>
+<p>La <a href="#fig-te-rippl-concepto" class="quarto-xref">Figura&nbsp;<span>38.9</span></a> muestra cómo se lee. Donde la curva masa sube más empinada que la recta de demanda, entra más agua de la que se entrega y el embalse se llena; donde sube más tendida, se vacía. La separación vertical entre la recta trazada desde una cresta y la curva es el volumen que se ha sacado del embalse desde que estaba lleno. Su máximo, en la peor época seca, es el volumen útil necesario.</p>
 </section>
 <section id="sec-te-pico-secuente" class="level3" data-number="38.6.2">
 <h3 data-number="38.6.2" class="anchored" data-anchor-id="sec-te-pico-secuente"><span class="header-section-number">38.6.2</span> Algoritmo del pico secuente</h3>
@@ -1764,16 +1779,16 @@ K_t = \max\left(0,\; K_{t-1} + D_t - I_t\right) \qquad K_0 = 0
 <div id="fig-te-pico-concepto" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Arriba, barras de entrada mensual que suben y bajan con las estaciones y una línea horizontal de demanda. Abajo, el déficit acumulado crece en cada época seca, cuando las barras quedan por debajo de la demanda, y vuelve a cero en la lluviosa; su máximo es el volumen útil" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-pico-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-pico-concepto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figura&nbsp;38.9: Entradas, demanda y déficit acumulado en el algoritmo del pico secuente."><img src="38-transito_embalses_files/figure-html/fig-te-pico-concepto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Arriba, barras de entrada mensual que suben y bajan con las estaciones y una línea horizontal de demanda. Abajo, el déficit acumulado crece en cada época seca, cuando las barras quedan por debajo de la demanda, y vuelve a cero en la lluviosa; su máximo es el volumen útil"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-pico-concepto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;38.10: Entradas, demanda y déficit acumulado en el algoritmo del pico secuente."><img src="38-transito_embalses_files/figure-html/fig-te-pico-concepto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Arriba, barras de entrada mensual que suben y bajan con las estaciones y una línea horizontal de demanda. Abajo, el déficit acumulado crece en cada época seca, cuando las barras quedan por debajo de la demanda, y vuelve a cero en la lluviosa; su máximo es el volumen útil"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-pico-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.9: Entradas, demanda y déficit acumulado en el algoritmo del pico secuente.
+Figura&nbsp;38.10: Entradas, demanda y déficit acumulado en el algoritmo del pico secuente.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>En la <a href="#fig-te-pico-concepto" class="quarto-xref">Figura&nbsp;<span>38.9</span></a>, el déficit sube cada mes en que la entrada queda por debajo de la demanda (barras claras de color ocre) y baja cuando la entrada la supera. Si llega a cero, el embalse se volvió a llenar y la cuenta empieza de nuevo. El pico más alto de esa secuencia de picos, de ahí el nombre del método, es el volumen útil.</p>
+<p>En la <a href="#fig-te-pico-concepto" class="quarto-xref">Figura&nbsp;<span>38.10</span></a>, el déficit sube cada mes en que la entrada queda por debajo de la demanda (barras claras de color ocre) y baja cuando la entrada la supera. Si llega a cero, el embalse se volvió a llenar y la cuenta empieza de nuevo. El pico más alto de esa secuencia de picos, de ahí el nombre del método, es el volumen útil.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Ejemplo: volumen útil por el algoritmo del pico secuente">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1950,16 +1965,16 @@ Cuadro&nbsp;38.9: Entradas mensuales y déficit acumulado del embalse para riego
 <div id="fig-te-rippl" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva de volumen acumulado que sube lento en la época seca y rápido en la lluviosa; dos rectas de pendiente 2.2 que parten de las crestas, con la mayor separación de 7.6 hectómetros cúbicos en mayo del segundo año" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-te-rippl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="38-transito_embalses_files/figure-html/fig-te-rippl-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figura&nbsp;38.10: Curva masa de entradas y rectas de demanda."><img src="38-transito_embalses_files/figure-html/fig-te-rippl-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva de volumen acumulado que sube lento en la época seca y rápido en la lluviosa; dos rectas de pendiente 2.2 que parten de las crestas, con la mayor separación de 7.6 hectómetros cúbicos en mayo del segundo año"></a>
+<a href="38-transito_embalses_files/figure-html/fig-te-rippl-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figura&nbsp;38.11: Curva masa de entradas y rectas de demanda."><img src="38-transito_embalses_files/figure-html/fig-te-rippl-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Curva de volumen acumulado que sube lento en la época seca y rápido en la lluviosa; dos rectas de pendiente 2.2 que parten de las crestas, con la mayor separación de 7.6 hectómetros cúbicos en mayo del segundo año"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-rippl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;38.10: Curva masa de entradas y rectas de demanda.
+Figura&nbsp;38.11: Curva masa de entradas y rectas de demanda.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Para entregar 2.2 hm³ por mes en estos dos años se necesitan 7.6 hm³ de volumen útil (<a href="#fig-te-rippl" class="quarto-xref">Figura&nbsp;<span>38.10</span></a>). La época seca del segundo año, que empieza con un embalse que no se llenó del todo, es la que manda. Con 26 meses o 30 años de registro el procedimiento es el mismo; lo que cambia es que el resultado se vuelve más confiable. Falta sumar la evaporación del espejo de agua, que en el Pacífico seco puede pasar de 150 mm por mes en la época seca, y el volumen muerto para sedimentos.</p>
+<p><strong>Interpretación.</strong> Para entregar 2.2 hm³ por mes en estos dos años se necesitan 7.6 hm³ de volumen útil (<a href="#fig-te-rippl" class="quarto-xref">Figura&nbsp;<span>38.11</span></a>). La época seca del segundo año, que empieza con un embalse que no se llenó del todo, es la que manda. Con 26 meses o 30 años de registro el procedimiento es el mismo; lo que cambia es que el resultado se vuelve más confiable. Falta sumar la evaporación del espejo de agua, que en el Pacífico seco puede pasar de 150 mm por mes en la época seca, y el volumen muerto para sedimentos.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled" title="Cuidado">

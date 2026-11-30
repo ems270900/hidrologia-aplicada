@@ -684,6 +684,21 @@ window.Quarto = {
 <li><strong>Tránsito hidrológico o agregado.</strong> El caudal se calcula en un solo punto, la salida del sistema, en función del tiempo. Se usa la ecuación de continuidad y una relación entre el almacenamiento y los caudales. Son los métodos de tránsito a nivel para embalses (capítulo de embalses) y de Muskingum para ríos (capítulo de tránsito en ríos).</li>
 <li><strong>Tránsito hidráulico o distribuido.</strong> El caudal y el nivel se calculan en función del tiempo y de la distancia a lo largo del cauce. Se resuelven las ecuaciones de Saint-Venant (<a href="#sec-tf-saint-venant" class="quarto-xref"><span>Sección 37.8</span></a>), que combinan continuidad y cantidad de movimiento. Es lo que hacen programas como HEC-RAS en modo no permanente <span class="citation" data-cites="USACE_HECRAS">(U.S. Army Corps of Engineers 2023)</span>.</li>
 </ul>
+<p>La <a href="#fig-tf-concepto" class="quarto-xref">Figura&nbsp;<span>37.1</span></a> muestra la idea con un mismo hidrograma de entrada en dos sistemas. En un tramo de río, la creciente llega abajo más tarde y algo más baja. En un embalse, el pico baja mucho más, porque el embalse guarda agua durante la subida, y la salida tiene su pico justo cuando cruza la rama descendente de la entrada. Transitar es calcular la curva azul a partir de la gris.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-tf-concepto" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Dos paneles con el mismo hidrograma de entrada, con pico de 500 m³/s en la hora 5. En el tramo de río, la salida tiene un pico de unos 420 m³/s en la hora 8. En el embalse, la salida tiene un pico de unos 340 m³/s en la hora 8, sobre la rama descendente de la entrada.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tf-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-concepto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;37.1: Tránsito de un mismo hidrograma por un tramo de río y por un embalse (datos hipotéticos)."><img src="37-transito_fundamentos_files/figure-html/fig-tf-concepto-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Dos paneles con el mismo hidrograma de entrada, con pico de 500 m³/s en la hora 5. En el tramo de río, la salida tiene un pico de unos 420 m³/s en la hora 8. En el embalse, la salida tiene un pico de unos 340 m³/s en la hora 8, sobre la rama descendente de la entrada."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-concepto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;37.1: Tránsito de un mismo hidrograma por un tramo de río y por un embalse (datos hipotéticos).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>Los métodos hidrológicos piden pocos datos y se resuelven en una hoja de cálculo o con unas líneas de R. Los hidráulicos dan el nivel del agua en cada sección, que es lo que se necesita para un mapa de inundación (capítulo de amenaza por inundación), pero exigen la geometría del cauce y más trabajo de calibración.</p>
 <div class="pregunta">
 <p>¿Por qué el pico de una creciente que sale de un embalse siempre es menor que el pico que entra, si el agua no desaparece?</p>
@@ -721,24 +736,24 @@ Cuidado
 <p>La función de almacenamiento dice cuánta agua hay en el sistema para cada combinación de caudales. Hay dos casos <span class="citation" data-cites="chow1988appliedhydrology">(Chow, Maidment, y Mays 1988, 243-44)</span>:</p>
 <ul>
 <li><strong>Relación invariable.</strong> El almacenamiento depende solo del caudal de salida, <span class="math inline">\(S = f(Q)\)</span>. Es el caso de un embalse ancho y profundo, con superficie del agua horizontal: el nivel fija el volumen guardado y también el caudal que pasa por el vertedor. La relación es la misma al subir y al bajar la creciente.</li>
-<li><strong>Relación variable.</strong> El almacenamiento depende de la entrada y de la salida, <span class="math inline">\(S = f(I, Q)\)</span>. Es el caso de un río o de un embalse largo y angosto, donde la superficie del agua tiene pendiente. Durante la subida, el tramo de aguas arriba se llena antes que el de aguas abajo y guarda más agua para el mismo caudal de salida que durante la bajada. Al graficar <span class="math inline">\(S\)</span> contra <span class="math inline">\(Q\)</span> se obtiene un lazo.</li>
+<li><strong>Relación variable.</strong> El almacenamiento depende de la entrada y de la salida, <span class="math inline">\(S = f(I, Q)\)</span>. Es el caso de un río o de un embalse largo y angosto, donde la superficie del agua tiene pendiente. Durante la subida, el tramo de aguas arriba se llena antes que el de aguas abajo y guarda más agua para el mismo caudal de salida que durante la bajada. Al graficar <span class="math inline">\(S\)</span> contra <span class="math inline">\(Q\)</span> se obtiene un lazo. A ese comportamiento se le llama histéresis: el valor de una variable no depende solo del valor actual de la otra, sino también de si esta va subiendo o bajando. Con el mismo caudal de salida, el tramo guarda más agua cuando la creciente viene subiendo, porque la entrada todavía es grande y la cuña de agua se forma aguas arriba, y menos cuando viene bajando. Por eso la curva de subida y la de bajada no coinciden y forman un lazo. Con relación invariable no hay histéresis: el embalse sube y baja por la misma curva. La curva de calibración de una estación de aforo tiene el mismo fenómeno en crecientes rápidas: para el mismo nivel, el caudal es mayor en la subida que en la bajada (<a href="08-hidrometria.html#sec-hidrom-cambios" class="quarto-xref"><span>Sección 8.7</span></a>).</li>
 </ul>
-<p>La diferencia tiene una consecuencia práctica. Con relación invariable, el almacenamiento es máximo cuando <span class="math inline">\(dS/dt = 0\)</span>, es decir, cuando <span class="math inline">\(I = Q\)</span>, y como <span class="math inline">\(S\)</span> depende solo de <span class="math inline">\(Q\)</span>, el caudal de salida también es máximo en ese instante: el pico de salida cae justo sobre la rama descendente del hidrograma de entrada. Con relación variable, el pico de salida ocurre un poco después de que los dos hidrogramas se cruzan (<a href="#fig-tf-lazo" class="quarto-xref">Figura&nbsp;<span>37.1</span></a>).</p>
+<p>La diferencia tiene una consecuencia práctica. Con relación invariable, el almacenamiento es máximo cuando <span class="math inline">\(dS/dt = 0\)</span>, es decir, cuando <span class="math inline">\(I = Q\)</span>, y como <span class="math inline">\(S\)</span> depende solo de <span class="math inline">\(Q\)</span>, el caudal de salida también es máximo en ese instante: el pico de salida cae justo sobre la rama descendente del hidrograma de entrada. Con relación variable, el pico de salida ocurre un poco después de que los dos hidrogramas se cruzan (<a href="#fig-tf-lazo" class="quarto-xref">Figura&nbsp;<span>37.2</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-lazo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A la izquierda, hidrogramas de entrada y de salida; a la derecha, el almacenamiento contra el caudal de salida es una sola curva para el embalse y un lazo para el tramo de río" data-fig-align="center">
+<div id="fig-tf-lazo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A la izquierda, hidrogramas de entrada y de salida; a la derecha, el almacenamiento contra el caudal de salida es una sola curva para el embalse y un lazo para el tramo de río">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-lazo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-lazo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;37.1: Almacenamiento contra caudal de salida en un embalse y en un tramo de río."><img src="37-transito_fundamentos_files/figure-html/fig-tf-lazo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="A la izquierda, hidrogramas de entrada y de salida; a la derecha, el almacenamiento contra el caudal de salida es una sola curva para el embalse y un lazo para el tramo de río"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-lazo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;37.2: Almacenamiento contra caudal de salida en un embalse y en un tramo de río."><img src="37-transito_fundamentos_files/figure-html/fig-tf-lazo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="A la izquierda, hidrogramas de entrada y de salida; a la derecha, el almacenamiento contra el caudal de salida es una sola curva para el embalse y un lazo para el tramo de río"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-lazo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.1: Almacenamiento contra caudal de salida en un embalse y en un tramo de río.
+Figura&nbsp;37.2: Almacenamiento contra caudal de salida en un embalse y en un tramo de río.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>En la <a href="#fig-tf-lazo" class="quarto-xref">Figura&nbsp;<span>37.1</span></a>, el embalse de la izquierda tiene un pico de salida que toca la rama descendente del hidrograma de entrada, y su almacenamiento sube y baja por la misma curva. El tramo de río tiene un pico de salida mayor, porque parte del almacenamiento depende de la entrada, y la relación entre almacenamiento y caudal forma un lazo.</p>
+<p>En la <a href="#fig-tf-lazo" class="quarto-xref">Figura&nbsp;<span>37.2</span></a>, el embalse de la izquierda tiene un pico de salida que toca la rama descendente del hidrograma de entrada, y su almacenamiento sube y baja por la misma curva. El tramo de río tiene un pico de salida mayor, porque parte del almacenamiento depende de la entrada, y la relación entre almacenamiento y caudal forma un lazo.</p>
 </section>
 <section id="sec-tf-atenuacion" class="level2" data-number="37.4">
 <h2 data-number="37.4" class="anchored" data-anchor-id="sec-tf-atenuacion"><span class="header-section-number">37.4</span> Atenuación y traslación</h2>
@@ -842,19 +857,19 @@ Ejemplo: tránsito de una creciente por un embalse lineal
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-lineal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="El hidrograma de entrada tiene pico de 1053 metros cúbicos por segundo en la hora 4 y el de salida, de 620 en la hora 5; las dos soluciones de salida casi coinciden" data-fig-align="center">
+<div id="fig-tf-lineal" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="El hidrograma de entrada tiene pico de 1053 metros cúbicos por segundo en la hora 4 y el de salida, de 620 en la hora 5; las dos soluciones de salida casi coinciden">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-lineal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-lineal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;37.2: Tránsito por un embalse lineal con k = 2 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-lineal-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="El hidrograma de entrada tiene pico de 1053 metros cúbicos por segundo en la hora 4 y el de salida, de 620 en la hora 5; las dos soluciones de salida casi coinciden"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-lineal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;37.3: Tránsito por un embalse lineal con k = 2 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-lineal-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="El hidrograma de entrada tiene pico de 1053 metros cúbicos por segundo en la hora 4 y el de salida, de 620 en la hora 5; las dos soluciones de salida casi coinciden"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-lineal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.2: Tránsito por un embalse lineal con k = 2 h.
+Figura&nbsp;37.3: Tránsito por un embalse lineal con k = 2 h.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Interpretación.</strong> El humedal reduce el pico de 1053 a unos 620 m³/s y lo atrasa una hora (<a href="#fig-tf-lineal" class="quarto-xref">Figura&nbsp;<span>37.2</span></a>). Las dos soluciones casi coinciden; la de Runge-Kutta da un pico algo distinto porque supone que la entrada varía linealmente dentro de cada hora y resuelve la ecuación con pasos internos, mientras que la de trapecios supone que también la salida es lineal. Con <span class="math inline">\(k\)</span> mayor, el pico bajaría más y el hidrograma de salida sería más largo.</p>
+<p><strong>Interpretación.</strong> El humedal reduce el pico de 1053 a unos 620 m³/s y lo atrasa una hora (<a href="#fig-tf-lineal" class="quarto-xref">Figura&nbsp;<span>37.3</span></a>). Las dos soluciones casi coinciden; la de Runge-Kutta da un pico algo distinto porque supone que la entrada varía linealmente dentro de cada hora y resuelve la ecuación con pasos internos, mientras que la de trapecios supone que también la salida es lineal. Con <span class="math inline">\(k\)</span> mayor, el pico bajaría más y el hidrograma de salida sería más largo.</p>
 </div>
 </div>
 </section>
@@ -865,32 +880,32 @@ Figura&nbsp;37.2: Tránsito por un embalse lineal con k = 2 h.
 u(t) = \frac{1}{k\,\Gamma(n)} \left(\frac{t}{k}\right)^{n-1} e^{-t/k}
 \tag{37.5}\]</span></span></p>
 <p>donde <span class="math inline">\(u(t)\)</span> es la ordenada del HUI (1/h), <span class="math inline">\(t\)</span> es el tiempo desde el impulso (h), <span class="math inline">\(k\)</span> es la constante de cada embalse (h), <span class="math inline">\(n\)</span> es el número de embalses (adimensional, puede no ser entero) y <span class="math inline">\(\Gamma(n)\)</span> es la función gamma, que para <span class="math inline">\(n\)</span> entero vale <span class="math inline">\((n-1)!\)</span>. La <a href="#eq-tf-nash" class="quarto-xref">Ecuación&nbsp;<span>37.5</span></a> es la densidad de una distribución gamma con forma <span class="math inline">\(n\)</span> y escala <span class="math inline">\(k\)</span>, de modo que en R es simplemente <code>dgamma(t, shape = n, scale = k)</code>.</p>
-<p>La <a href="#fig-tf-cascada" class="quarto-xref">Figura&nbsp;<span>37.3</span></a> muestra la idea. La lluvia efectiva entra al primer embalse, que la suelta poco a poco hacia el segundo, y así sucesivamente. Cada embalse retrasa y atenúa la onda un poco más, de modo que la salida del último es una curva suave con un pico tardío.</p>
+<p>La <a href="#fig-tf-cascada" class="quarto-xref">Figura&nbsp;<span>37.4</span></a> muestra la idea. La lluvia efectiva entra al primer embalse, que la suelta poco a poco hacia el segundo, y así sucesivamente. Cada embalse retrasa y atenúa la onda un poco más, de modo que la salida del último es una curva suave con un pico tardío.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-cascada" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cuatro tanques en escalera descendente; la lluvia efectiva entra al primero y cada tanque descarga al siguiente con Q igual a S entre k; bajo cada tanque, un hidrograma pequeño muestra que el pico se vuelve más bajo y tardío" data-fig-align="center">
+<div id="fig-tf-cascada" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Cuatro tanques en escalera descendente; la lluvia efectiva entra al primero y cada tanque descarga al siguiente con Q igual a S entre k; bajo cada tanque, un hidrograma pequeño muestra que el pico se vuelve más bajo y tardío">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-cascada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-cascada-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;37.3: Cascada de n embalses lineales iguales (modelo de Nash)."><img src="37-transito_fundamentos_files/figure-html/fig-tf-cascada-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cuatro tanques en escalera descendente; la lluvia efectiva entra al primero y cada tanque descarga al siguiente con Q igual a S entre k; bajo cada tanque, un hidrograma pequeño muestra que el pico se vuelve más bajo y tardío"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-cascada-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;37.4: Cascada de n embalses lineales iguales (modelo de Nash)."><img src="37-transito_fundamentos_files/figure-html/fig-tf-cascada-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cuatro tanques en escalera descendente; la lluvia efectiva entra al primero y cada tanque descarga al siguiente con Q igual a S entre k; bajo cada tanque, un hidrograma pequeño muestra que el pico se vuelve más bajo y tardío"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-cascada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.3: Cascada de n embalses lineales iguales (modelo de Nash).
+Figura&nbsp;37.4: Cascada de n embalses lineales iguales (modelo de Nash).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>La cascada de Nash es un modelo conceptual: los embalses no existen, son una manera de describir cómo la cuenca retiene y suelta el agua. Tiene, sin embargo, un parecido físico con los embalses reales que operan en serie, en los que el agua que descarga uno es la entrada del siguiente. En Costa Rica, el agua del embalse Arenal se turbina sucesivamente en las plantas Arenal, Miguel Pablo Dengo (Corobicí) y Sandillal, el complejo conocido como ARCOSAN, y luego se distribuye en el Distrito de Riego Arenal-Tempisque <span class="citation" data-cites="acuna2016drat jimenez2019arenal">(Acuña Espinoza 2016, 1; Jiménez B. 2019)</span>. La diferencia con el modelo es que esos embalses no son lineales ni iguales: Arenal guarda agua de la época lluviosa para la seca y su descarga la decide la operación del sistema eléctrico, no solo el volumen almacenado. Para transitar crecientes por una serie de embalses reales se usa el tránsito a nivel de <a href="38-transito_embalses.html#sec-te-puls" class="quarto-xref"><span>Sección 38.4</span></a> en cada uno, en orden de aguas arriba hacia aguas abajo.</p>
-<p>El centroide del HUI está en <span class="math inline">\(nk\)</span>, que es el tiempo de retardo de la cuenca, y su pico en <span class="math inline">\((n-1)k\)</span>. Para un mismo retardo, más embalses dan un hidrograma más alto y angosto (<a href="#fig-tf-nash" class="quarto-xref">Figura&nbsp;<span>37.4</span></a>).</p>
+<p>El centroide del HUI está en <span class="math inline">\(nk\)</span>, que es el tiempo de retardo de la cuenca, y su pico en <span class="math inline">\((n-1)k\)</span>. Para un mismo retardo, más embalses dan un hidrograma más alto y angosto (<a href="#fig-tf-nash" class="quarto-xref">Figura&nbsp;<span>37.5</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-nash" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cuatro curvas: con un embalse la curva decae desde el origen; con dos, tres y cinco embalses tiene un pico cada vez más alto y más tardío" data-fig-align="center">
+<div id="fig-tf-nash" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Cuatro curvas: con un embalse la curva decae desde el origen; con dos, tres y cinco embalses tiene un pico cada vez más alto y más tardío">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-nash-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-nash-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;37.4: Hidrogramas unitarios instantáneos de Nash con el mismo retardo nk = 5 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-nash-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cuatro curvas: con un embalse la curva decae desde el origen; con dos, tres y cinco embalses tiene un pico cada vez más alto y más tardío"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-nash-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;37.5: Hidrogramas unitarios instantáneos de Nash con el mismo retardo nk = 5 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-nash-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cuatro curvas: con un embalse la curva decae desde el origen; con dos, tres y cinco embalses tiene un pico cada vez más alto y más tardío"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-nash-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.4: Hidrogramas unitarios instantáneos de Nash con el mismo retardo nk = 5 h.
+Figura&nbsp;37.5: Hidrogramas unitarios instantáneos de Nash con el mismo retardo nk = 5 h.
 </figcaption>
 </figure>
 </div>
@@ -965,19 +980,19 @@ Ejemplo: hidrograma unitario de Nash por momentos
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-nash-ejemplo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horarias del hidrograma unitario de 1 hora con pico de 14.7 en la hora 4 y una curva continua del hidrograma unitario instantáneo con pico cerca de la hora 3.5" data-fig-align="center">
+<div id="fig-tf-nash-ejemplo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Barras horarias del hidrograma unitario de 1 hora con pico de 14.7 en la hora 4 y una curva continua del hidrograma unitario instantáneo con pico cerca de la hora 3.5">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-nash-ejemplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-nash-ejemplo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;37.5: Hidrograma unitario instantáneo y de 1 h de Nash (n = 3.33, k = 1.5 h)."><img src="37-transito_fundamentos_files/figure-html/fig-tf-nash-ejemplo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Barras horarias del hidrograma unitario de 1 hora con pico de 14.7 en la hora 4 y una curva continua del hidrograma unitario instantáneo con pico cerca de la hora 3.5"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-nash-ejemplo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;37.6: Hidrograma unitario instantáneo y de 1 h de Nash (n = 3.33, k = 1.5 h)."><img src="37-transito_fundamentos_files/figure-html/fig-tf-nash-ejemplo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Barras horarias del hidrograma unitario de 1 hora con pico de 14.7 en la hora 4 y una curva continua del hidrograma unitario instantáneo con pico cerca de la hora 3.5"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-nash-ejemplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.5: Hidrograma unitario instantáneo y de 1 h de Nash (n = 3.33, k = 1.5 h).
+Figura&nbsp;37.6: Hidrograma unitario instantáneo y de 1 h de Nash (n = 3.33, k = 1.5 h).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>En la <a href="#fig-tf-nash-ejemplo" class="quarto-xref">Figura&nbsp;<span>37.5</span></a>, cada barra es el promedio de la curva continua en esa hora; por eso las barras quedan por debajo del pico de la curva y un poco desplazadas hacia la derecha.</p>
+<p>En la <a href="#fig-tf-nash-ejemplo" class="quarto-xref">Figura&nbsp;<span>37.6</span></a>, cada barra es el promedio de la curva continua en esa hora; por eso las barras quedan por debajo del pico de la curva y un poco desplazadas hacia la derecha.</p>
 <p><strong>Interpretación.</strong> La cascada equivale a 3.3 embalses con <span class="math inline">\(k = 1.5\)</span> h. El hidrograma unitario de 1 h tiene su pico de 14.7 m³/s por mm en la hora 4, y su volumen equivale a 1 mm sobre la cuenca, como debe ser. Con solo dos parámetros, el modelo de Nash da una forma completa del hidrograma unitario y sirve para comparar cuencas o regionalizar la respuesta.</p>
 </div>
 </div>
@@ -1068,19 +1083,19 @@ Ejemplo: hidrograma unitario de Clark
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-tf-clark-ejemplo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Las barras del hidrograma trasladado forman un trapecio de 6 horas con pico de 20.1; la curva del hidrograma unitario de Clark sube más despacio, tiene pico de 11.6 en la hora 6 y una cola larga que baja hasta la hora 25" data-fig-align="center">
+<div id="fig-tf-clark-ejemplo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Las barras del hidrograma trasladado forman un trapecio de 6 horas con pico de 20.1; la curva del hidrograma unitario de Clark sube más despacio, tiene pico de 11.6 en la hora 6 y una cola larga que baja hasta la hora 25">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tf-clark-ejemplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="37-transito_fundamentos_files/figure-html/fig-tf-clark-ejemplo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;37.6: Hidrograma trasladado e hidrograma unitario de Clark de 1 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-clark-ejemplo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Las barras del hidrograma trasladado forman un trapecio de 6 horas con pico de 20.1; la curva del hidrograma unitario de Clark sube más despacio, tiene pico de 11.6 en la hora 6 y una cola larga que baja hasta la hora 25"></a>
+<a href="37-transito_fundamentos_files/figure-html/fig-tf-clark-ejemplo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;37.7: Hidrograma trasladado e hidrograma unitario de Clark de 1 h."><img src="37-transito_fundamentos_files/figure-html/fig-tf-clark-ejemplo-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Las barras del hidrograma trasladado forman un trapecio de 6 horas con pico de 20.1; la curva del hidrograma unitario de Clark sube más despacio, tiene pico de 11.6 en la hora 6 y una cola larga que baja hasta la hora 25"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tf-clark-ejemplo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;37.6: Hidrograma trasladado e hidrograma unitario de Clark de 1 h.
+Figura&nbsp;37.7: Hidrograma trasladado e hidrograma unitario de Clark de 1 h.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>La <a href="#fig-tf-clark-ejemplo" class="quarto-xref">Figura&nbsp;<span>37.6</span></a> muestra los dos pasos del método. Las barras son el agua que llega al punto de control según el histograma tiempo-área; la curva es lo que sale después de pasar por el embalse lineal, más baja, más tardía y con una recesión larga.</p>
+<p>La <a href="#fig-tf-clark-ejemplo" class="quarto-xref">Figura&nbsp;<span>37.7</span></a> muestra los dos pasos del método. Las barras son el agua que llega al punto de control según el histograma tiempo-área; la curva es lo que sale después de pasar por el embalse lineal, más baja, más tardía y con una recesión larga.</p>
 <p>En el código, <code>stats::filter()</code> con <code>method = "recursive"</code> hace lo mismo que un ciclo <code>for</code> con la <a href="#eq-tf-clark" class="quarto-xref">Ecuación&nbsp;<span>37.9</span></a>: cada salida es la entrada ponderada más <span class="math inline">\(C_B\)</span> por la salida anterior.</p>
 <p><strong>Interpretación.</strong> El pico del hidrograma unitario de Clark es de 11.6 m³/s por mm en la hora 6, más bajo y más tardío que el del hidrograma trasladado (20.1 m³/s por mm), porque el embalse lineal atenúa la respuesta. El volumen da casi 1 mm; la pequeña diferencia es la cola del embalse que queda después de la hora 30. En HEC-HMS, <span class="math inline">\(t_c\)</span> y <span class="math inline">\(R\)</span> se calibran con crecientes registradas; una primera estimación usual es tomar <span class="math inline">\(R\)</span> del orden de <span class="math inline">\(t_c\)</span>.</p>
 </div>

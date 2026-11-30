@@ -27,71 +27,6 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -939,42 +874,6 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 </ul>
 </div></div>
 </section>
-<section id="código-r-ajuste-con-regresión" class="slide level2">
-<h2>Código R: ajuste con regresión</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Malla del cuadro (mm/h)</span></span>
-<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>malla <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">d_min =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">120</span>), <span class="at">t_ret =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">i_mmh =</span> <span class="fu">c</span>(<span class="dv">140</span>, <span class="dv">185</span>, <span class="dv">245</span>, <span class="dv">275</span>,</span>
-<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a>                   <span class="dv">85</span>, <span class="dv">112</span>, <span class="dv">150</span>, <span class="dv">170</span>,</span>
-<span id="cb1-7"><a href="" aria-hidden="true" tabindex="-1"></a>                   <span class="dv">60</span>,  <span class="dv">80</span>, <span class="dv">110</span>, <span class="dv">125</span>,</span>
-<span id="cb1-8"><a href="" aria-hidden="true" tabindex="-1"></a>                   <span class="dv">42</span>,  <span class="dv">56</span>,  <span class="dv">78</span>,  <span class="dv">90</span>))</span>
-<span id="cb1-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Regresión lineal en logaritmos para un c fijo</span></span>
-<span id="cb1-11"><a href="" aria-hidden="true" tabindex="-1"></a>ajuste_c <span class="ot">&lt;-</span> <span class="cf">function</span>(c_idf) {</span>
-<span id="cb1-12"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(<span class="fu">log</span>(i_mmh) <span class="sc">~</span> <span class="fu">log</span>(t_ret) <span class="sc">+</span> <span class="fu">log</span>(d_min <span class="sc">+</span> c_idf), <span class="at">data =</span> malla)</span>
-<span id="cb1-13"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-14"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Búsqueda de c: suma de cuadrados de los residuos para cada candidato</span></span>
-<span id="cb1-16"><a href="" aria-hidden="true" tabindex="-1"></a>candidatos <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">c_idf =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">30</span>, <span class="at">by =</span> <span class="fl">0.5</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-17"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sse =</span> <span class="fu">map_dbl</span>(c_idf, <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(<span class="fu">ajuste_c</span>(.x))<span class="sc">^</span><span class="dv">2</span>)))</span>
-<span id="cb1-18"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="" aria-hidden="true" tabindex="-1"></a>c_opt <span class="ot">&lt;-</span> candidatos<span class="sc">$</span>c_idf[<span class="fu">which.min</span>(candidatos<span class="sc">$</span>sse)]</span>
-<span id="cb1-20"><a href="" aria-hidden="true" tabindex="-1"></a>coefs <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">ajuste_c</span>(c_opt))</span>
-<span id="cb1-21"><a href="" aria-hidden="true" tabindex="-1"></a>param_reg <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">k =</span> <span class="fu">exp</span>(coefs[<span class="dv">1</span>]), <span class="at">m =</span> coefs[<span class="dv">2</span>], <span class="at">n =</span> <span class="sc">-</span>coefs[<span class="dv">3</span>], <span class="at">c =</span> c_opt)</span>
-<span id="cb1-22"><a href="" aria-hidden="true" tabindex="-1"></a>param_reg</span>
-<span id="cb1-23"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Error relativo de las dos ecuaciones en cada punto de la malla</span></span>
-<span id="cb1-25"><a href="" aria-hidden="true" tabindex="-1"></a>idf_eq <span class="ot">&lt;-</span> <span class="cf">function</span>(d, t_ret, k, m, n, c_idf) k <span class="sc">*</span> t_ret<span class="sc">^</span>m <span class="sc">/</span> (d <span class="sc">+</span> c_idf)<span class="sc">^</span>n</span>
-<span id="cb1-26"><a href="" aria-hidden="true" tabindex="-1"></a>malla <span class="ot">&lt;-</span> malla <span class="sc">%&gt;%</span></span>
-<span id="cb1-27"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">i_mano =</span> <span class="fu">idf_eq</span>(d_min, t_ret, <span class="dv">507</span>, <span class="fl">0.186</span>, <span class="fl">0.546</span>, <span class="dv">5</span>),</span>
-<span id="cb1-28"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">i_reg =</span> <span class="fu">idf_eq</span>(d_min, t_ret, param_reg<span class="sc">$</span>k, param_reg<span class="sc">$</span>m, param_reg<span class="sc">$</span>n, param_reg<span class="sc">$</span>c),</span>
-<span id="cb1-29"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">er_mano =</span> (i_mmh <span class="sc">-</span> i_mano) <span class="sc">/</span> i_mmh,</span>
-<span id="cb1-30"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">er_reg =</span> (i_mmh <span class="sc">-</span> i_reg) <span class="sc">/</span> i_mmh)</span>
-<span id="cb1-31"><a href="" aria-hidden="true" tabindex="-1"></a>malla <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">max_er_mano =</span> <span class="fu">max</span>(<span class="fu">abs</span>(er_mano)), <span class="at">max_er_reg =</span> <span class="fu">max</span>(<span class="fu">abs</span>(er_reg)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
 <section id="ecuación-idf" class="slide level2">
 <h2>Ecuación IDF</h2>
 <div id="explorador-idf" class="explorador">
@@ -1041,9 +940,8 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <section id="información-idf-en-costa-rica" class="slide level2 reducida">
 <h2>Información IDF en Costa Rica</h2>
 <ul>
-<li>No hay un repositorio único: la información está repartida entre el IMN, tesis y proyectos.</li>
-<li>IMN: curvas de estaciones mecánicas <span class="citation" data-cites="Rojas2011mecanicas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-b</a>)</span> y automáticas <span class="citation" data-cites="Rojas2011automaticas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-a</a>)</span>.</li>
-<li>Trabajos académicos: Valle Central <span class="citation" data-cites="Murillo1994">(<a href="#/referencias" role="doc-biblioref" onclick="">R. E. Murillo Muñoz, 1994</a>)</span>, cuenca del Térraba <span class="citation" data-cites="Garcia2015Terraba">(<a href="#/referencias" role="doc-biblioref" onclick="">García Camacho, 2015</a>)</span>, ecuaciones regionales <span class="citation" data-cites="Vahrson1992a">(<a href="#/referencias" role="doc-biblioref" onclick="">Vahrson et&nbsp;al., 1992</a>)</span>.</li>
+<li>No hay un repositorio único. IMN: estaciones mecánicas <span class="citation" data-cites="Rojas2011mecanicas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-b</a>)</span> y automáticas <span class="citation" data-cites="Rojas2011automaticas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-a</a>)</span>. Tesis: 10 estaciones en el Virilla <span class="citation" data-cites="Murillo1994">(<a href="#/referencias" role="doc-biblioref" onclick="">R. E. Murillo Muñoz, 1994</a>)</span> y 20 en el Térraba <span class="citation" data-cites="Garcia2015Terraba">(<a href="#/referencias" role="doc-biblioref" onclick="">García Camacho, 2015</a>)</span>.</li>
+<li>Las ecuaciones regionales de <span class="citation" data-cites="Vahrson1992a">Vahrson et&nbsp;al. (<a href="#/referencias" role="doc-biblioref" onclick="">1992</a>)</span> ya no son referencia habitual: antiguas y extrapoladas a provincias enteras.</li>
 </ul>
 <p>Sitios sin estación, de más simple a más completo:</p>
 <ol type="1">
@@ -1052,7 +950,6 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <li>Análisis regional con la lluvia índice: <span class="math inline">\(x_T(d) = \mu(d)\,q_T(d)\)</span>, con <span class="math inline">\(\mu(d)\)</span> la media local de los máximos (lluvia índice) y <span class="math inline">\(q_T(d)\)</span> el factor regional de crecimiento <span class="citation" data-cites="hosking1997regional">(<a href="#/referencias" role="doc-biblioref" onclick="">Hosking &amp; Wallis, 1997</a>)</span>.</li>
 <li>A partir de lluvia diaria: máximo de 24 h ≈ 1.13 veces el del día de observación <span class="citation" data-cites="hershfield1961rainfall">(<a href="#/referencias" role="doc-biblioref" onclick="">Hershfield, 1961</a>)</span> y cocientes regionales entre duraciones.</li>
 </ol>
-<p><span class="nota">En Costa Rica el relieve cambia la lluvia en distancias cortas: una estación a 10 km del otro lado de una divisoria puede tener otro régimen.</span></p>
 </section>
 <section id="estaciones-con-curvas-idf-publicadas" class="slide level2 reducida">
 <h2>Estaciones con curvas IDF publicadas</h2>
@@ -1062,7 +959,7 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-15-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-14-1.svg" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1070,7 +967,7 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 </div><div class="column apretado" style="width:45%;">
 <ul>
 <li>IMN: 15 estaciones mecánicas y 27 automáticas, repartidas por el país, pero pocas.</li>
-<li>Tesis: muchas estaciones, concentradas en las cuencas del Tárcoles, que incluye al Virilla <span class="citation" data-cites="Murillo1994">(<a href="#/referencias" role="doc-biblioref" onclick="">R. E. Murillo Muñoz, 1994</a>)</span>, y del Térraba <span class="citation" data-cites="Garcia2015Terraba">(<a href="#/referencias" role="doc-biblioref" onclick="">García Camacho, 2015</a>)</span>.</li>
+<li>Tesis: muchas estaciones por unidad de área, pero concentradas en dos cuencas: Virilla, dentro del Tárcoles, y Térraba.</li>
 <li>Llanuras del norte, Guanacaste y Caribe sur: pocas curvas publicadas. Ahí hay que construirlas o transferirlas desde una estación con régimen parecido.</li>
 </ul>
 <p><span class="nota">Fuente: elaboración propia con datos de <span class="citation" data-cites="Rojas2011mecanicas">Instituto Meteorológico Nacional (<a href="#/referencias" role="doc-biblioref" onclick="">s.&nbsp;f.-b</a>)</span>, <span class="citation" data-cites="Rojas2011automaticas">Instituto Meteorológico Nacional (<a href="#/referencias" role="doc-biblioref" onclick="">s.&nbsp;f.-a</a>)</span>, <span class="citation" data-cites="Murillo1994">R. E. Murillo Muñoz (<a href="#/referencias" role="doc-biblioref" onclick="">1994</a>)</span>, <span class="citation" data-cites="Garcia2015Terraba">García Camacho (<a href="#/referencias" role="doc-biblioref" onclick="">2015</a>)</span> y <span class="citation" data-cites="ucr2024estaciones">Universidad de Costa Rica (<a href="#/referencias" role="doc-biblioref" onclick="">2024</a>)</span>. Mapa completo en la <a href="https://ems270900.github.io/hidrologia-aplicada/15-IDF.html#sec-idf-mapa-estaciones">sección del libro</a>.</span></p>
@@ -1235,7 +1132,7 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-16-1.svg" class="quarto-figure quarto-figure-center" width="528"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-15-1.svg" class="quarto-figure quarto-figure-center" width="528"></p>
 </figure>
 </div>
 </div>
@@ -1269,7 +1166,7 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-16-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1285,7 +1182,7 @@ i(d,T) = \frac{k\,T^{m}}{(d+c)^{n}}
 <section id="distribuciones-del-scs" class="slide level2">
 <h2>Distribuciones del SCS</h2>
 
-<img data-src="tema4_files/figure-revealjs/unnamed-chunk-18-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"><ul>
+<img data-src="tema4_files/figure-revealjs/unnamed-chunk-17-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"><ul>
 <li>Cuatro distribuciones de 24 h para Estados Unidos <span class="citation" data-cites="nrcs2019neh630cap4">(<a href="#/referencias" role="doc-biblioref" onclick="">Natural Resources Conservation Service, 2019</a>)</span>: I e IA en la costa del Pacífico, III en las costas del golfo y del Atlántico, II en el resto.</li>
 <li>Una sola tormenta de 24 h sirve para cuencas con <span class="math inline">\(t_c\)</span> de 5 min a 24 h.</li>
 </ul>
@@ -1359,7 +1256,7 @@ i_a = \frac{a\left[(1-n)\,t_a/(1-r) + b\right]}{\left[t_a/(1-r) + b\right]^{1+n}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-19-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-18-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
@@ -1387,7 +1284,7 @@ i_a = \frac{a\left[(1-n)\,t_a/(1-r) + b\right]}{\left[t_a/(1-r) + b\right]^{1+n}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-22-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-21-1.svg" class="quarto-figure quarto-figure-center" width="633"></p>
 </figure>
 </div>
 </div>
@@ -1516,6 +1413,52 @@ i_a = \frac{a\left[(1-n)\,t_a/(1-r) + b\right]}{\left[t_a/(1-r) + b\right]^{1+n}
 ADT = 1000\,(\theta_{CC} - \theta_{PM})\,Z_r
 \]</span></p>
 <p><span class="nota">Agua disponible total (mm) en la zona de raíces de profundidad <span class="math inline">\(Z_r\)</span> (m) <span class="citation" data-cites="allen1998fao56">(<a href="#/referencias" role="doc-biblioref" onclick="">Allen et&nbsp;al., 1998</a>)</span>. La textura, la estructura y la cobertura controlan la infiltración.</span></p>
+</section>
+<section id="horton-en-palabras" class="slide level2">
+<h2>Horton en palabras</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Un suelo seco absorbe agua rápido al principio, y cada vez más despacio a medida que se moja:</p>
+<ul>
+<li>Al inicio los poros están vacíos y la superficie está suelta: el suelo acepta mucha agua, <span class="math inline">\(f_0\)</span>.</li>
+<li>Con el tiempo los poros se llenan, la superficie se sella con partículas finas y las arcillas se hinchan: la capacidad baja.</li>
+<li>Al final queda un ritmo constante, <span class="math inline">\(f_c\)</span>, cercano a la conductividad saturada.</li>
+</ul>
+<p>Horton no explica la física: describe esa bajada con una curva exponencial, que se ajusta con mediciones de campo <span class="citation" data-cites="horton1940approach">(<a href="#/referencias" role="doc-biblioref" onclick="">Horton, 1940</a>)</span>.</p>
+</div><div class="column" style="width:45%;">
+<p>Ejemplo, con <span class="math inline">\(f_0 = 180\)</span> mm/h, <span class="math inline">\(f_c = 10\)</span> mm/h y <span class="math inline">\(k = 1.2\)</span> h⁻¹ (suelo encharcado desde <span class="math inline">\(t = 0\)</span>):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(t\)</span> (h)</th>
+<th style="text-align: center;"><span class="math inline">\(f_p\)</span> (mm/h)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">180.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">103.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">61.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">25.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">14.6</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(k\)</span> dice qué tan rápido baja: con <span class="math inline">\(k = 1.2\)</span> h⁻¹, en cada hora la diferencia <span class="math inline">\(f_p - f_c\)</span> se reduce a <span class="math inline">\(e^{-1.2} = 0.30\)</span>, un 30 % de lo que era.</p>
+</div></div>
 </section>
 <section id="modelo-de-horton" class="slide level2 reducida">
 <h2>Modelo de Horton</h2>
@@ -1646,12 +1589,65 @@ t^* = -\frac{1}{k}\ln\left(\frac{i - f_c}{f_0 - f_c}\right)
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-23-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-22-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
+</section>
+<section id="green-ampt-en-palabras" class="slide level2 reducida">
+<h2>Green-Ampt en palabras</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>El agua entra como un pistón: arriba queda una capa saturada que crece, y abajo el suelo sigue con su humedad inicial. El límite entre las dos es el frente mojado, a una profundidad <span class="math inline">\(L\)</span>.</p>
+<p>Dos fuerzas meten el agua:</p>
+<ul>
+<li>La gravedad, que empuja siempre igual.</li>
+<li>La succión del suelo seco bajo el frente, <span class="math inline">\(\psi\)</span>, que “chupa” el agua.</li>
+</ul>
+<p>Al inicio la capa saturada es delgada y la succión actúa sobre poca distancia: el agua entra muy rápido. Cuando la capa engrosa, la succión pierde efecto y la infiltración tiende a <span class="math inline">\(K\)</span>, la conductividad saturada.</p>
+<p>La lámina infiltrada llena los poros vacíos: <span class="math inline">\(F = L\,\Delta\theta\)</span>.</p>
+</div><div class="column" style="width:45%;">
+<p>Por Darcy, en la capa saturada:</p>
+<p><span class="math display">\[
+f = K\,\frac{\psi + L}{L} = K\left(1 + \frac{\psi\,\Delta\theta}{F}\right)
+\]</span></p>
+<p>Ejemplo, con <span class="math inline">\(K = 30\)</span> mm/h, <span class="math inline">\(\psi = 200\)</span> mm y <span class="math inline">\(\Delta\theta = 0.30\)</span> (<span class="math inline">\(\psi\,\Delta\theta = 60\)</span> mm):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(F\)</span> (mm)</th>
+<th style="text-align: center;"><span class="math inline">\(L\)</span> (mm)</th>
+<th style="text-align: center;"><span class="math inline">\(f\)</span> (mm/h)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">390</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">67</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">667</td>
+<td style="text-align: center;">39</td>
+</tr>
+</tbody>
+</table>
+<p>Cada milímetro que entra engrosa la capa y frena la infiltración: <span class="math inline">\(f\)</span> baja hacia <span class="math inline">\(K = 30\)</span> mm/h.</p>
+</div></div>
+<p><span class="nota"><span class="math inline">\(f\)</span>: capacidad de infiltración (mm/h). <span class="math inline">\(L\)</span>: profundidad del frente mojado (mm). A diferencia de Horton, sus parámetros se miden en el suelo o salen de la textura.</span></p>
 </section>
 <section id="modelo-de-green-ampt" class="slide level2 reducida">
 <h2>Modelo de Green-Ampt</h2>
@@ -1888,7 +1884,7 @@ F - \psi\,\Delta\theta\,\ln\!\left(1 + \frac{F}{\psi\,\Delta\theta}\right) = K\,
 <section id="green-ampt-con-lluvia" class="slide level2">
 <h2>Green-Ampt con lluvia</h2>
 
-<img data-src="tema4_files/figure-revealjs/unnamed-chunk-26-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="864"><p><span class="nota">Hasta el encharcamiento se infiltra toda la lluvia; desde ahí la tasa sigue la capacidad de Green-Ampt y el resto es exceso.</span></p>
+<img data-src="tema4_files/figure-revealjs/unnamed-chunk-25-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="864"><p><span class="nota">Hasta el encharcamiento se infiltra toda la lluvia; desde ahí la tasa sigue la capacidad de Green-Ampt y el resto es exceso.</span></p>
 </section>
 <section id="mecanismos-de-generación-de-escorrentía" class="slide level2">
 <h2>Mecanismos de generación de escorrentía</h2>
@@ -1896,7 +1892,7 @@ F - \psi\,\Delta\theta\,\ln\!\left(1 + \frac{F}{\psi\,\Delta\theta}\right) = K\,
 <p>¿Por qué en una cuenca con bosque y suelos profundos la escorrentía sale casi toda de una franja angosta junto al río?</p>
 </div>
 
-<img data-src="tema4_files/figure-revealjs/unnamed-chunk-27-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"></section>
+<img data-src="tema4_files/figure-revealjs/unnamed-chunk-26-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="912"></section>
 <section id="número-de-curva-del-scs" class="slide level2 reducida">
 <h2>Número de curva del SCS</h2>
 <p>En diseño no hay caudales medidos: <span class="math inline">\(P_e\)</span> se estima con la lluvia y con lo que se puede mapear de la cuenca.</p>
@@ -1957,7 +1953,7 @@ P_e = \frac{(P - I_a)^2}{P - I_a + S}, \qquad I_a = 0.2\,S, \qquad S = \frac{25\
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-28-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-27-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
 </figure>
 </div>
 </div>
@@ -2126,33 +2122,6 @@ Grupo hidrológico del suelo
 </ol>
 </div></div>
 </section>
-<section id="código-r-número-de-curva" class="slide level2">
-<h2>Código R: número de curva</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Número de curva ponderado y retención (mm)</span></span>
-<span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a>cn <span class="ot">&lt;-</span> <span class="fl">0.60</span> <span class="sc">*</span> <span class="dv">74</span> <span class="sc">+</span> <span class="fl">0.25</span> <span class="sc">*</span> <span class="dv">70</span> <span class="sc">+</span> <span class="fl">0.15</span> <span class="sc">*</span> <span class="dv">83</span></span>
-<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a>s_ret <span class="ot">&lt;-</span> <span class="dv">25400</span> <span class="sc">/</span> cn <span class="sc">-</span> <span class="dv">254</span></span>
-<span id="cb2-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) a 4) Lluvia efectiva hora por hora</span></span>
-<span id="cb2-8"><a href="" aria-hidden="true" tabindex="-1"></a>lluvia_efectiva_cn <span class="ot">&lt;-</span> <span class="cf">function</span>(p, cn, <span class="at">ia_s =</span> <span class="fl">0.2</span>) {</span>
-<span id="cb2-9"><a href="" aria-hidden="true" tabindex="-1"></a>  s_ret <span class="ot">&lt;-</span> <span class="dv">25400</span> <span class="sc">/</span> cn <span class="sc">-</span> <span class="dv">254</span></span>
-<span id="cb2-10"><a href="" aria-hidden="true" tabindex="-1"></a>  ia <span class="ot">&lt;-</span> ia_s <span class="sc">*</span> s_ret</span>
-<span id="cb2-11"><a href="" aria-hidden="true" tabindex="-1"></a>  p_acum <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(p)</span>
-<span id="cb2-12"><a href="" aria-hidden="true" tabindex="-1"></a>  pe_acum <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(p_acum <span class="sc">&gt;</span> ia, (p_acum <span class="sc">-</span> ia)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (p_acum <span class="sc">-</span> ia <span class="sc">+</span> s_ret), <span class="dv">0</span>)</span>
-<span id="cb2-13"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diff</span>(<span class="fu">c</span>(<span class="dv">0</span>, pe_acum))</span>
-<span id="cb2-14"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-15"><a href="" aria-hidden="true" tabindex="-1"></a>tormenta <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">hora =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">p_mm =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">25</span>, <span class="dv">40</span>, <span class="dv">15</span>, <span class="dv">5</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb2-16"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pe_mm =</span> <span class="fu">lluvia_efectiva_cn</span>(p_mm, cn))</span>
-<span id="cb2-17"><a href="" aria-hidden="true" tabindex="-1"></a>tormenta</span>
-<span id="cb2-18"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 5) Condición húmeda</span></span>
-<span id="cb2-20"><a href="" aria-hidden="true" tabindex="-1"></a>cn_humeda <span class="ot">&lt;-</span> <span class="dv">23</span> <span class="sc">*</span> cn <span class="sc">/</span> (<span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.13</span> <span class="sc">*</span> cn)</span>
-<span id="cb2-21"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cn =</span> cn, <span class="at">s_mm =</span> s_ret, <span class="at">cn_humeda =</span> cn_humeda,</span>
-<span id="cb2-22"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">pe_total_humeda =</span> <span class="fu">sum</span>(<span class="fu">lluvia_efectiva_cn</span>(tormenta<span class="sc">$</span>p_mm, cn_humeda)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
 <section id="número-de-curva" class="slide level2">
 <h2>Número de curva</h2>
 <div id="explorador-cn" class="explorador">
@@ -2235,6 +2204,34 @@ Grupo hidrológico del suelo
 </ul>
 <p>En esta clase: partes del hidrograma, tiempos característicos, métodos gráficos de separación, filtros digitales, cuánto cambia el resultado según el método y el índice φ de una tormenta medida.</p>
 </section>
+<section id="de-qué-está-hecho-un-hidrograma-de-creciente" class="slide level2 reducida">
+<h2>De qué está hecho un hidrograma de creciente</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-29-1.svg" class="quarto-figure quarto-figure-center" width="912"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p>El caudal de cada instante (línea discontinua) es una suma de aportes:</p>
+<ul>
+<li><ol type="a">
+<li>Por bloques de lluvia: cada intervalo da su hidrograma; el total es la suma (hidrograma unitario, clase 4.7).</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Por subáreas: las cercanas dominan la subida y las lejanas la recesión (isócronas de Clark, clase 4.7).</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Por camino del agua: lo superficial forma el pico; lo subsuperficial y lo subterráneo, la recesión (separación del flujo base, esta clase).</li>
+</ol></li>
+</ul>
+<p><span class="nota">Datos hipotéticos.</span></p>
+</section>
 <section id="componentes-del-hidrograma" class="slide level2">
 <h2>Componentes del hidrograma</h2>
 <div class="columns">
@@ -2243,7 +2240,7 @@ Grupo hidrológico del suelo
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-31-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-30-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -2322,7 +2319,7 @@ N = b\,A^{0.2}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-32-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-31-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
 </figure>
 </div>
 </div>
@@ -2567,7 +2564,7 @@ R = \frac{\Delta t}{1000\,A}\sum_{i=1}^{n-1} \frac{Q_{d,i} + Q_{d,i+1}}{2}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-34-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-33-1.svg" class="quarto-figure quarto-figure-center" width="576"></p>
 </figure>
 </div>
 </div>
@@ -2579,42 +2576,6 @@ R = \frac{\Delta t}{1000\,A}\sum_{i=1}^{n-1} \frac{Q_{d,i} + Q_{d,i+1}}{2}
 <li>El flujo base sube de 26 a casi 50 m³/s durante la creciente.</li>
 </ul>
 </div></div>
-</section>
-<section id="código-r-pendiente-variable" class="slide level2">
-<h2>Código R: pendiente variable</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Datos del evento 1 y puntos de separación</span></span>
-<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a>area_km2 <span class="ot">&lt;-</span> <span class="dv">318</span></span>
-<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a>ev1 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../datos/hidrogramas_cuenca_montana.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(evento <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb3-7"><a href="" aria-hidden="true" tabindex="-1"></a>t_a <span class="ot">&lt;-</span> <span class="dv">5</span>; t_b <span class="ot">&lt;-</span> <span class="dv">9</span>; t_c <span class="ot">&lt;-</span> <span class="dv">17</span></span>
-<span id="cb3-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) a 4) Flujo base por pendiente variable con recesión exponencial</span></span>
-<span id="cb3-10"><a href="" aria-hidden="true" tabindex="-1"></a>base_pendiente <span class="ot">&lt;-</span> <span class="cf">function</span>(t, q, t_a, t_b, t_c, <span class="at">n =</span> <span class="dv">7</span>) {</span>
-<span id="cb3-11"><a href="" aria-hidden="true" tabindex="-1"></a>  q_a <span class="ot">&lt;-</span> q[t <span class="sc">==</span> t_a]; q_b <span class="ot">&lt;-</span> q[t <span class="sc">==</span> t_b]; q_c <span class="ot">&lt;-</span> q[t <span class="sc">==</span> t_c]</span>
-<span id="cb3-12"><a href="" aria-hidden="true" tabindex="-1"></a>  rec <span class="ot">&lt;-</span> t <span class="sc">&gt;=</span> t_c <span class="sc">&amp;</span> t <span class="sc">&lt;</span> t_c <span class="sc">+</span> n</span>
-<span id="cb3-13"><a href="" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(<span class="fu">log</span>(q[rec]) <span class="sc">~</span> t[rec]))[[<span class="dv">2</span>]]</span>
-<span id="cb3-14"><a href="" aria-hidden="true" tabindex="-1"></a>  qb_pico <span class="ot">&lt;-</span> <span class="fu">min</span>(q_b, q_c <span class="sc">*</span> <span class="fu">exp</span>(k <span class="sc">*</span> (t_b <span class="sc">-</span> t_c)))</span>
-<span id="cb3-15"><a href="" aria-hidden="true" tabindex="-1"></a>  qb <span class="ot">&lt;-</span> q</span>
-<span id="cb3-16"><a href="" aria-hidden="true" tabindex="-1"></a>  sube <span class="ot">&lt;-</span> t <span class="sc">&gt;</span> t_a <span class="sc">&amp;</span> t <span class="sc">&lt;=</span> t_b</span>
-<span id="cb3-17"><a href="" aria-hidden="true" tabindex="-1"></a>  baja <span class="ot">&lt;-</span> t <span class="sc">&gt;</span> t_b <span class="sc">&amp;</span> t <span class="sc">&lt;</span> t_c</span>
-<span id="cb3-18"><a href="" aria-hidden="true" tabindex="-1"></a>  qb[sube] <span class="ot">&lt;-</span> <span class="fu">pmin</span>(q[sube], q_a <span class="sc">+</span> (qb_pico <span class="sc">-</span> q_a) <span class="sc">*</span> (t[sube] <span class="sc">-</span> t_a) <span class="sc">/</span> (t_b <span class="sc">-</span> t_a))</span>
-<span id="cb3-19"><a href="" aria-hidden="true" tabindex="-1"></a>  qb[baja] <span class="ot">&lt;-</span> <span class="fu">pmin</span>(q[baja], q_c <span class="sc">*</span> <span class="fu">exp</span>(k <span class="sc">*</span> (t[baja] <span class="sc">-</span> t_c)))</span>
-<span id="cb3-20"><a href="" aria-hidden="true" tabindex="-1"></a>  qb</span>
-<span id="cb3-21"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-22"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 5) Escorrentía directa y lámina (regla del trapecio)</span></span>
-<span id="cb3-24"><a href="" aria-hidden="true" tabindex="-1"></a>lamina_mm <span class="ot">&lt;-</span> <span class="cf">function</span>(qd, <span class="at">dt =</span> <span class="dv">3600</span>, <span class="at">area =</span> area_km2) {</span>
-<span id="cb3-25"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>((<span class="fu">head</span>(qd, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">tail</span>(qd, <span class="sc">-</span><span class="dv">1</span>)) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">*</span> dt <span class="sc">/</span> (<span class="dv">1000</span> <span class="sc">*</span> area)</span>
-<span id="cb3-26"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-27"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-28"><a href="" aria-hidden="true" tabindex="-1"></a>ev1 <span class="ot">&lt;-</span> ev1 <span class="sc">%&gt;%</span></span>
-<span id="cb3-29"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">base =</span> <span class="fu">base_pendiente</span>(t_h, caudal_m3s, t_a, t_b, t_c),</span>
-<span id="cb3-30"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">directa =</span> caudal_m3s <span class="sc">-</span> base)</span>
-<span id="cb3-31"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">lamina_mm</span>(ev1<span class="sc">$</span>directa)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </section>
 <section id="curva-de-hermite" class="slide level2">
 <h2>Curva de Hermite</h2>
@@ -2672,7 +2633,7 @@ q_{f,i} = \alpha \, q_{f,i-1} + \frac{1+\alpha}{2}\,(Q_i - Q_{i-1}), \qquad b_i 
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
-<td style="text-align: left;">Parámetro del filtro: 0.925 con datos diarios <span class="citation" data-cites="nathan1990evaluation">(<a href="#/referencias" role="doc-biblioref" onclick="">Nathan &amp; McMahon, 1990</a>)</span></td>
+<td style="text-align: left;">Parámetro del filtro: 0.925 con datos diarios <span class="citation" data-cites="nathan1990evaluation">(<a href="#/referencias" role="doc-biblioref" onclick="">Nathan &amp; McMahon, 1990</a>)</span>; mayor da un flujo base más suave</td>
 <td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
@@ -2696,16 +2657,16 @@ q_{f,i} = \alpha \, q_{f,i-1} + \frac{1+\alpha}{2}\,(Q_i - Q_{i-1}), \qquad b_i 
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-37-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-35-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
 </figure>
 </div>
 </div>
 </div>
 </div><div class="column" style="width:34%;">
 <ul>
-<li>Caudal diario de la quebrada Dry Creek, Idaho <span class="citation" data-cites="boisestate2009drycreek">(<a href="#/referencias" role="doc-biblioref" onclick="">Boise State University, 2009</a>)</span>.</li>
-<li>BFI del año: 0.61. Seis de cada diez litros fueron flujo base.</li>
-<li>Buena parte llega en primavera con el deshielo: el BFI no dice cuánta agua habrá en setiembre.</li>
+<li>Dry Creek, Idaho <span class="citation" data-cites="boisestate2009drycreek">(<a href="#/referencias" role="doc-biblioref" onclick="">Boise State University, 2009</a>)</span>.</li>
+<li><span class="math inline">\(\alpha = 0.985\)</span>, mayor que el habitual: el flujo base no sigue el deshielo.</li>
+<li>BFI: 0.38. Con <span class="math inline">\(\alpha = 0.925\)</span> sería 0.61: se reporta el <span class="math inline">\(\alpha\)</span> usado.</li>
 </ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -2759,12 +2720,12 @@ Q_{b,i} = \frac{(1 - \mathrm{BFI}_{\max})\,a\,Q_{b,i-1} + (1 - a)\,\mathrm{BFI}_
 <i class="callout-icon"></i>
 </div>
 <div class="callout-content">
-<p>Aplicado solo entre A y C, forzando <span class="math inline">\(Q_C\)</span> al final, deja de ser un filtro y da un salto en C. Los parámetros son de la cuenca: no se cambian creciente por creciente hasta que la curva “se vea bien”.</p>
+<p>Aplicado solo entre A y C, forzando <span class="math inline">\(Q_C\)</span> al final, deja de ser un filtro y puede dar un salto en C. Los parámetros son de la cuenca: no se cambian creciente por creciente hasta que la curva “se vea bien”.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="comparación-de-tres-métodos" class="slide level2">
+<section id="comparación-de-tres-métodos" class="slide level2 reducida">
 <h2>Comparación de tres métodos</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -2772,7 +2733,7 @@ Q_{b,i} = \frac{(1 - \mathrm{BFI}_{\max})\,a\,Q_{b,i-1} + (1 - a)\,\mathrm{BFI}_
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-40-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-38-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
 </figure>
 </div>
 </div>
@@ -2796,35 +2757,35 @@ Q_{b,i} = \frac{(1 - \mathrm{BFI}_{\max})\,a\,Q_{b,i-1} + (1 - a)\,\mathrm{BFI}_
 <td style="text-align: center;">66.1</td>
 <td style="text-align: center;">4.42</td>
 <td style="text-align: center;">5.64</td>
-<td style="text-align: center;">5.77</td>
+<td style="text-align: center;">5.06</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">28.8</td>
 <td style="text-align: center;">3.68</td>
 <td style="text-align: center;">4.69</td>
-<td style="text-align: center;">4.97</td>
+<td style="text-align: center;">4.68</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
 <td style="text-align: center;">57.9</td>
 <td style="text-align: center;">4.78</td>
 <td style="text-align: center;">5.96</td>
-<td style="text-align: center;">6.58</td>
+<td style="text-align: center;">5.89</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">40.8</td>
 <td style="text-align: center;">4.39</td>
 <td style="text-align: center;">7.18</td>
-<td style="text-align: center;">9.50</td>
+<td style="text-align: center;">8.40</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">5</td>
 <td style="text-align: center;">16.9</td>
 <td style="text-align: center;">1.30</td>
 <td style="text-align: center;">1.73</td>
-<td style="text-align: center;">2.17</td>
+<td style="text-align: center;">2.01</td>
 </tr>
 </tbody>
 </table>
@@ -2833,8 +2794,9 @@ Q_{b,i} = \frac{(1 - \mathrm{BFI}_{\max})\,a\,Q_{b,i-1} + (1 - a)\,\mathrm{BFI}_
 </div>
 </div>
 <ul>
-<li>Pendiente variable da las láminas menores y Eckhardt las mayores.</li>
-<li>En el evento 4, Eckhardt da más del doble.</li>
+<li>Eckhardt: <span class="math inline">\(a = 0.970\)</span> (de la recesión) y <span class="math inline">\(\mathrm{BFI}_{\max} = 0.65\)</span> en todos los eventos.</li>
+<li>Pendiente variable da las láminas menores.</li>
+<li>Evento 4: Eckhardt da casi el doble; el filtro no alcanza a subir y salta en C.</li>
 </ul>
 </div></div>
 <p><span class="nota">Ninguno es el correcto: son hipótesis sobre una parte del caudal que no se mide. Se usa el mismo método y los mismos parámetros en todos los eventos, y se reporta cuál.</span></p>
@@ -2851,11 +2813,11 @@ Q_{b,i} = \frac{(1 - \mathrm{BFI}_{\max})\,a\,Q_{b,i-1} + (1 - a)\,\mathrm{BFI}_
         <option value="4">4</option><option value="5">5</option>
       </select>
     </label>
-    <label><i>a</i> = <span id="ex-a-val">0.995</span>
-      <input type="range" id="ex-a" min="0.900" max="0.999" step="0.001" value="0.995">
+    <label><i>a</i> = <span id="ex-a-val">0.970</span>
+      <input type="range" id="ex-a" min="0.900" max="0.999" step="0.001" value="0.970">
     </label>
-    <label>BFI<sub>max</sub> = <span id="ex-bfi-val">0.80</span>
-      <input type="range" id="ex-bfi" min="0.10" max="0.95" step="0.01" value="0.80">
+    <label>BFI<sub>max</sub> = <span id="ex-bfi-val">0.65</span>
+      <input type="range" id="ex-bfi" min="0.10" max="0.95" step="0.01" value="0.65">
     </label>
     <label><input type="radio" name="ex-modo" value="ac" checked=""> Entre A y C</label>
     <label><input type="radio" name="ex-modo" value="todo"> Todo el registro</label>
@@ -3002,7 +2964,7 @@ R = \sum_{m=1}^{M} \left(P_m - \phi\,\Delta t\right)
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-44-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-42-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
 </figure>
 </div>
 </div>
@@ -3069,7 +3031,7 @@ Figura&nbsp;1: Tiempos característicos de un hidrograma (esquema).
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-46-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-44-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
 </figure>
 </div>
 </div>
@@ -3391,7 +3353,7 @@ Q_n = \frac{C}{360} \sum_{k} A_k\,I_{n-k+1}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-50-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-48-1.svg" class="quarto-figure quarto-figure-center" width="441"></p>
 </figure>
 </div>
 </div>
@@ -3928,13 +3890,10 @@ i = i_1 \left( \frac{d}{d_1} \right)^{b}, \quad b = \dfrac{\ln \frac{i_2}{i_1}}{
 <p>Ejemplo, 20 min y 10 años: en el cuadro, 15 min da 131.43 y 30 min da 97.38 mm/h. <span class="math inline">\(b = \frac{\ln(97.38/131.43)}{\ln(30/15)} = -0.433\)</span> e <span class="math inline">\(i = 131.43 \times \left(\frac{20}{15}\right)^{-0.433} = 116.1\)</span> mm/h.</p>
 </div></div>
 </section>
-<section id="curvas-idf-disponibles-en-costa-rica" class="slide level2">
-<h2>Curvas IDF disponibles en Costa Rica</h2>
+<section id="intensidad-para-el-método-racional" class="slide level2">
+<h2>Intensidad para el método racional</h2>
 <ul>
-<li>Instituto Meteorológico Nacional (IMN): boletines de 15 estaciones mecánicas <span class="citation" data-cites="Rojas2011mecanicas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-b</a>)</span> y 27 automáticas <span class="citation" data-cites="Rojas2011automaticas">(<a href="#/referencias" role="doc-biblioref" onclick="">Instituto Meteorológico Nacional, s.&nbsp;f.-a</a>)</span>.</li>
-<li>Tesis: 10 estaciones en la cuenca del río Virilla <span class="citation" data-cites="Murillo1994">(<a href="#/referencias" role="doc-biblioref" onclick="">R. E. Murillo Muñoz, 1994</a>)</span> y 20 en la del río Grande de Térraba <span class="citation" data-cites="Garcia2015Terraba">(<a href="#/referencias" role="doc-biblioref" onclick="">García Camacho, 2015</a>)</span>.</li>
-<li>Los análisis de Vahrson <span class="citation" data-cites="Vahrson1992a">(<a href="#/referencias" role="doc-biblioref" onclick="">1992</a>)</span> ya no se usan como referencia habitual: son antiguos y se extrapolaban a provincias enteras.</li>
-<li>Se escoge la estación más cercana y con un régimen de lluvia parecido. Si no hay, la curva se construye con los métodos del capítulo 15.</li>
+<li>Se toma de la curva IDF de la estación más cercana y con un régimen de lluvia parecido (clase 4.2, mapa de estaciones). Si no hay, la curva se construye con los métodos de esa clase.</li>
 <li>Las curvas IDF son puntuales. En cuencas de más de unos pocos km² la lluvia media es menor y la intensidad se reduce con un factor de reducción por área <span class="citation" data-cites="leclerc1972derivation">(<a href="#/referencias" role="doc-biblioref" onclick="">Leclerc &amp; Schaake, 1972</a>)</span>, que se explica en el capítulo 7.</li>
 </ul>
 </section>
@@ -4344,80 +4303,6 @@ t_c = \frac{3.26 \, (1.1 - C) \, \sqrt{L}}{S_p^{1/3}}
 </tbody>
 </table>
 </section>
-<section id="pseudocódigo" class="slide level2">
-<h2>Pseudocódigo</h2>
-<ol type="1">
-<li>Calcular la velocidad y el tiempo de los tramos que no dependen de la lluvia.</li>
-<li>Escribir el tiempo del flujo laminar como función de la intensidad.</li>
-<li>Iterar: suponer <span class="math inline">\(t_c\)</span>, calcular <span class="math inline">\(i\)</span> con la curva IDF, recalcular <span class="math inline">\(t_1\)</span> y <span class="math inline">\(t_c\)</span>, hasta que el cambio sea menor de 0.01 min. Con un paquete: <code>uniroot()</code> resuelve <span class="math inline">\(t_c - f(t_c) = 0\)</span> sin escribir el ciclo.</li>
-<li>Calcular <span class="math inline">\(t_c\)</span> con Kirpich y con el retardo del SCS.</li>
-<li>Calcular la intensidad y el caudal pico con cada <span class="math inline">\(t_c\)</span>.</li>
-</ol>
-</section>
-<section id="código-r" class="slide level2">
-<h2>Código R</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Curva IDF de la estación 84-46 San Josecito (IMN): i en mm/h, d en min,</span></span>
-<span id="cb4-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># con interpolación logarítmica entre las duraciones del cuadro</span></span>
-<span id="cb4-5"><a href="" aria-hidden="true" tabindex="-1"></a>idf_tabla <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb4-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>d,   <span class="sc">~</span>T5,    <span class="sc">~</span>T10,   <span class="sc">~</span>T25,   <span class="sc">~</span>T50,   <span class="sc">~</span>T100,</span>
-<span id="cb4-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">5</span>,    <span class="fl">166.13</span>, <span class="fl">194.80</span>, <span class="fl">231.03</span>, <span class="fl">257.91</span>, <span class="fl">284.59</span>,</span>
-<span id="cb4-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">10</span>,   <span class="fl">130.63</span>, <span class="fl">152.55</span>, <span class="fl">180.23</span>, <span class="fl">200.77</span>, <span class="fl">221.16</span>,</span>
-<span id="cb4-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">15</span>,   <span class="fl">112.71</span>, <span class="fl">131.43</span>, <span class="fl">155.08</span>, <span class="fl">172.62</span>, <span class="fl">190.04</span>,</span>
-<span id="cb4-10"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">30</span>,   <span class="fl">83.78</span>,  <span class="fl">97.38</span>,  <span class="fl">114.57</span>, <span class="fl">127.32</span>, <span class="fl">139.98</span>,</span>
-<span id="cb4-11"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">60</span>,   <span class="fl">56.74</span>,  <span class="fl">65.69</span>,  <span class="fl">77.00</span>,  <span class="fl">85.39</span>,  <span class="fl">93.72</span>,</span>
-<span id="cb4-12"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="dv">120</span>,  <span class="fl">36.01</span>,  <span class="fl">42.13</span>,  <span class="fl">49.86</span>,  <span class="fl">55.60</span>,  <span class="fl">61.30</span></span>
-<span id="cb4-13"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-14"><a href="" aria-hidden="true" tabindex="-1"></a>idf <span class="ot">&lt;-</span> <span class="cf">function</span>(d, tr) {</span>
-<span id="cb4-15"><a href="" aria-hidden="true" tabindex="-1"></a>  col <span class="ot">&lt;-</span> idf_tabla[[<span class="fu">paste0</span>(<span class="st">"T"</span>, tr)]]</span>
-<span id="cb4-16"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exp</span>(<span class="fu">approx</span>(<span class="fu">log</span>(idf_tabla<span class="sc">$</span>d), <span class="fu">log</span>(col), <span class="at">xout =</span> <span class="fu">log</span>(d), <span class="at">rule =</span> <span class="dv">2</span>)<span class="sc">$</span>y)</span>
-<span id="cb4-17"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-18"><a href="" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="dv">25</span></span>
-<span id="cb4-19"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Tramos que no dependen de la lluvia</span></span>
-<span id="cb4-21"><a href="" aria-hidden="true" tabindex="-1"></a>v2 <span class="ot">&lt;-</span> <span class="fl">0.491</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">4</span>)                           <span class="co"># flujo concentrado (m/s)</span></span>
-<span id="cb4-22"><a href="" aria-hidden="true" tabindex="-1"></a>t2 <span class="ot">&lt;-</span> <span class="dv">280</span> <span class="sc">/</span> (<span class="dv">60</span> <span class="sc">*</span> v2)</span>
-<span id="cb4-23"><a href="" aria-hidden="true" tabindex="-1"></a>v3 <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="fl">0.040</span>) <span class="sc">*</span> <span class="fl">0.30</span><span class="sc">^</span>(<span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fl">0.025</span>)  <span class="co"># Manning en el cauce (m/s)</span></span>
-<span id="cb4-24"><a href="" aria-hidden="true" tabindex="-1"></a>t3 <span class="ot">&lt;-</span> <span class="dv">1250</span> <span class="sc">/</span> (<span class="dv">60</span> <span class="sc">*</span> v3)</span>
-<span id="cb4-25"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Flujo laminar: t1 = k1 / i^0.4</span></span>
-<span id="cb4-27"><a href="" aria-hidden="true" tabindex="-1"></a>k1 <span class="ot">&lt;-</span> <span class="fl">6.92</span> <span class="sc">*</span> (<span class="fl">0.24</span> <span class="sc">*</span> <span class="dv">70</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fl">0.03</span>))<span class="sc">^</span><span class="fl">0.6</span></span>
-<span id="cb4-28"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Iteración a mano</span></span>
-<span id="cb4-30"><a href="" aria-hidden="true" tabindex="-1"></a>tc <span class="ot">&lt;-</span> <span class="dv">30</span></span>
-<span id="cb4-31"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">repeat</span> {</span>
-<span id="cb4-32"><a href="" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> <span class="fu">idf</span>(tc, tr)</span>
-<span id="cb4-33"><a href="" aria-hidden="true" tabindex="-1"></a>  tc_nuevo <span class="ot">&lt;-</span> k1 <span class="sc">/</span> i<span class="sc">^</span><span class="fl">0.4</span> <span class="sc">+</span> t2 <span class="sc">+</span> t3</span>
-<span id="cb4-34"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">abs</span>(tc_nuevo <span class="sc">-</span> tc) <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="cf">break</span></span>
-<span id="cb4-35"><a href="" aria-hidden="true" tabindex="-1"></a>  tc <span class="ot">&lt;-</span> tc_nuevo</span>
-<span id="cb4-36"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-37"><a href="" aria-hidden="true" tabindex="-1"></a>tc_tramos <span class="ot">&lt;-</span> tc_nuevo</span>
-<span id="cb4-38"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 3b) La misma solución con uniroot()</span></span>
-<span id="cb4-40"><a href="" aria-hidden="true" tabindex="-1"></a>tc_uniroot <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(<span class="cf">function</span>(tc) k1 <span class="sc">/</span> <span class="fu">idf</span>(tc, tr)<span class="sc">^</span><span class="fl">0.4</span> <span class="sc">+</span> t2 <span class="sc">+</span> t3 <span class="sc">-</span> tc,</span>
-<span id="cb4-41"><a href="" aria-hidden="true" tabindex="-1"></a>                      <span class="at">interval =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">120</span>))<span class="sc">$</span>root</span>
-<span id="cb4-42"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Fórmulas empíricas para el recorrido completo</span></span>
-<span id="cb4-44"><a href="" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="dv">1600</span></span>
-<span id="cb4-45"><a href="" aria-hidden="true" tabindex="-1"></a>H <span class="ot">&lt;-</span> <span class="fl">0.03</span> <span class="sc">*</span> <span class="dv">70</span> <span class="sc">+</span> <span class="fl">0.04</span> <span class="sc">*</span> <span class="dv">280</span> <span class="sc">+</span> <span class="fl">0.025</span> <span class="sc">*</span> <span class="dv">1250</span></span>
-<span id="cb4-46"><a href="" aria-hidden="true" tabindex="-1"></a>tc_kirpich <span class="ot">&lt;-</span> <span class="fl">0.0195</span> <span class="sc">*</span> L<span class="sc">^</span><span class="fl">0.77</span> <span class="sc">*</span> (H <span class="sc">/</span> L)<span class="sc">^-</span><span class="fl">0.385</span></span>
-<span id="cb4-47"><a href="" aria-hidden="true" tabindex="-1"></a>tc_scs <span class="ot">&lt;-</span> <span class="fl">0.136</span> <span class="sc">*</span> L<span class="sc">^</span><span class="fl">0.8</span> <span class="sc">*</span> (<span class="dv">1000</span> <span class="sc">/</span> <span class="dv">74</span> <span class="sc">-</span> <span class="dv">9</span>)<span class="sc">^</span><span class="fl">0.7</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">8</span>)</span>
-<span id="cb4-48"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 5) Intensidad y caudal pico con cada tiempo de concentración</span></span>
-<span id="cb4-50"><a href="" aria-hidden="true" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb4-51"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">metodo =</span> <span class="fu">c</span>(<span class="st">"Tramos (TR-55)"</span>, <span class="st">"Kirpich"</span>, <span class="st">"Retardo del SCS"</span>),</span>
-<span id="cb4-52"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">tc_min =</span> <span class="fu">c</span>(tc_tramos, tc_kirpich, tc_scs)</span>
-<span id="cb4-53"><a href="" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb4-54"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">i_mmh =</span> <span class="fu">idf</span>(tc_min, tr),</span>
-<span id="cb4-55"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">q_m3s =</span> <span class="fl">0.46</span> <span class="sc">*</span> i_mmh <span class="sc">*</span> <span class="dv">85</span> <span class="sc">/</span> <span class="dv">360</span>)</span>
-<span id="cb4-56"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">tc_tramos =</span> tc_tramos, <span class="at">tc_uniroot =</span> tc_uniroot)</span>
-<span id="cb4-58"><a href="" aria-hidden="true" tabindex="-1"></a>comparacion</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><span class="nota">El ciclo y <code>uniroot()</code> dan <span class="math inline">\(t_c = 33.0\)</span> min; <code>comparacion</code> es el cuadro de la diapositiva anterior.</span></p>
-</section>
 <section id="solución-gráfica-e-interpretación" class="slide level2">
 <h2>Solución gráfica e interpretación</h2>
 <div class="columns">
@@ -4459,36 +4344,6 @@ Figura&nbsp;4: Solución gráfica del tiempo de concentración.
 <li>Antes: <span class="math inline">\(Q = 0.21 \times 152.55 \times \frac{12.5}{360} = 1.11\)</span> m³/s. Después: <span class="math inline">\(Q = 0.493 \times 152.55 \times \frac{12.5}{360} = 2.61\)</span> m³/s.</li>
 </ol>
 <p><span class="nota">El caudal sube 2.3 veces solo por el cambio de cobertura. En un terreno más grande, el acortamiento de <span class="math inline">\(t_c\)</span> lo subiría todavía más.</span></p>
-</section>
-<section id="código-r-urbanización" class="slide level2">
-<h2>Código R: urbanización</h2>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Usa idf() del ejemplo anterior</span></span>
-<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Superficies después del proyecto y valor medio del rango del AyA</span></span>
-<span id="cb5-4"><a href="" aria-hidden="true" tabindex="-1"></a>superficies <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb5-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">superficie =</span> <span class="fu">c</span>(<span class="st">"Techos"</span>, <span class="st">"Pavimento de asfalto"</span>, <span class="st">"Pasto en suelo arcilloso"</span>),</span>
-<span id="cb5-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">area_ha =</span> <span class="fu">c</span>(<span class="fl">3.1</span>, <span class="fl">2.4</span>, <span class="fl">7.0</span>),</span>
-<span id="cb5-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">c_min =</span> <span class="fu">c</span>(<span class="fl">0.80</span>, <span class="fl">0.70</span>, <span class="fl">0.17</span>),</span>
-<span id="cb5-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">c_max =</span> <span class="fu">c</span>(<span class="fl">0.95</span>, <span class="fl">0.95</span>, <span class="fl">0.25</span>)</span>
-<span id="cb5-9"><a href="" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb5-10"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">c_medio =</span> (c_min <span class="sc">+</span> c_max) <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb5-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Coeficiente compuesto</span></span>
-<span id="cb5-13"><a href="" aria-hidden="true" tabindex="-1"></a>c_despues <span class="ot">&lt;-</span> <span class="fu">weighted.mean</span>(superficies<span class="sc">$</span>c_medio, superficies<span class="sc">$</span>area_ha)</span>
-<span id="cb5-14"><a href="" aria-hidden="true" tabindex="-1"></a>c_antes <span class="ot">&lt;-</span> <span class="fl">0.21</span></span>
-<span id="cb5-15"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) Tiempo de concentración con el mínimo del AyA</span></span>
-<span id="cb5-17"><a href="" aria-hidden="true" tabindex="-1"></a>tc <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fl">0.0195</span> <span class="sc">*</span> <span class="dv">520</span><span class="sc">^</span><span class="fl">0.77</span> <span class="sc">*</span> <span class="fl">0.045</span><span class="sc">^-</span><span class="fl">0.385</span>, <span class="dv">10</span>)</span>
-<span id="cb5-18"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-19"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) Intensidad y caudal</span></span>
-<span id="cb5-20"><a href="" aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">idf</span>(tc, <span class="dv">10</span>)</span>
-<span id="cb5-21"><a href="" aria-hidden="true" tabindex="-1"></a>area <span class="ot">&lt;-</span> <span class="fu">sum</span>(superficies<span class="sc">$</span>area_ha)</span>
-<span id="cb5-22"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">condicion =</span> <span class="fu">c</span>(<span class="st">"Antes"</span>, <span class="st">"Después"</span>),</span>
-<span id="cb5-23"><a href="" aria-hidden="true" tabindex="-1"></a>       <span class="at">c =</span> <span class="fu">c</span>(c_antes, c_despues),</span>
-<span id="cb5-24"><a href="" aria-hidden="true" tabindex="-1"></a>       <span class="at">q_m3s =</span> c <span class="sc">*</span> i <span class="sc">*</span> area <span class="sc">/</span> <span class="dv">360</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><span class="nota">Resultado: <span class="math inline">\(C\)</span> de 0.21 a 0.493 y <span class="math inline">\(Q\)</span> de 1.11 a 2.61 m³/s.</span></p>
 </section>
 <section id="varias-subcuencas-en-una-red-pluvial" class="slide level2">
 <h2>Varias subcuencas en una red pluvial</h2>
@@ -4845,6 +4700,26 @@ Figura&nbsp;5: Hidrogramas del racional modificado para la urbanización del eje
 </div></div>
 <p><span class="nota">Con crecientes grandes el agua viaja más rápido: un hidrograma unitario de crecientes pequeñas subestima el pico.</span></p>
 </section>
+<section id="proporcionalidad-y-superposición" class="slide level2">
+<h2>Proporcionalidad y superposición</h2>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-56-1.svg" class="quarto-figure quarto-figure-center" width="825"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<ul>
+<li>Proporcionalidad: el doble de lluvia efectiva en el mismo tiempo da el doble de caudal en cada hora; el pico no se mueve y el tiempo base tampoco.</li>
+<li>Superposición: cada bloque de lluvia produce su hidrograma como si los demás no existieran; el total es la suma hora por hora.</li>
+</ul>
+<p><span class="nota">Hidrograma unitario de 2 h de una cuenca de 306 km² (datos hipotéticos). Ordenadas: 0, 5, 15, 22.5, 17.5, 10, 7.5, 5, 2.5 y 0 m³/s por mm.</span></p>
+</section>
 <section id="convolución" class="slide level2 reducida">
 <h2>Convolución</h2>
 <p><span class="math display">\[
@@ -4908,6 +4783,84 @@ U_D(t) = \frac{Q_d(t)}{R}
 </tbody>
 </table>
 </div>
+</section>
+<section id="área-de-la-cuenca-desde-el-hidrograma-unitario" class="slide level2 reducida">
+<h2>Área de la cuenca desde el hidrograma unitario</h2>
+<p>El volumen bajo el hidrograma unitario es 1 mm de agua sobre toda la cuenca. Si se conoce el hidrograma, se despeja el área:</p>
+<p><span class="math display">\[
+\underbrace{\Delta t \sum U_j}_{\text{volumen bajo el hidrograma}} = \underbrace{A \times 0.001\ \text{m}}_{\text{1 mm sobre la cuenca}}
+\quad\Rightarrow\quad A = 3.6\,\Delta t \sum U_j
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Ejemplo: hidrograma unitario de 2 h con ordenadas horarias 0, 5, 15, 22.5, 17.5, 10, 7.5, 5, 2.5 y 0 m³/s por mm (datos hipotéticos).</p>
+<p>Solución:</p>
+<ol type="1">
+<li>Suma: <span class="math inline">\(\sum U_j = 85\)</span> m³/s por mm.</li>
+<li>Volumen, con <span class="math inline">\(\Delta t = 1\)</span> h = 3600 s: <span class="math inline">\(85 \times 3600 = 306\,000\)</span> m³.</li>
+<li>Ese volumen cubre la cuenca con 1 mm = 0.001 m: <span class="math inline">\(A = \frac{306\,000}{0.001} = 306\,000\,000\)</span> m².</li>
+<li><span class="math inline">\(A = 306\)</span> km². Directo: <span class="math inline">\(3.6 \times 1 \times 85 = 306\)</span> km².</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<div class="tabla-compacta">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Símbolo</th>
+<th style="text-align: left;">Qué es</th>
+<th style="text-align: center;">Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">Área de la cuenca</td>
+<td style="text-align: center;">km²</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Delta t\)</span></td>
+<td style="text-align: left;">Intervalo entre ordenadas</td>
+<td style="text-align: center;">h</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(U_j\)</span></td>
+<td style="text-align: left;">Ordenada <span class="math inline">\(j\)</span> del hidrograma unitario</td>
+<td style="text-align: center;">m³/s por mm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3.6</td>
+<td style="text-align: left;">3600 s/h entre 1000 (de m³ por mm a km²)</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Si el área calculada no coincide con la del mapa, el hidrograma no tiene 1 mm: revise la separación del flujo base, la lámina o los aforos.</span></p>
+</div></div>
+</section>
+<section id="cómo-se-construye-la-curva-s" class="slide level2">
+<h2>Cómo se construye la curva S</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-57-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column apretado" style="width:42%;">
+<p>Lluvia efectiva que no para: 1 mm cada <span class="math inline">\(D\)</span> horas.</p>
+<ol type="1">
+<li>Cada bloque de <span class="math inline">\(D\)</span> horas produce un hidrograma unitario.</li>
+<li>Cada copia empieza <span class="math inline">\(D\)</span> horas después de la anterior: <span class="math inline">\(U(t)\)</span>, <span class="math inline">\(U(t-2)\)</span>, <span class="math inline">\(U(t-4)\)</span>…</li>
+<li>Se suman todas las copias, hora por hora: esa suma es <span class="math inline">\(S(t)\)</span>.</li>
+<li>Pasado el tiempo base, por cada hidrograma que empieza otro termina: la curva queda plana en <span class="math inline">\(Q_e = \frac{A}{3.6\,D}\)</span>.</li>
+</ol>
+<p>Atajo: <span class="math inline">\(S(t) = U(t) + S(t - D)\)</span>. Ejemplo: <span class="math inline">\(S_5 = U_5 + S_3 = 10 + 27.5 = 37.5\)</span> m³/s.</p>
+</div></div>
 </section>
 <section id="curva-s-y-cambio-de-duración" class="slide level2 reducida">
 <h2>Curva S y cambio de duración</h2>
@@ -5107,7 +5060,52 @@ S(t) = U_D(t) + S(t - D), \qquad U_{D'}(t) = \frac{D}{D'}\,\bigl[S(t) - S(t - D'
 </div>
 </div>
 </div></div>
-<p><span class="nota">La resta deja la lluvia de 3 h: <span class="math inline">\(3 \times 0.5 = 1.5\)</span> mm; por <span class="math inline">\(D/D' = 2/3\)</span>, queda 1 mm. Ordenadas en m³/s por mm.</span></p>
+<p><span class="nota">Área sombreada: escorrentía de las primeras 3 h de lluvia, 1.5 mm. Ordenadas en m³/s por mm.</span></p>
+</section>
+<section id="qué-significa-la-diferencia-de-curvas-s" class="slide level2">
+<h2>Qué significa la diferencia de curvas S</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><span class="math inline">\(S(t)\)</span>: escorrentía de una lluvia de 0.5 mm/h que empieza en <span class="math inline">\(t = 0\)</span> y no para.</li>
+<li><span class="math inline">\(S(t - 3)\)</span>: la misma lluvia, pero empezando 3 h después.</li>
+<li>Restar la segunda de la primera quita toda la lluvia que cae después de la hora 3. Queda solo la lluvia de las primeras 3 h.</li>
+<li>Esa lluvia suma <span class="math inline">\(3\ \text{h} \times 0.5\ \text{mm/h} = 1.5\)</span> mm: la diferencia es el hidrograma de 1.5 mm en 3 h.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p>Pero un hidrograma unitario debe tener 1 mm. Se divide entre 1.5, que es lo mismo que multiplicar por <span class="math inline">\(\frac{D}{D'} = \frac{2}{3}\)</span>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(t\)</span> (h)</th>
+<th style="text-align: center;">Diferencia (1.5 mm)</th>
+<th style="text-align: center;"><span class="math inline">\(\times \frac{2}{3}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(U_3\)</span> (1 mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">27.5</td>
+<td style="text-align: center;"><span class="math inline">\(27.5 \times \frac{2}{3}\)</span></td>
+<td style="text-align: center;">18.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">12.5</td>
+<td style="text-align: center;"><span class="math inline">\(12.5 \times \frac{2}{3}\)</span></td>
+<td style="text-align: center;">8.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Suma</td>
+<td style="text-align: center;">127.5</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">85</td>
+</tr>
+</tbody>
+</table>
+<p>Comprobación: <span class="math inline">\(3.6 \times 1 \times 127.5 / 306 = 1.5\)</span> mm y <span class="math inline">\(3.6 \times 1 \times 85 / 306 = 1\)</span> mm.</p>
+</div></div>
 </section>
 <section id="otras-duraciones-y-comprobación" class="slide level2">
 <h2>Otras duraciones y comprobación</h2>
@@ -5135,78 +5133,140 @@ S(t) = U_D(t) + S(t - D), \qquad U_{D'}(t) = \frac{D}{D'}\,\bigl[S(t) - S(t - D'
 </div></div>
 <p><span class="nota">De 2 h a 5 h: diferencia × 0.4, pico de 15 m³/s por mm. Si la duración supuesta no es la correcta, la curva S oscila: con 3 h repite 27.5, 27.5, 30.</span></p>
 </section>
-<section id="deconvolución-en-símbolos" class="slide level2">
-<h2>Deconvolución en símbolos</h2>
-<p>Dos intervalos de lluvia efectiva, <span class="math inline">\(P_1\)</span> y <span class="math inline">\(P_2\)</span> (mm), y un hidrograma unitario de tres ordenadas, <span class="math inline">\(U_1\)</span>, <span class="math inline">\(U_2\)</span> y <span class="math inline">\(U_3\)</span> (m³/s por mm):</p>
-<div class="columns">
-<div class="column" style="width:52%;">
+<section id="deconvolución-la-convolución-al-revés" class="slide level2 reducida">
+<h2>Deconvolución: la convolución al revés</h2>
+<div class="pregunta">
+<p>Si se midieron la lluvia efectiva y la escorrentía directa de una tormenta con varios bloques, ¿cómo se saca el hidrograma unitario?</p>
+</div>
+<p>Convolución: se conocen <span class="math inline">\(P\)</span> y <span class="math inline">\(U\)</span>, se calcula <span class="math inline">\(Q\)</span>. Deconvolución: se conocen <span class="math inline">\(P\)</span> y <span class="math inline">\(Q\)</span>; las incógnitas son las <span class="math inline">\(U\)</span>.</p>
+<p>Caso más pequeño: dos horas de lluvia efectiva, <span class="math inline">\(P_1\)</span> y <span class="math inline">\(P_2\)</span> (mm), y un hidrograma unitario de tres ordenadas, <span class="math inline">\(U_1\)</span>, <span class="math inline">\(U_2\)</span> y <span class="math inline">\(U_3\)</span> (m³/s por mm). Cada hora de escorrentía es la suma de lo que aporta cada bloque:</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
-<th style="text-align: center;">Aporte de <span class="math inline">\(P_1\)</span></th>
-<th style="text-align: center;">Aporte de <span class="math inline">\(P_2\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(Q_n\)</span></th>
+<th style="text-align: center;">Hora <span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">Aporte del bloque 1</th>
+<th style="text-align: center;">Aporte del bloque 2</th>
+<th style="text-align: center;">Escorrentía medida <span class="math inline">\(Q_n\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;">1</td>
 <td style="text-align: center;"><span class="math inline">\(P_1 U_1\)</span></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(P_1 U_1\)</span></td>
+<td style="text-align: center;">(todavía no llueve)</td>
+<td style="text-align: center;"><span class="math inline">\(Q_1 = P_1 U_1\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
 <td style="text-align: center;"><span class="math inline">\(P_1 U_2\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(P_2 U_1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(P_1 U_2 + P_2 U_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Q_2 = P_1 U_2 + P_2 U_1\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
 <td style="text-align: center;"><span class="math inline">\(P_1 U_3\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(P_2 U_2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(P_1 U_3 + P_2 U_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Q_3 = P_1 U_3 + P_2 U_2\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;">(ya terminó)</td>
 <td style="text-align: center;"><span class="math inline">\(P_2 U_3\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(P_2 U_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Q_4 = P_2 U_3\)</span></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>Convolución: se conocen <span class="math inline">\(P\)</span> y <span class="math inline">\(U\)</span>, se calcula <span class="math inline">\(Q\)</span>.</li>
-<li>Deconvolución: se conocen <span class="math inline">\(P\)</span> y <span class="math inline">\(Q\)</span>; las incógnitas son las <span class="math inline">\(U\)</span>.</li>
-</ul>
-</div><div class="column" style="width:48%;">
+<p><span class="nota">Cuatro ecuaciones y tres incógnitas: sobra una, por eso hay dos maneras de resolverlo.</span></p>
+</section>
+<section id="deconvolución-en-forma-de-matriz" class="slide level2">
+<h2>Deconvolución en forma de matriz</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>Las cuatro ecuaciones, escritas como <span class="math inline">\(\mathbf{P}\,\mathbf{U} = \mathbf{Q}\)</span>:</p>
 <p><span class="math display">\[
 \begin{bmatrix} P_1 &amp; 0 &amp; 0 \\ P_2 &amp; P_1 &amp; 0 \\ 0 &amp; P_2 &amp; P_1 \\ 0 &amp; 0 &amp; P_2 \end{bmatrix}
 \begin{bmatrix} U_1 \\ U_2 \\ U_3 \end{bmatrix} =
 \begin{bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{bmatrix}
 \]</span></p>
 <ul>
-<li>Cuatro ecuaciones, tres incógnitas.</li>
-<li>Mínimos cuadrados: <span class="math inline">\(\mathbf{U} = (\mathbf{P}^T\mathbf{P})^{-1}\mathbf{P}^T\mathbf{Q}\)</span> <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, pp. 221-223</a>)</span>.</li>
+<li>Cada fila de <span class="math inline">\(\mathbf{P}\)</span> es una hora.</li>
+<li>Cada columna es una ordenada <span class="math inline">\(U\)</span>: la lluvia “baja” una fila por cada hora de desfase.</li>
 </ul>
+</div><div class="column" style="width:52%;">
+<p>Dos maneras de resolverlo:</p>
+<ol type="1">
+<li>Sustitución hacia adelante: se usan las tres primeras ecuaciones, una por una, y la cuarta se ignora. Es fácil a mano, pero todo el error queda en la última hora y se arrastra.</li>
+<li>Mínimos cuadrados: se buscan las <span class="math inline">\(U\)</span> que hacen más pequeña la suma de los errores al cuadrado en las cuatro horas <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, pp. 221-223</a>)</span>:</li>
+</ol>
+<p><span class="math display">\[
+(\mathbf{P}^T\mathbf{P})\,\mathbf{U} = \mathbf{P}^T\mathbf{Q}
+\]</span></p>
+<p><span class="math inline">\(\mathbf{P}^T\)</span>: matriz <span class="math inline">\(\mathbf{P}\)</span> transpuesta (filas por columnas).</p>
 </div></div>
 </section>
-<section id="ejemplo-sustitución-hacia-adelante" class="slide level2">
+<section id="ejemplo-sustitución-hacia-adelante" class="slide level2 reducida">
 <h2>Ejemplo: sustitución hacia adelante</h2>
 <p>Lluvia efectiva de 2 y 1 mm en dos horas; escorrentía directa de 10, 26, 17 y 5 m³/s (datos hipotéticos). Hidrograma unitario de 1 h con tres ordenadas.</p>
-<p>Solución: se despeja una ordenada en cada hora, con las ecuaciones del cuadro anterior.</p>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p>Solución: en cada hora hay una sola incógnita nueva; las anteriores ya se conocen.</p>
 <ol type="1">
-<li>Hora 1, <span class="math inline">\(Q_1 = P_1 U_1\)</span>: <span class="math inline">\(U_1 = \frac{10}{2} = 5\)</span> m³/s por mm.</li>
-<li>Hora 2, <span class="math inline">\(Q_2 = P_1 U_2 + P_2 U_1\)</span>: <span class="math inline">\(U_2 = \frac{26 - 1 \times 5}{2} = 10.5\)</span>.</li>
-<li>Hora 3, <span class="math inline">\(Q_3 = P_1 U_3 + P_2 U_2\)</span>: <span class="math inline">\(U_3 = \frac{17 - 1 \times 10.5}{2} = 3.25\)</span>.</li>
-<li>Hora 4, <span class="math inline">\(Q_4 = P_2 U_3\)</span>: da <span class="math inline">\(1 \times 3.25 = 3.25\)</span> contra 5 medidos. Todo el error queda en esa hora: <span class="math inline">\((5 - 3.25)^2 = 3.06\)</span>.</li>
+<li>Hora 1, <span class="math inline">\(Q_1 = P_1 U_1\)</span>: <span class="math inline">\(10 = 2\,U_1\)</span>, así que <span class="math inline">\(U_1 = \frac{10}{2} = 5\)</span> m³/s por mm.</li>
+<li>Hora 2, <span class="math inline">\(Q_2 = P_1 U_2 + P_2 U_1\)</span>: <span class="math inline">\(26 = 2\,U_2 + 1 \times 5\)</span>; se pasa el 5 al otro lado: <span class="math inline">\(U_2 = \frac{26 - 5}{2} = 10.5\)</span>.</li>
+<li>Hora 3, <span class="math inline">\(Q_3 = P_1 U_3 + P_2 U_2\)</span>: <span class="math inline">\(17 = 2\,U_3 + 1 \times 10.5\)</span>, así que <span class="math inline">\(U_3 = \frac{17 - 10.5}{2} = 3.25\)</span>.</li>
+<li>Hora 4, <span class="math inline">\(Q_4 = P_2 U_3\)</span>: ya no hay incógnitas. Se calcula <span class="math inline">\(1 \times 3.25 = 3.25\)</span> m³/s, pero se midieron 5.</li>
 </ol>
-<p><span class="nota">La cuarta ecuación no se usó para calcular: sobra información y la sustitución la ignora.</span></p>
+</div><div class="column" style="width:44%;">
+<p>Comprobación, con las <span class="math inline">\(U\)</span> obtenidas:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Hora</th>
+<th style="text-align: center;">Calculado</th>
+<th style="text-align: center;">Medido</th>
+<th style="text-align: center;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(2 \times 5 = 10\)</span></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(2 \times 10.5 + 1 \times 5 = 26\)</span></td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\(2 \times 3.25 + 1 \times 10.5 = 17\)</span></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(1 \times 3.25 = 3.25\)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">−1.75</td>
+</tr>
+</tbody>
+</table>
+<p>Suma de errores al cuadrado: <span class="math inline">\(1.75^2 = 3.06\)</span> m⁶/s².</p>
+</div></div>
+<p><span class="nota">Tres horas perfectas y una mala: todo el error se acumula en la hora que no se usó.</span></p>
 </section>
-<section id="ejemplo-mínimos-cuadrados" class="slide level2 reducida">
-<h2>Ejemplo: mínimos cuadrados</h2>
-<p>Mismos datos. Se buscan las <span class="math inline">\(U\)</span> que hacen mínima la suma de errores al cuadrado en las cuatro horas: <span class="math inline">\((\mathbf{P}^T\mathbf{P})\,\mathbf{U} = \mathbf{P}^T\mathbf{Q}\)</span>.</p>
+<section id="ejemplo-mínimos-cuadrados-el-sistema" class="slide level2 reducida">
+<h2>Ejemplo: mínimos cuadrados, el sistema</h2>
+<p>Mismos datos. En vez de usar tres horas y olvidar una, se reparte el error entre las cuatro.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><span class="math display">\[
@@ -5217,16 +5277,75 @@ S(t) = U_D(t) + S(t - D), \qquad U_{D'}(t) = \frac{D}{D'}\,\bigl[S(t) - S(t - D'
 \mathbf{P}^T\mathbf{P} = \begin{bmatrix} 5 &amp; 2 &amp; 0 \\ 2 &amp; 5 &amp; 2 \\ 0 &amp; 2 &amp; 5 \end{bmatrix}, \quad
 \mathbf{P}^T\mathbf{Q} = \begin{bmatrix} 46 \\ 69 \\ 39 \end{bmatrix}
 \]</span></p>
-<p>Por ejemplo, <span class="math inline">\(2 \times 10 + 1 \times 26 = 46\)</span>.</p>
 </div><div class="column" style="width:55%;">
-<p>Solución:</p>
+<p>Cómo se arma cada número:</p>
 <ol type="1">
-<li>Sistema: <span class="math inline">\(5U_1 + 2U_2 = 46\)</span>; <span class="math inline">\(2U_1 + 5U_2 + 2U_3 = 69\)</span>; <span class="math inline">\(2U_2 + 5U_3 = 39\)</span>.</li>
-<li>De la primera y la tercera: <span class="math inline">\(U_1 = \frac{46 - 2U_2}{5}\)</span> y <span class="math inline">\(U_3 = \frac{39 - 2U_2}{5}\)</span>.</li>
-<li>En la segunda: <span class="math inline">\((18.4 - 0.8\,U_2) + 5U_2 + (15.6 - 0.8\,U_2) = 69\)</span>, es decir, <span class="math inline">\(34 + 3.4\,U_2 = 69\)</span> y <span class="math inline">\(U_2 = 10.29\)</span>.</li>
-<li><span class="math inline">\(U_1 = \frac{46 - 2 \times 10.29}{5} = 5.08\)</span> y <span class="math inline">\(U_3 = \frac{39 - 2 \times 10.29}{5} = 3.68\)</span>.</li>
-<li>Calculados: 10.16, 25.67, 17.66 y 3.68 m³/s. Errores al cuadrado: 2.31 (antes, 3.06).</li>
+<li><span class="math inline">\(\mathbf{P}^T\mathbf{P}\)</span>: cada elemento es una columna de <span class="math inline">\(\mathbf{P}\)</span> por otra, multiplicando fila a fila y sumando.
+<ul>
+<li>Columna 1 por columna 1: <span class="math inline">\(2 \times 2 + 1 \times 1 = 5\)</span>.</li>
+<li>Columna 1 por columna 2: <span class="math inline">\(1 \times 2 = 2\)</span> (la única fila donde las dos tienen número).</li>
+<li>Columna 1 por columna 3: no comparten filas, da 0.</li>
+</ul></li>
+<li><span class="math inline">\(\mathbf{P}^T\mathbf{Q}\)</span>: cada columna de <span class="math inline">\(\mathbf{P}\)</span> por <span class="math inline">\(\mathbf{Q}\)</span>.
+<ul>
+<li>Columna 1: <span class="math inline">\(2 \times 10 + 1 \times 26 = 46\)</span>.</li>
+<li>Columna 2: <span class="math inline">\(2 \times 26 + 1 \times 17 = 69\)</span>.</li>
+<li>Columna 3: <span class="math inline">\(2 \times 17 + 1 \times 5 = 39\)</span>.</li>
+</ul></li>
 </ol>
+</div></div>
+</section>
+<section id="ejemplo-mínimos-cuadrados-la-solución" class="slide level2 reducida">
+<h2>Ejemplo: mínimos cuadrados, la solución</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Solución: el sistema <span class="math inline">\((\mathbf{P}^T\mathbf{P})\,\mathbf{U} = \mathbf{P}^T\mathbf{Q}\)</span>, fila por fila:</p>
+<ol type="1">
+<li><span class="math inline">\(5U_1 + 2U_2 = 46\)</span>; <span class="math inline">\(\ 2U_1 + 5U_2 + 2U_3 = 69\)</span>; <span class="math inline">\(\ 2U_2 + 5U_3 = 39\)</span>.</li>
+<li>Se despejan las de los extremos: <span class="math inline">\(U_1 = \frac{46 - 2U_2}{5}\)</span> y <span class="math inline">\(U_3 = \frac{39 - 2U_2}{5}\)</span>.</li>
+<li>Se sustituyen en la del medio: <span class="math inline">\(2 \cdot \frac{46 - 2U_2}{5} + 5U_2 + 2 \cdot \frac{39 - 2U_2}{5} = 69\)</span>.</li>
+<li>Se simplifica: <span class="math inline">\(18.4 - 0.8U_2 + 5U_2 + 15.6 - 0.8U_2 = 69\)</span>, o sea <span class="math inline">\(34 + 3.4\,U_2 = 69\)</span> y <span class="math inline">\(U_2 = \frac{35}{3.4} = 10.29\)</span>.</li>
+<li><span class="math inline">\(U_1 = \frac{46 - 2 \times 10.29}{5} = 5.08\)</span> y <span class="math inline">\(U_3 = \frac{39 - 2 \times 10.29}{5} = 3.68\)</span>.</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<p>Comprobación:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Hora</th>
+<th style="text-align: center;">Calculado</th>
+<th style="text-align: center;">Medido</th>
+<th style="text-align: center;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10.16</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">25.67</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">−0.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">17.66</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">0.66</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3.68</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">−1.32</td>
+</tr>
+</tbody>
+</table>
+<p>Suma de errores al cuadrado: <span class="math inline">\(0.16^2 + 0.33^2 + 0.66^2 + 1.32^2 = 2.31\)</span> m⁶/s², menor que 3.06.</p>
 </div></div>
 </section>
 <section id="comparación-de-los-dos-métodos" class="slide level2">
@@ -5259,22 +5378,26 @@ S(t) = U_D(t) + S(t - D), \qquad U_{D'}(t) = \frac{D}{D'}\,\bigl[S(t) - S(t - D'
 </tr>
 </tbody>
 </table>
-<p><span class="nota">La sustitución arrastra el error a la siguiente ordenada. En R: <code>qr.solve(P, Q)</code> o <code>nnls::nnls(P, Q)</code>.</span></p>
+<ul>
+<li>La sustitución acierta en tres horas y falla en una; mínimos cuadrados falla un poco en todas, pero en total menos.</li>
+<li>Con datos reales, un error en una hora contamina, en la sustitución, todas las ordenadas siguientes. Mínimos cuadrados lo diluye.</li>
+</ul>
+<p><span class="nota">Por eso, con tormentas largas o con varios eventos juntos, se prefiere mínimos cuadrados.</span></p>
 </section>
-<section id="deconvolución-tormentas-compuestas" class="slide level2">
+<section id="deconvolución-tormentas-compuestas" class="slide level2 reducida">
 <h2>Deconvolución: tormentas compuestas</h2>
 <p>Con varios intervalos de lluvia efectiva, <span class="math inline">\(\mathbf{P}\,\mathbf{U} = \mathbf{Q}\)</span> tiene más ecuaciones que incógnitas.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Sustitución hacia adelante, evento 3 (<span class="math inline">\(P_1 = 4.19\)</span>, <span class="math inline">\(P_2 = 0.58\)</span> mm):</p>
+<p>Evento 3, cuenca de 318 km²: lluvia efectiva <span class="math inline">\(P_1 = 4.19\)</span> y <span class="math inline">\(P_2 = 0.58\)</span> mm en dos horas. En cada hora, <span class="math inline">\(Q_n = P_1 U_n + P_2 U_{n-1}\)</span>; se despeja la única <span class="math inline">\(U\)</span> nueva.</p>
 <ol type="1">
-<li><span class="math inline">\(U_1 = \frac{0}{4.19} = 0\)</span>.</li>
-<li><span class="math inline">\(U_2 = \frac{41.72}{4.19} = 9.96\)</span>.</li>
-<li><span class="math inline">\(U_3 = \frac{159.34 - 0.58 \times 9.96}{4.19} = 36.65\)</span>.</li>
-<li><span class="math inline">\(U_4 = \frac{156.36 - 0.58 \times 36.65}{4.19} = 32.24\)</span>.</li>
-<li>Volumen: 88.58 m³/s por mm = 1.00 mm.</li>
+<li>Hora 1: <span class="math inline">\(Q_1 = 0\)</span>, así que <span class="math inline">\(U_1 = \frac{0}{4.19} = 0\)</span>.</li>
+<li>Hora 2: <span class="math inline">\(41.72 = 4.19\,U_2 + 0.58 \times 0\)</span>, así que <span class="math inline">\(U_2 = 9.96\)</span>.</li>
+<li>Hora 3: <span class="math inline">\(159.34 = 4.19\,U_3 + 0.58 \times 9.96\)</span>, así que <span class="math inline">\(U_3 = \frac{159.34 - 5.78}{4.19} = 36.65\)</span>.</li>
+<li>Hora 4: <span class="math inline">\(U_4 = \frac{156.36 - 0.58 \times 36.65}{4.19} = 32.24\)</span>.</li>
+<li>Volumen: <span class="math inline">\(3.6 \times 1 \times 88.58 / 318 = 1.00\)</span> mm.</li>
 </ol>
-<p><span class="nota">Arrastra errores y puede dar ordenadas negativas. Mejor: mínimos cuadrados no negativos con los eventos juntos.</span></p>
+<p><span class="nota">Mejor: mínimos cuadrados sin ordenadas negativas, con los cinco eventos juntos (línea negra).</span></p>
 </div><div class="column" style="width:50%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -5351,13 +5474,17 @@ S(t) = U_D(t) + S(t - D), \qquad U_{D'}(t) = \frac{D}{D'}\,\bigl[S(t) - S(t - D'
 </tbody>
 </table>
 <ul>
-<li>El promedio hora por hora conserva el volumen, pero el pico baja de 30 a 20 m³/s por mm.</li>
+<li>El promedio hora por hora conserva el volumen, pero el pico baja de 30 a 20 m³/s por mm: mezcla el pico de A con la subida de B.</li>
 <li>Si antes se alinean los picos, el promedio conserva el pico y la forma.</li>
 </ul>
+<div class="recorte">
+<p>El promedio no debe ser el aritmético de las ordenadas simultáneas: si los picos no ocurren al mismo tiempo, el pico promedio queda más bajo que los individuales.</p>
+<p><span class="medio">Linsley, Kohler y Paulhus <span class="citation" data-cites="Linsley1958 linsley1977hidrologia">(<a href="#/referencias" role="doc-biblioref" onclick="">1958, p. 198</a>; <a href="#/referencias" role="doc-biblioref" onclick="">1977, p. 195</a>)</span>. Mismo procedimiento en <span class="citation" data-cites="mccuen1998hydrologic">McCuen (<a href="#/referencias" role="doc-biblioref" onclick="">1998, p. 523</a>)</span>.</span></p>
+</div>
 </section>
 <section id="procedimiento-de-linsley" class="slide level2">
 <h2>Procedimiento de Linsley</h2>
-<p>Promediar por separado picos y tiempos al pico, y pasar un hidrograma de 1 mm por ese punto <span class="citation" data-cites="Linsley1958">(<a href="#/referencias" role="doc-biblioref" onclick="">Linsley et&nbsp;al., 1958, p. 198</a>)</span>:</p>
+<p>Promediar por separado picos y tiempos al pico, y pasar un hidrograma de 1 mm por ese punto <span class="citation" data-cites="Linsley1958 mccuen1998hydrologic">(<a href="#/referencias" role="doc-biblioref" onclick="">Linsley et&nbsp;al., 1958, p. 198</a>; <a href="#/referencias" role="doc-biblioref" onclick="">McCuen, 1998, p. 523</a>)</span>:</p>
 <ol type="1">
 <li>Hidrograma unitario de cada tormenta, todos de la misma duración.</li>
 <li>Volumen de 1 mm en cada uno; si no, multiplicar por <span class="math inline">\(\frac{1}{V}\)</span>, con <span class="math inline">\(V\)</span> su volumen expresado en mm.</li>
@@ -5612,6 +5739,100 @@ W_{75} = 1.22\,q_{pR}^{-1.08}, \quad W_{50} = 2.14\,q_{pR}^{-1.08}
 <p><span class="math inline">\(t_b\)</span>, <span class="math inline">\(W_{75}\)</span>, <span class="math inline">\(W_{50}\)</span> (h): tiempo base y anchos al 75 y 50 % del pico, un tercio antes del pico <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988</a>)</span>.</p>
 </div></div>
 </section>
+<section id="coeficientes-de-snyder-en-costa-rica" class="slide level2 reducida">
+<h2>Coeficientes de Snyder en Costa Rica</h2>
+<p><span class="math inline">\(C_t\)</span> y <span class="math inline">\(C_p\)</span> conviene sacarlos de datos regionales. Cinco cuencas del Caribe, según el Ing. Manuel Martínez <span class="citation" data-cites="SerranoPacheco_IC0808_Hidrologia">(<a href="#/referencias" role="doc-biblioref" onclick="">Serrano Pacheco, 2017</a>, cuadro 10.7)</span>:</p>
+<div class="tabla-compacta">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Río</th>
+<th style="text-align: left;">Estación</th>
+<th style="text-align: center;"><span class="math inline">\(A\)</span> (km²)</th>
+<th style="text-align: center;"><span class="math inline">\(L\)</span> (km)</th>
+<th style="text-align: center;"><span class="math inline">\(L_c\)</span> (km)</th>
+<th style="text-align: center;"><span class="math inline">\(t_p\)</span> (h)</th>
+<th style="text-align: center;"><span class="math inline">\(t_c\)</span> (h)</th>
+<th style="text-align: center;"><span class="math inline">\(C_t\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(C_p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reventazón</td>
+<td style="text-align: left;">Angostura</td>
+<td style="text-align: center;">1367</td>
+<td style="text-align: center;">76.8</td>
+<td style="text-align: center;">44.54</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">7.1</td>
+<td style="text-align: center;">0.71</td>
+<td style="text-align: center;">0.57</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reventazón</td>
+<td style="text-align: left;">Cordoncillal</td>
+<td style="text-align: center;">254</td>
+<td style="text-align: center;">29.7</td>
+<td style="text-align: center;">13.60</td>
+<td style="text-align: center;">1.75</td>
+<td style="text-align: center;">2.5</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">0.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reventazón</td>
+<td style="text-align: left;">Tapantí</td>
+<td style="text-align: center;">190</td>
+<td style="text-align: center;">21.2</td>
+<td style="text-align: center;">7.00</td>
+<td style="text-align: center;">1.25</td>
+<td style="text-align: center;">1.8</td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pejibaye</td>
+<td style="text-align: left;">Oriente</td>
+<td style="text-align: center;">226</td>
+<td style="text-align: center;">25.1</td>
+<td style="text-align: center;">10.60</td>
+<td style="text-align: center;">1.50</td>
+<td style="text-align: center;">2.2</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">0.37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pacuare</td>
+<td style="text-align: left;">Siquirres</td>
+<td style="text-align: center;">764</td>
+<td style="text-align: center;">73.5</td>
+<td style="text-align: center;">41.20</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">6.8</td>
+<td style="text-align: center;">0.63</td>
+<td style="text-align: center;">0.32</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Río Virilla, 22 subcuencas calibradas con la tormenta Tomás <span class="citation" data-cites="Sandi2012">(<a href="#/referencias" role="doc-biblioref" onclick="">Sandí Rojas, 2012, pp. 135-137</a>)</span>:</p>
+<p><span class="math display">\[
+C_p = 0.075\,I_c^2 - 0.3533\,I_c + 0.8388, \qquad C_t = 1.6641\,X^{-0.847}, \qquad X = (L\,L_c)^{0.3}
+\]</span></p>
+<p><span class="nota"><span class="math inline">\(I_c\)</span>: índice de compacidad de Gravelius (—), válido de 1.3 a 2.3. <span class="math inline">\(X\)</span> (km<span class="math inline">\(^{0.6}\)</span>), válido de 2.5 a 9.5. Humedad antecedente media. Ejemplo: <span class="math inline">\(I_c = 1.5\)</span>, <span class="math inline">\(L = 12\)</span> y <span class="math inline">\(L_c = 9\)</span> km dan <span class="math inline">\(C_p = 0.48\)</span> y <span class="math inline">\(C_t = 0.51\)</span>.</span></p>
+</section>
 <section id="hidrograma-unitario-del-scs" class="slide level2 reducida">
 <h2>Hidrograma unitario del SCS</h2>
 <div class="columns">
@@ -5675,6 +5896,53 @@ q_p = \frac{0.208\,A}{T_p}, \qquad T_p = \frac{t_r}{2} + t_p, \qquad t_p = 0.6\,
 </div>
 </div></div>
 </section>
+<section id="scs-en-hec-hms-el-factor-de-pico-prf" class="slide level2 reducida">
+<h2>SCS en HEC-HMS: el factor de pico (PRF)</h2>
+<p>HEC-HMS pide el tipo de hidrograma del SCS: Standard (PRF 484), Delmarva (PRF 284) o un PRF fijo de 100 a 600 <span class="citation" data-cites="HECHMS2023">(<a href="#/referencias" role="doc-biblioref" onclick="">U.S. Army Corps of Engineers, 2023a</a>)</span>.</p>
+<ul>
+<li>PRF (<em>peak rate factor</em>) es la constante de <span class="math inline">\(q_p\)</span> en unidades inglesas: <span class="math inline">\(q_p = \text{PRF}\,A\,Q/T_p\)</span> <span class="citation" data-cites="nrcs2007neh630cap16">(<a href="#/referencias" role="doc-biblioref" onclick="">Natural Resources Conservation Service, 2007, pp. 16-14</a> y 16-15)</span>.</li>
+<li>En métrico: <span class="math inline">\(q_p = C\,\frac{A}{T_p}\)</span>, con <span class="math inline">\(C = 0.208 \times \frac{\text{PRF}}{484}\)</span>.</li>
+</ul>
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: center;">PRF</th>
+<th style="text-align: center;"><span class="math inline">\(C\)</span> métrico</th>
+<th style="text-align: left;">Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Standard</td>
+<td style="text-align: center;">484</td>
+<td style="text-align: center;">0.208</td>
+<td style="text-align: left;">El habitual: 37.5 % del volumen antes del pico</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Delmarva</td>
+<td style="text-align: center;">284</td>
+<td style="text-align: center;">0.122</td>
+<td style="text-align: left;">Cuencas muy planas con mucho almacenamiento (península de Delmarva, EE. UU.): pico más bajo, hidrograma más largo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PRF fijo</td>
+<td style="text-align: center;">100 a 600</td>
+<td style="text-align: center;">0.043 a 0.258</td>
+<td style="text-align: left;">Calibrado con crecientes medidas: más alto, respuesta más rápida; más bajo, más amortiguada</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="nota">Sin crecientes para calibrar: el estándar, 484, valor por omisión del NRCS <span class="citation" data-cites="nrcs2007neh630cap16">(<a href="#/referencias" role="doc-biblioref" onclick="">Natural Resources Conservation Service, 2007, pp. 16-13</a>)</span>. De 484 a 284, el pico baja 41 %.</span></p>
+</section>
 <section id="ejemplo-scs-frente-al-observado" class="slide level2 reducida">
 <h2>Ejemplo: SCS frente al observado</h2>
 <p>Hidrograma unitario conjunto de 1 h de la cuenca de 318 km²: pico de 36.5 m³/s por mm a las 3 h. ¿Qué daría el SCS?</p>
@@ -5703,6 +5971,31 @@ q_p = \frac{0.208\,A}{T_p}, \qquad T_p = \frac{t_r}{2} + t_p, \qquad t_p = 0.6\,
 </div>
 </div></div>
 <p><span class="nota">En esta cuenca de montaña el SCS subestima el pico y alarga la recesión: donde hay registros, el sintético se compara antes de usarlo.</span></p>
+</section>
+<section id="clark-en-palabras" class="slide level2 reducida">
+<h2>Clark en palabras</h2>
+<p>El agua de una cuenca tarda en salir por dos razones, y Clark las separa en dos pasos <span class="citation" data-cites="Clark1945 usace2000hechmstech">(<a href="#/referencias" role="doc-biblioref" onclick="">Clark, 1945</a>; <a href="#/referencias" role="doc-biblioref" onclick="">U.S. Army Corps of Engineers, 2000</a>)</span>:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ol type="1">
+<li>Traslación: el agua viaja hasta la salida.
+<ul>
+<li>Se trazan isócronas: líneas que unen puntos que tardan lo mismo en llegar.</li>
+<li>Cada franja entre isócronas aporta en un intervalo distinto: la franja cercana primero, la lejana al final, en <span class="math inline">\(t_c\)</span>.</li>
+<li>Resultado: el histograma tiempo-área, un hidrograma “trasladado” sin amortiguar.</li>
+</ul></li>
+</ol>
+</div><div class="column" style="width:50%;">
+<ol start="2" type="1">
+<li>Almacenamiento: el agua se detiene en cauces, suelos y llanuras.
+<ul>
+<li>Se representa con un embalse lineal: lo almacenado es proporcional a lo que sale, <span class="math inline">\(S = R\,O\)</span>.</li>
+<li><span class="math inline">\(R\)</span> (h) mide cuánto retiene la cuenca: con <span class="math inline">\(R\)</span> grande, el pico baja y la recesión se alarga.</li>
+<li>Resultado: el hidrograma trasladado, amortiguado.</li>
+</ul></li>
+</ol>
+</div></div>
+<p><span class="nota">La forma de la cuenca entra por las isócronas; su capacidad de retener agua, por <span class="math inline">\(R\)</span>.</span></p>
 </section>
 <section id="hidrograma-unitario-de-clark" class="slide level2 reducida">
 <h2>Hidrograma unitario de Clark</h2>
@@ -5932,42 +6225,49 @@ C_A = \frac{\Delta t}{R + 0.5\,\Delta t}, \qquad C_B = 1 - C_A
 </tbody>
 </table>
 </section>
-<section id="calibración-y-validación" class="slide level2">
+<section id="calibración-y-validación" class="slide level2 reducida">
 <h2>Calibración y validación</h2>
-<ol type="1">
-<li>Dividir el registro: un periodo para calibrar y otro para validar, la prueba de muestra dividida de <span class="citation" data-cites="klemes1986operational">Klemeš (<a href="#/referencias" role="doc-biblioref" onclick="">1986</a>)</span>.</li>
-<li>Calentar el modelo uno o dos años para que los depósitos no dependan del valor inicial.</li>
-<li>Escoger una función objetivo.</li>
-<li>Buscar los parámetros: a mano o con un algoritmo (<code>optim()</code>, <code>Calibration_Michel()</code> de airGR).</li>
-<li>Validar con los mismos indicadores. Si empeoran mucho, el modelo está sobreajustado o la cuenca cambió.</li>
-</ol>
-<div class="callout callout-warning callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Un modelo calibrado y no validado solo demuestra que sus parámetros se pueden ajustar a un registro, no que represente la cuenca.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="métricas-de-desempeño" class="slide level2 reducida">
-<h2>Métricas de desempeño</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Nash y Sutcliffe <span class="citation" data-cites="nash1970river">(<a href="#/referencias" role="doc-biblioref" onclick="">Nash &amp; Sutcliffe, 1970</a>)</span>:</p>
+<p>Calibrar: ajustar los parámetros que no se pueden medir (por ejemplo <span class="math inline">\(CN\)</span> o <span class="math inline">\(X_1\)</span>) hasta que el caudal simulado se parezca al medido.</p>
+<p>Validar: correr el modelo, ya sin tocar los parámetros, con un periodo que no se usó para calibrar, y ver si sigue funcionando.</p>
+<p>Como estudiar con ejercicios resueltos y luego hacer el examen con ejercicios nuevos.</p>
+</div><div class="column" style="width:50%;">
+<p>Pasos:</p>
+<ol type="1">
+<li>Dividir el registro en dos: un periodo para calibrar y otro para validar (prueba de muestra dividida de <span class="citation" data-cites="klemes1986operational">Klemeš (<a href="#/referencias" role="doc-biblioref" onclick="">1986</a>)</span>).</li>
+<li>Calentar el modelo uno o dos años, para que el agua inicial de los depósitos no pese.</li>
+<li>Escoger una función objetivo: qué tan parecido es lo simulado a lo medido (NSE, KGE).</li>
+<li>Buscar los parámetros que la mejoran: a mano o con un optimizador.</li>
+<li>Validar con las mismas medidas. Si empeoran mucho, el modelo está sobreajustado o la cuenca cambió.</li>
+</ol>
+</div></div>
+<p><span class="nota">Un modelo calibrado y no validado solo demuestra que sus parámetros se ajustan a un registro, no que represente la cuenca.</span></p>
+</section>
+<section id="métricas-de-desempeño-nse-y-pbias" class="slide level2 reducida">
+<h2>Métricas de desempeño: NSE y PBIAS</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Eficiencia de Nash y Sutcliffe <span class="citation" data-cites="nash1970river">(<a href="#/referencias" role="doc-biblioref" onclick="">Nash &amp; Sutcliffe, 1970</a>)</span>:</p>
 <p><span class="math display">\[
 \mathrm{NSE} = 1 - \frac{\sum (Q_{o,t} - Q_{s,t})^2}{\sum (Q_{o,t} - \bar{Q}_o)^2}
 \]</span></p>
+<ul>
+<li>Compara el error del modelo con el error de “adivinar siempre la media”.</li>
+<li>1: perfecto. 0: el modelo no es mejor que la media. Negativo: peor que la media.</li>
+<li>Eleva los errores al cuadrado: pesa mucho los caudales altos.</li>
+</ul>
 </div><div class="column" style="width:50%;">
 <p>Sesgo porcentual:</p>
 <p><span class="math display">\[
 \mathrm{PBIAS} = 100 \, \frac{\sum (Q_{s,t} - Q_{o,t})}{\sum Q_{o,t}}
 \]</span></p>
+<ul>
+<li>Mide si el modelo produce más o menos volumen que el medido.</li>
+<li>Positivo: sobrestima el volumen. Negativo: lo subestima. 0: el volumen total coincide.</li>
+<li>No ve el momento de los picos: un modelo puede tener PBIAS = 0 y picos desfasados.</li>
+</ul>
 </div></div>
-<p>Kling y Gupta <span class="citation" data-cites="gupta2009decomposition">(<a href="#/referencias" role="doc-biblioref" onclick="">Gupta et&nbsp;al., 2009</a>)</span>: <span class="math inline">\(\;\mathrm{KGE} = 1 - \sqrt{(r - 1)^2 + (\alpha - 1)^2 + (\beta - 1)^2}\)</span></p>
-<p>NSE: 1 es perfecto y 0 equivale a usar la media; pesa mucho los caudales altos. PBIAS: positivo si el modelo sobrestima el volumen. KGE: usar la media da −0.41, así que NSE y KGE no se comparan entre sí <span class="citation" data-cites="knoben2019inherent">(<a href="#/referencias" role="doc-biblioref" onclick="">Knoben et&nbsp;al., 2019</a>)</span>.</p>
 <div class="tabla-compacta">
 <table class="caption-top">
 <colgroup>
@@ -5989,29 +6289,69 @@ C_A = \frac{\Delta t}{R + 0.5\,\Delta t}, \qquad C_B = 1 - C_A
 <td style="text-align: center;">m³/s</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\bar{Q}_o\)</span>, <span class="math inline">\(\bar{Q}_s\)</span></td>
-<td style="text-align: left;">Media de los observados y de los simulados</td>
+<td style="text-align: left;"><span class="math inline">\(\bar{Q}_o\)</span></td>
+<td style="text-align: left;">Media de los caudales observados</td>
 <td style="text-align: center;">m³/s</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(r\)</span></td>
-<td style="text-align: left;">Correlación entre observados y simulados</td>
-<td style="text-align: center;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac{\sigma_s}{\sigma_o}\)</span>: cociente de desviaciones estándar (variabilidad)</td>
-<td style="text-align: center;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\beta\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\frac{\bar Q_s}{\bar Q_o}\)</span>: cociente de medias (sesgo)</td>
-<td style="text-align: center;">—</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Mensual satisfactorio: NSE &gt; 0.50 y PBIAS dentro de ±25 % <span class="citation" data-cites="moriasi2007model">(<a href="#/referencias" role="doc-biblioref" onclick="">Moriasi et&nbsp;al., 2007</a>)</span>. Siempre mirar el hidrograma.</p>
+</section>
+<section id="métricas-de-desempeño-kge-y-criterios" class="slide level2 reducida">
+<h2>Métricas de desempeño: KGE y criterios</h2>
+<p>Eficiencia de Kling y Gupta <span class="citation" data-cites="gupta2009decomposition">(<a href="#/referencias" role="doc-biblioref" onclick="">Gupta et&nbsp;al., 2009</a>)</span>: separa el error en tres partes.</p>
+<p><span class="math display">\[
+\mathrm{KGE} = 1 - \sqrt{(r - 1)^2 + (\alpha - 1)^2 + (\beta - 1)^2}
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="tabla-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Símbolo</th>
+<th style="text-align: left;">Qué es</th>
+<th style="text-align: left;">Qué revisa</th>
+<th style="text-align: center;">Ideal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: left;">Correlación entre observados y simulados</td>
+<td style="text-align: left;">Que suban y bajen al mismo tiempo</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha = \frac{\sigma_s}{\sigma_o}\)</span></td>
+<td style="text-align: left;">Cociente de desviaciones estándar</td>
+<td style="text-align: left;">Que varíen igual: picos y estiajes</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\beta = \frac{\bar Q_s}{\bar Q_o}\)</span></td>
+<td style="text-align: left;">Cociente de medias</td>
+<td style="text-align: left;">Que el volumen sea el mismo</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math inline">\(\sigma_o\)</span>, <span class="math inline">\(\sigma_s\)</span>: desviación estándar de los observados y de los simulados (m³/s). <span class="math inline">\(\bar Q_s\)</span>: media de los simulados (m³/s).</p>
+</div><div class="column" style="width:45%;">
+<p>Cómo leerlas:</p>
+<ul>
+<li>KGE = 1 es perfecto. Usar la media da KGE = −0.41, no 0: NSE y KGE no se comparan entre sí <span class="citation" data-cites="knoben2019inherent">(<a href="#/referencias" role="doc-biblioref" onclick="">Knoben et&nbsp;al., 2019</a>)</span>.</li>
+<li>Escala mensual, satisfactorio: NSE &gt; 0.50 y PBIAS dentro de ±25 % <span class="citation" data-cites="moriasi2007model">(<a href="#/referencias" role="doc-biblioref" onclick="">Moriasi et&nbsp;al., 2007</a>)</span>.</li>
+<li>Ninguna métrica reemplaza mirar el hidrograma simulado junto al medido.</li>
+</ul>
+</div></div>
 </section>
 <section id="ejemplo-métricas-con-cinco-caudales" class="slide level2 reducida">
 <h2>Ejemplo: métricas con cinco caudales</h2>
@@ -6184,44 +6524,48 @@ C_A = \frac{\Delta t}{R + 0.5\,\Delta t}, \qquad C_B = 1 - C_A
 </section>
 <section id="ejemplo-calibración-evento-por-evento" class="slide level2">
 <h2>Ejemplo: calibración evento por evento</h2>
-<p>Cinco crecientes de la cuenca de 318 km². Número de curva + hidrograma del SCS + flujo base constante. Parámetros: <span class="math inline">\(CN\)</span> y el retardo <span class="math inline">\(t_{\text{lag}}\)</span> (tiempo del centroide de la lluvia efectiva al pico).</p>
+<p>Cinco crecientes de la cuenca de 318 km². Modelo: número de curva (pérdidas) + hidrograma del SCS (transformación) + flujo base constante. Se calibran dos parámetros por evento: <span class="math inline">\(CN\)</span> y el retardo <span class="math inline">\(t_{\text{lag}}\)</span>, tiempo del centroide de la lluvia efectiva al pico (h).</p>
 <div class="columns">
-<div class="column" style="width:58%;">
+<div class="column" style="width:100%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-81-1.svg" class="quarto-figure quarto-figure-center" width="652"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-81-1.svg" class="quarto-figure quarto-figure-center" width="825"></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:42%;">
-<p>Evento 3, con <span class="math inline">\(CN = 72.6\)</span> y <span class="math inline">\(t_{\text{lag}} = 1.87\)</span> h:</p>
-<ol type="1">
-<li><span class="math inline">\(S = \frac{25\,400}{72.6} - 254 = 95.8\)</span> mm e <span class="math inline">\(I_a = 0.2\,S = 19.2\)</span> mm.</li>
-<li>Con <span class="math inline">\(P = 57.9\)</span> mm: <span class="math inline">\(P_e = \frac{(P - I_a)^2}{P - I_a + S} = 11.2\)</span> mm (con <span class="math inline">\(CN\)</span> sin redondear).</li>
-<li>Hidrograma del SCS, con <span class="math inline">\(t_r = 1\)</span> h: <span class="math inline">\(T_p = 0.5 + 1.87 = 2.37\)</span> h y <span class="math inline">\(q_p = 0.208 \times \frac{318}{2.37} = 27.9\)</span> m³/s por mm.</li>
-<li>Caudal: flujo base constante de 34.5 m³/s más la convolución de <span class="math inline">\(P_e\)</span> hora a hora con ese hidrograma.</li>
-</ol>
 </div></div>
 <p><span class="nota">El <span class="math inline">\(CN\)</span> calibrado va de 62 a 88: es la humedad antecedente, que el número de curva no conoce.</span></p>
+</section>
+<section id="ejemplo-el-evento-3-paso-a-paso" class="slide level2 reducida">
+<h2>Ejemplo: el evento 3, paso a paso</h2>
+<p>Evento 3, con los parámetros calibrados <span class="math inline">\(CN = 72.6\)</span> y <span class="math inline">\(t_{\text{lag}} = 1.87\)</span> h; lluvia total <span class="math inline">\(P = 57.9\)</span> mm.</p>
+<p>Solución:</p>
+<ol type="1">
+<li>Retención potencial y pérdida inicial: <span class="math inline">\(S = \frac{25\,400}{72.6} - 254 = 95.8\)</span> mm e <span class="math inline">\(I_a = 0.2\,S = 19.2\)</span> mm.</li>
+<li>Lluvia efectiva: <span class="math inline">\(P_e = \frac{(P - I_a)^2}{P - I_a + S} = \frac{(57.9 - 19.2)^2}{57.9 - 19.2 + 95.8} = 11.2\)</span> mm (con <span class="math inline">\(CN\)</span> sin redondear).</li>
+<li>Hidrograma unitario del SCS, con <span class="math inline">\(t_r = 1\)</span> h: <span class="math inline">\(T_p = \frac{t_r}{2} + t_{\text{lag}} = 0.5 + 1.87 = 2.37\)</span> h y <span class="math inline">\(q_p = 0.208 \times \frac{318}{2.37} = 27.9\)</span> m³/s por mm.</li>
+<li>Caudal: flujo base constante de 34.5 m³/s más la convolución, hora a hora, de la lluvia efectiva con ese hidrograma unitario.</li>
+</ol>
+<p><span class="nota"><span class="math inline">\(S\)</span>: retención potencial máxima (mm). <span class="math inline">\(I_a\)</span>: pérdida inicial (mm). <span class="math inline">\(T_p\)</span>: tiempo al pico (h). <span class="math inline">\(q_p\)</span>: caudal máximo puntual del hidrograma unitario (m³/s por mm).</span></p>
 </section>
 <section id="modelo-continuo-conceptual-gr4j" class="slide level2">
 <h2>Modelo continuo conceptual: GR4J</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-82-1.svg" class="quarto-figure quarto-figure-center" width="499"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-82-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:50%;">
-<p>Diario, cuatro parámetros <span class="citation" data-cites="perrin2003improvement">(<a href="#/referencias" role="doc-biblioref" onclick="">Perrin et&nbsp;al., 2003</a>)</span>; en R, paquete airGR <span class="citation" data-cites="coron2017airgr">(<a href="#/referencias" role="doc-biblioref" onclick="">Coron et&nbsp;al., 2017</a>)</span>.</p>
+</div><div class="column apretado" style="width:40%;">
+<p>Diario, cuatro parámetros <span class="citation" data-cites="perrin2003improvement">(<a href="#/referencias" role="doc-biblioref" onclick="">Perrin et&nbsp;al., 2003</a>)</span>.</p>
 <div class="tabla-compacta">
 <table class="caption-top">
 <thead>
@@ -6355,15 +6699,41 @@ P_s = \frac{X_1 \left[1 - (S/X_1)^2\right] \tanh(P_n/X_1)}{1 + (S/X_1) \tanh(P_n
 <h1>4.9 Tránsito de avenidas en embalses y ríos</h1>
 <p>Capítulos 37 a 39 del libro</p>
 </section>
+<section id="qué-es-el-tránsito-de-avenidas" class="slide level2 reducida">
+<h2>Qué es el tránsito de avenidas</h2>
+<p>Tránsito (o propagación) de una creciente: calcular el hidrograma en un punto aguas abajo, o a la salida de un embalse, a partir del hidrograma conocido aguas arriba <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, p. 242</a>)</span>.</p>
+<div class="columns">
+<div class="column" style="width:100%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-85-1.svg" class="quarto-figure quarto-figure-center" width="825"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>Traslación: la creciente tarda en recorrer el tramo; todo el hidrograma llega después.</li>
+<li>Atenuación: parte del agua se queda guardada un tiempo; el pico baja y el hidrograma se alarga.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p>Para qué sirve: caudal que sale por el vertedor de una presa, creciente que llega a un puente aguas abajo, suma de subcuencas en HEC-HMS, tiempo de aviso a una comunidad.</p>
+</div></div>
+</section>
 <section id="por-qué-el-embalse-reduce-el-pico" class="slide level2">
 <h2>Por qué el embalse reduce el pico</h2>
 <div class="pregunta">
 <p>¿Por qué el pico de una creciente que sale de un embalse siempre es menor que el pico que entra, si el agua no desaparece?</p>
 </div>
 <ul>
-<li>Mientras la entrada supera a la salida, el embalse guarda la diferencia; cuando la entrada baja, la devuelve.</li>
-<li>Sale el mismo volumen, repartido en más tiempo: el pico baja y llega después.</li>
-<li>Tránsito: calcular el hidrograma aguas abajo a partir del de aguas arriba <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, p. 242</a>)</span>.</li>
+<li>Mientras la entrada supera a la salida, el embalse guarda la diferencia y su nivel sube.</li>
+<li>Cuando la entrada baja, el embalse devuelve lo guardado y su nivel baja.</li>
+<li>Sale el mismo volumen que entró, pero repartido en más tiempo: el pico baja y llega después.</li>
+<li>Es lo mismo que pasa con un lavatorio con el tapón medio abierto: si se abre mucho la llave, el agua sube; por el desagüe sale menos caudal que el de la llave, pero sigue saliendo cuando ya se cerró.</li>
 </ul>
 <p>En esta clase: continuidad y almacenamiento, embalse lineal, tránsito a nivel (Puls), Muskingum y su calibración, Muskingum-Cunge y cuándo hace falta un modelo hidráulico.</p>
 </section>
@@ -6373,7 +6743,7 @@ P_s = \frac{X_1 \left[1 - (S/X_1)^2\right] \tanh(P_n/X_1)}{1 + (S/X_1) \tanh(P_n
 <li>Tránsito hidrológico (agregado): caudal en un solo punto, con continuidad y una relación de almacenamiento. Pocos datos: tránsito a nivel para embalses y Muskingum para ríos.</li>
 <li>Tránsito hidráulico (distribuido): caudal y nivel a lo largo del cauce, con las ecuaciones de Saint-Venant, como HEC-RAS <span class="citation" data-cites="USACE_HECRAS">(<a href="#/referencias" role="doc-biblioref" onclick="">U.S. Army Corps of Engineers, 2023b</a>)</span>. Da niveles para mapas de inundación, pero pide la geometría.</li>
 </ul>
-<p>Continuidad discreta, con caudales al inicio y al final del intervalo:</p>
+<p>Todos parten de la continuidad: en cada intervalo, lo que se guarda es lo que entra menos lo que sale. Con caudales al inicio y al final del intervalo, promediados:</p>
 <p><span class="math display">\[
 S_{j+1} - S_j = \frac{I_j + I_{j+1}}{2}\,\Delta t - \frac{Q_j + Q_{j+1}}{2}\,\Delta t
 \]</span></p>
@@ -6417,21 +6787,22 @@ S_{j+1} - S_j = \frac{I_j + I_{j+1}}{2}\,\Delta t - \frac{Q_j + Q_{j+1}}{2}\,\De
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
-<li>Invariable, <span class="math inline">\(S = f(Q)\)</span>: embalse con superficie horizontal. El pico de salida cae justo donde <span class="math inline">\(I = Q\)</span>.</li>
-<li>Variable, <span class="math inline">\(S = f(I, Q)\)</span>: río o embalse largo. En la subida guarda más que en la bajada para el mismo <span class="math inline">\(Q\)</span>: se forma un lazo.</li>
-<li>Atenuación: el pico baja (almacenamiento). Traslación: el hidrograma llega más tarde (tiempo de viaje).</li>
+<li>Invariable, <span class="math inline">\(S = f(Q)\)</span>: embalse con superficie horizontal; a cada <span class="math inline">\(Q\)</span>, un solo volumen. El pico de salida cae donde <span class="math inline">\(I = Q\)</span>.</li>
+<li>Variable, <span class="math inline">\(S = f(I, Q)\)</span>: río; para el mismo <span class="math inline">\(Q\)</span>, guarda más en la subida.</li>
+<li>Eso es histéresis: el valor depende de si la creciente sube o baja. Subida y bajada no coinciden y forman un lazo (curva anaranjada).</li>
 </ul>
 </div><div class="column" style="width:55%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-85-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-86-1.svg" class="quarto-figure quarto-figure-center" width="595"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
+<p><span class="nota">Por qué el lazo: en la subida se forma una cuña de agua que la salida aún no “ve”; en la bajada ya se vació.</span></p>
 </section>
 <section id="embalse-lineal" class="slide level2 reducida">
 <h2>Embalse lineal</h2>
@@ -6502,7 +6873,7 @@ C_1 = \dfrac{\Delta t}{2k + \Delta t}, \quad C_2 = \dfrac{2k - \Delta t}{2k + \D
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-86-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-87-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
 </figure>
 </div>
 </div>
@@ -6516,11 +6887,11 @@ C_1 = \dfrac{\Delta t}{2k + \Delta t}, \quad C_2 = \dfrac{2k - \Delta t}{2k + \D
 <section id="partes-de-un-embalse" class="slide level2">
 <h2>Partes de un embalse</h2>
 
-<img data-src="tema4_files/figure-revealjs/unnamed-chunk-87-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="864"><p><span class="nota">El tránsito de la avenida de diseño fija el NAME (nivel de aguas máximas extraordinarias); la corona va por encima, con el borde libre.</span></p>
+<img data-src="tema4_files/figure-revealjs/unnamed-chunk-88-1.svg" class="quarto-figure quarto-figure-center r-stretch" width="864"><p><span class="nota">El tránsito de la avenida de diseño fija el NAME (nivel de aguas máximas extraordinarias); la corona va por encima, con el borde libre.</span></p>
 </section>
 <section id="tránsito-a-nivel-método-de-puls" class="slide level2 reducida">
 <h2>Tránsito a nivel (método de Puls)</h2>
-<p><em>Level pool routing</em> (Puls, 1928): con la superficie horizontal, almacenamiento y salida dependen solo del nivel <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, pp. 245-252</a>)</span>.</p>
+<p><em>Level pool routing</em> (Puls, 1928): con la superficie horizontal, almacenamiento y salida dependen solo del nivel <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, pp. 245-252</a>)</span>. La continuidad se reordena para dejar a la izquierda todo lo desconocido (final del intervalo) y a la derecha todo lo conocido:</p>
 <p><span class="math display">\[
 \left(\frac{2S_{j+1}}{\Delta t} + Q_{j+1}\right) = \left(I_j + I_{j+1}\right) + \left(\frac{2S_j}{\Delta t} - Q_j\right)
 \]</span></p>
@@ -6594,18 +6965,40 @@ C_1 = \dfrac{\Delta t}{2k + \Delta t}, \quad C_2 = \dfrac{2k - \Delta t}{2k + \D
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-88-1.svg" class="quarto-figure quarto-figure-center" width="537"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-89-1.svg" class="quarto-figure quarto-figure-center" width="537"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
+<section id="cómo-cambia-el-nivel-del-embalse-durante-el-tránsito" class="slide level2 reducida">
+<h2>Cómo cambia el nivel del embalse durante el tránsito</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-90-1.svg" class="quarto-figure quarto-figure-center" width="614"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column apretado" style="width:42%;">
+<ol type="1">
+<li>Subida (<span class="math inline">\(I &gt; Q\)</span>, verde): la diferencia se queda; el nivel sube y, con la carga <span class="math inline">\(H\)</span>, sube la salida <span class="math inline">\(Q = C\,L\,H^{3/2}\)</span>.</li>
+<li>Cruce (<span class="math inline">\(I = Q\)</span>): <span class="math inline">\(\frac{dS}{dt} = 0\)</span>. Nivel máximo y pico de salida a la vez: 112.84 m y 504 m³/s.</li>
+<li>Bajada (<span class="math inline">\(I &lt; Q\)</span>, anaranjado): el embalse devuelve lo guardado y el nivel baja hacia la cresta.</li>
+</ol>
+<p>Área verde = área anaranjada: lo que se guardó y luego se devolvió. El nivel máximo fija el NAME.</p>
+</div></div>
+</section>
 <section id="método-de-muskingum" class="slide level2 reducida">
 <h2>Método de Muskingum</h2>
 <div class="columns">
-<div class="column" style="width:55%;">
-<p>Almacenamiento en cuña más prisma:</p>
+<div class="column apretado" style="width:55%;">
+<p>Almacenamiento = prisma (depende de <span class="math inline">\(Q\)</span>) + cuña (depende de <span class="math inline">\(I - Q\)</span>):</p>
 <p><span class="math display">\[
 S = K\left[X\,I + (1 - X)\,Q\right]
 \]</span></p>
@@ -6624,7 +7017,7 @@ C_3 = \frac{2K(1-X) - \Delta t}{2K(1-X) + \Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-89-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-91-1.svg" class="quarto-figure quarto-figure-center" width="480"></p>
 </figure>
 </div>
 </div>
@@ -6662,12 +7055,12 @@ C_3 = \frac{2K(1-X) - \Delta t}{2K(1-X) + \Delta t}
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X\)</span></td>
-<td style="text-align: left;">Factor de ponderación: 0 embalse, 0.5 traslación pura; en ríos, 0.1 a 0.3</td>
+<td style="text-align: left;">Ponderación: 0 embalse, 0.5 traslación pura; ríos, 0.1 a 0.3</td>
 <td style="text-align: center;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\Delta t\)</span></td>
-<td style="text-align: left;">Intervalo de cálculo; coeficientes positivos si <span class="math inline">\(2KX \le \Delta t \le 2K(1-X)\)</span></td>
+<td style="text-align: left;">Intervalo; positivos si <span class="math inline">\(2KX \le \Delta t \le 2K(1-X)\)</span></td>
 <td style="text-align: center;">h</td>
 </tr>
 <tr class="even">
@@ -6697,7 +7090,7 @@ C_3 = \frac{2K(1-X) - \Delta t}{2K(1-X) + \Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-91-1.svg" class="quarto-figure quarto-figure-center" width="537"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-93-1.svg" class="quarto-figure quarto-figure-center" width="537"></p>
 </figure>
 </div>
 </div>
@@ -6708,12 +7101,12 @@ C_3 = \frac{2K(1-X) - \Delta t}{2K(1-X) + \Delta t}
 <h2>Calibración de K y X</h2>
 <p>Con crecientes registradas al inicio y al final del tramo <span class="citation" data-cites="chow1988appliedhydrology">(<a href="#/referencias" role="doc-biblioref" onclick="">Chow et&nbsp;al., 1988, p. 258</a>)</span>:</p>
 <div class="columns">
-<div class="column" style="width:40%;">
+<div class="column apretado" style="width:40%;">
 <ol type="1">
 <li>Almacenamiento acumulado con la continuidad, <span class="math inline">\(S_{j+1} = S_j + \left(\frac{I_j + I_{j+1}}{2} - \frac{Q_j + Q_{j+1}}{2}\right)\Delta t\)</span>: <span class="math inline">\(S_1 = 31.3 - 20.0 = 11.3\)</span> m³/s·h; <span class="math inline">\(S_2 = 72.85\)</span> m³/s·h.</li>
 <li>Caudal ponderado <span class="math inline">\(X\,I + (1-X)\,Q\)</span> para varios <span class="math inline">\(X\)</span>.</li>
-<li>El <span class="math inline">\(X\)</span> que cierra el lazo: <span class="math inline">\(R^2\)</span> de 0.982, 0.995, 0.9996 y 0.996 para <span class="math inline">\(X\)</span> = 0, 0.1, 0.2 y 0.3.</li>
-<li><span class="math inline">\(X = 0.2\)</span> y <span class="math inline">\(K = 2.49\)</span> h, la pendiente.</li>
+<li><span class="math inline">\(S\)</span> contra ese caudal: con el <span class="math inline">\(X\)</span> equivocado, subida y bajada no coinciden (histéresis, un lazo). El correcto lo cierra en una recta: <span class="math inline">\(R^2\)</span> = 0.982, 0.995, 0.9996 y 0.996 para <span class="math inline">\(X\)</span> = 0, 0.1, 0.2 y 0.3.</li>
+<li><span class="math inline">\(X = 0.2\)</span>; <span class="math inline">\(K = 2.49\)</span> h es la pendiente.</li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -6725,16 +7118,16 @@ C_3 = \frac{2K(1-X) - \Delta t}{2K(1-X) + \Delta t}
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-94-1.svg" class="quarto-figure quarto-figure-center" width="652"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-96-1.svg" class="quarto-figure quarto-figure-center" width="652"></p>
 </figure>
 </div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="muskingum-cunge" class="slide level2">
+<section id="muskingum-cunge" class="slide level2 reducida">
 <h2>Muskingum-Cunge</h2>
-<p><span class="math inline">\(K\)</span> y <span class="math inline">\(X\)</span> salen del cauce, sin calibrar <span class="citation" data-cites="cunge1969muskingum ponce1989engineering">(<a href="#/referencias" role="doc-biblioref" onclick="">Cunge, 1969</a>; <a href="#/referencias" role="doc-biblioref" onclick="">Ponce, 1989</a>)</span>:</p>
+<p>Sin hidrogramas medidos, <span class="math inline">\(K\)</span> y <span class="math inline">\(X\)</span> salen del cauce <span class="citation" data-cites="cunge1969muskingum ponce1989engineering">(<a href="#/referencias" role="doc-biblioref" onclick="">Cunge, 1969</a>; <a href="#/referencias" role="doc-biblioref" onclick="">Ponce, 1989</a>)</span>: <span class="math inline">\(K\)</span>, tiempo que tarda la onda en recorrer el subtramo; <span class="math inline">\(X\)</span>, cuánto se aplana en el camino.</p>
 <p><span class="math display">\[
 K = \frac{\Delta x}{c_k}, \qquad X = \frac{1}{2}\left(1 - \frac{q}{S_0\,c_k\,\Delta x}\right), \qquad c_k = \frac{5}{3}\,V
 \]</span></p>
@@ -6765,7 +7158,7 @@ K = \frac{\Delta x}{c_k}, \qquad X = \frac{1}{2}\left(1 - \frac{q}{S_0\,c_k\,\De
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(c_k\)</span></td>
-<td style="text-align: left;">Celeridad de la onda de creciente: <span class="math inline">\(\frac{5}{3}V\)</span> en un cauce ancho con Manning</td>
+<td style="text-align: left;">Celeridad: velocidad a la que viaja el pico de la creciente, mayor que la del agua; <span class="math inline">\(\frac{5}{3}V\)</span> en un cauce ancho con Manning</td>
 <td style="text-align: center;">m/s</td>
 </tr>
 <tr class="even">
@@ -6810,7 +7203,7 @@ K = \frac{\Delta x}{c_k}, \qquad X = \frac{1}{2}\left(1 - \frac{q}{S_0\,c_k\,\De
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-95-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
+<p><img data-src="tema4_files/figure-revealjs/unnamed-chunk-97-1.svg" class="quarto-figure quarto-figure-center" width="518"></p>
 </figure>
 </div>
 </div>
@@ -6929,9 +7322,6 @@ Chow, V. T., Maidment, D. R., &amp; Mays, L. W. (1988). <em>Applied hydrology</e
 <div id="ref-Clark1945" class="csl-entry" role="listitem">
 Clark, C. O. (1945). Storage and the unit hydrograph. <em>Transactions of the American Society of Civil Engineers</em>, <em>110</em>, 1419-1488.
 </div>
-<div id="ref-coron2017airgr" class="csl-entry" role="listitem">
-Coron, L., Thirel, G., Delaigue, O., Perrin, C., &amp; Andréassian, V. (2017). The suite of lumped GR hydrological models in an R package. <em>Environmental Modelling &amp; Software</em>, <em>94</em>, 166-171. <a href="https://doi.org/10.1016/j.envsoft.2017.05.002">https://doi.org/10.1016/j.envsoft.2017.05.002</a>
-</div>
 <div id="ref-cunge1969muskingum" class="csl-entry" role="listitem">
 Cunge, J. A. (1969). On the subject of a flood propagation computation method (Muskingum method). <em>Journal of Hydraulic Research</em>, <em>7</em>(2), 205-230. <a href="https://doi.org/10.1080/00221686909500264">https://doi.org/10.1080/00221686909500264</a>
 </div>
@@ -7025,6 +7415,9 @@ Nash, J. E., &amp; Sutcliffe, J. V. (1970). River flow forecasting through conce
 <div id="ref-nathan1990evaluation" class="csl-entry" role="listitem">
 Nathan, R. J., &amp; McMahon, T. A. (1990). Evaluation of automated techniques for base flow and recession analyses. <em>Water Resources Research</em>, <em>26</em>(7), 1465-1473. <a href="https://doi.org/10.1029/WR026i007p01465">https://doi.org/10.1029/WR026i007p01465</a>
 </div>
+<div id="ref-nrcs2007neh630cap16" class="csl-entry" role="listitem">
+Natural Resources Conservation Service. (2007). <em>National engineering handbook, part 630: Hydrology, chapter 16: Hydrographs</em>. United States Department of Agriculture.
+</div>
 <div id="ref-nrcs2019neh630cap4" class="csl-entry" role="listitem">
 Natural Resources Conservation Service. (2019). <em>National engineering handbook, part 630: Hydrology, chapter 4: Storm rainfall depth and distribution</em>. United States Department of Agriculture.
 </div>
@@ -7040,8 +7433,14 @@ Rawls, W. J., Brakensiek, D. L., &amp; Miller, N. (1983). Green-<span>Ampt</span
 <div id="ref-rossman2016swmm" class="csl-entry" role="listitem">
 Rossman, L. A., &amp; Huber, W. C. (2016). <em>Storm water management model reference manual. Volume <span>I</span>: Hydrology (revised)</em> (EPA/600/R-15/162A). U.S. Environmental Protection Agency.
 </div>
+<div id="ref-Sandi2012" class="csl-entry" role="listitem">
+Sandí Rojas, S. G. (2012). <em>Generación de hidrogramas de creciente de la tormenta tropical Tomás para la evaluación de la infraestructura urbana en la cuenca del río Virilla</em> [Proyecto de graduación]. Universidad de Costa Rica.
+</div>
 <div id="ref-sieca2016manual" class="csl-entry" role="listitem">
 Secretaría de Integración Económica Centroamericana. (2016). <em>Manual de consideraciones técnicas hidrológicas e hidráulicas para la infraestructura vial en Centroamérica</em> (1.ª ed.). SIECA.
+</div>
+<div id="ref-SerranoPacheco_IC0808_Hidrologia" class="csl-entry" role="listitem">
+Serrano Pacheco, A. (2017). <em>Notas de clase del curso IC-0808 Hidrología</em>. Universidad de Costa Rica, Escuela de Ingeniería Civil.
 </div>
 <div id="ref-usda1986tr55" class="csl-entry" role="listitem">
 Soil Conservation Service. (1986). <em>Urban hydrology for small watersheds</em> (Technical Release 55, 2.ª ed.). U.S. Department of Agriculture.
